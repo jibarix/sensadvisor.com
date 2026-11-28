@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Working with AI, from a Consultant's Lens | Applied AI Notes | SENS ADVISOR</title>
+<meta name="description" content="AI changes what clients will pay a consultant for, more than whether they pay one at all. Kapoor and Moshtagi&#x27;s essay on management consulting, read through Anthropic&#x27;s interviews with 58 companies already deploying AI.">
+<link rel="canonical" href="https://sensadvisor.com/notes/consultants-lens/">
+<meta property="og:title" content="Working with AI, from a Consultant's Lens | Applied AI Notes | SENS ADVISOR"><meta property="og:description" content="AI changes what clients will pay a consultant for, more than whether they pay one at all. Kapoor and Moshtagi&#x27;s essay on management consulting, read through Anthropic&#x27;s interviews with 58 companies already deploying AI.">
+<meta property="og:url" content="https://sensadvisor.com/notes/consultants-lens/"><meta property="og:type" content="article"><meta property="og:site_name" content="SENS ADVISOR">
+<meta property="og:image" content="https://sensadvisor.com/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-28"><meta name="author" content="Jorge A. Arroyo">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Working with AI, from a Consultant's Lens | Applied AI Notes | SENS ADVISOR"><meta name="twitter:description" content="AI changes what clients will pay a consultant for, more than whether they pay one at all. Kapoor and Moshtagi&#x27;s essay on management consulting, read through Anthropic&#x27;s interviews with 58 companies already deploying AI.">
+<meta name="twitter:image" content="https://sensadvisor.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Working with AI, from a Consultant's Lens", "description": "AI changes what clients will pay a consultant for, more than whether they pay one at all. Kapoor and Moshtagi's essay on management consulting, read through Anthropic's interviews with 58 companies already deploying AI.", "url": "https://sensadvisor.com/notes/consultants-lens/", "datePublished": "2026-11-28", "inLanguage": "en", "image": "https://sensadvisor.com/assets/og.png", "author": {"@type": "Person", "name": "Jorge A. Arroyo", "url": "https://sensadvisor.com/"}, "publisher": {"@type": "Organization", "name": "SENS ADVISOR", "url": "https://sensadvisor.com/"}}</script>
+<link rel="preload" href="/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Source Code Pro';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/source-code-pro-latin.woff2) format('woff2')}
+:root{--ink:#0e0e10;--paper:#fff;--green:#009646;--dim:#333;--rule:rgba(14,14,16,.16);--gutter:clamp(16px,2.2vw,36px);
+--sans:'Helvetica Neue','Inter','Segoe UI Variable Display','Segoe UI',Arial,sans-serif;
+--mono:'Source Code Pro',ui-monospace,'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+:root{--heat:0,150,70}
+:root[data-theme="dark"]{--ink:#ededed;--paper:#0e0e10;--green:#36e08a;--dim:#9aa0a6;--rule:rgba(237,237,237,.16);color-scheme:dark}
+:root{--c-ink:#0e0e10;--c-green:#009646;--c-mid:#6b6b6b;--c-grey:#8a8a8a;--c-light:#a6a6a6;--c-pale:#e4e4e4;}:root[data-theme="dark"]{--c-ink:#ededed;--c-green:#36e08a;--c-mid:#9aa0a6;--c-grey:#6b6e73;--c-light:#55585d;--c-pale:#2a2c30;}
+article{max-width:1480px;margin:0 auto;padding:0 var(--gutter) 40px}
+article>header{margin:clamp(110px,10vw,150px) 0 clamp(56px,7vw,100px)}
+.kicker,th,.legend,.byline,figcaption,footer{font-family:var(--mono);font-weight:400;letter-spacing:.04em}
+.kicker{display:block;max-width:none;font-size:12px;text-transform:uppercase;margin:0 0 56px;padding-top:10px;border-top:1px solid var(--rule)}
+h1{font-weight:400;font-size:clamp(52px,6.4vw,120px);line-height:.92;letter-spacing:-.045em;margin:0;max-width:12ch}
+.sub{max-width:46ch;margin:26px 0 0;font-size:clamp(18px,1.5vw,24px);line-height:1.35;letter-spacing:-.01em}
+.byline{margin-top:44px;font-size:11px;text-transform:uppercase}
+h2{font-weight:400;font-size:clamp(26px,2.4vw,40px);line-height:1.05;letter-spacing:-.03em;
+margin:96px 0 28px;padding-top:10px;border-top:1px solid var(--rule)}
+h3{font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:44px 0 12px}
+p,ul,ol:not(.questions){max-width:72ch}p{margin:0 0 16px;font-size:17px}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.45;letter-spacing:-.005em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 var(--gutter);margin:48px 0}
+.kpi{padding:12px 0 18px;border-top:1px solid var(--rule)}
+.kpi b{display:block;font-size:clamp(44px,4.4vw,72px);font-weight:400;line-height:.92;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:14px;color:var(--dim);margin-top:12px;max-width:30ch}
+figure{margin:28px 0 36px;max-width:980px}figcaption{font-size:11px;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.chart{width:100%;height:auto;display:block}.lbl{font:13.5px var(--sans);fill:var(--ink)}
+.val{font:13px var(--sans);fill:var(--ink)}
+.in{font:11px var(--mono);fill:var(--ink)}.in.dk{fill:var(--paper)}
+.legend{font-size:11px;text-transform:uppercase;color:var(--dim);margin:8px 0}.legend span{margin-right:16px;white-space:nowrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);max-width:980px}@media(max-width:720px){.row{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:15px;border-top:1px solid var(--ink)}
+td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);vertical-align:bottom}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.words td,.words th{text-align:left}
+.req thead th{white-space:normal}.req tbody th{font:15px var(--sans);letter-spacing:0;color:var(--ink);text-transform:none;white-space:nowrap}
+.req tr.all th,.req tr.all td{border-top:1px solid var(--ink)}
+.heat td.h{text-align:center;padding:9px 6px;border-bottom:2px solid var(--paper)}
+.scroll{overflow-x:auto;max-width:980px}
+.questions{counter-reset:q;list-style:none;padding:0;margin:28px 0;max-width:980px}
+.questions li{counter-increment:q;padding:14px 0 18px 64px;position:relative;border-top:1px solid var(--rule)}
+.questions li:before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font:12px var(--mono);letter-spacing:.04em;color:var(--green)}
+.questions b{display:block;font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
+.note{font-size:14px;line-height:1.55;color:var(--dim);max-width:78ch}
+details{max-width:980px;border-top:1px solid var(--rule);padding:12px 0;margin-top:56px}
+details summary{cursor:pointer;font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+footer{font-size:11px;text-transform:uppercase;border-top:1px solid var(--rule);padding:30px 0 6px;margin-top:96px}
+a{color:var(--green)}
+.draft{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#b00020;color:#fff;font:12px var(--mono);text-align:center;padding:8px}
+
+.since{max-width:980px;border:1px solid var(--rule);padding:18px 22px 6px;margin:0 0 24px}
+.since h3{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.chart .grid{stroke:var(--rule);stroke-width:1}.chart .tick{font:10.5px var(--mono);fill:var(--dim)}
+.chart .link{stroke:var(--dim);stroke-width:2;opacity:.5}
+.chart .oct{fill:var(--paper);stroke:var(--c-grey);stroke-width:2}.chart .nov{fill:var(--green);stroke:var(--paper);stroke-width:2}
+.chart .lbl.mv{font-weight:600}.chart .hit{fill:transparent}.chart .dr:hover .hit{fill:var(--rule)}
+.legend i.ko{background:none;border:2px solid var(--c-grey);border-radius:50%}.legend i.kn{background:var(--green);border-radius:50%}
+details table{margin:18px 0}
+.kicker a{color:inherit}
+</style>
+<link rel="stylesheet" href="/assets/dash.css"></head><body>
+<header class="sa-chrome">
+<a class="sa-chip" href="/" aria-label="SENS ADVISOR, home">SENS ADVISOR</a>
+<div class="sa-chrome-r">
+<button class="sa-menu-btn" type="button" aria-expanded="false" aria-controls="sa-menu">Menu</button>
+<button class="sa-icon-btn sa-theme" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><span aria-hidden="true">&#9680;</span></button>
+</div>
+</header>
+<nav id="sa-menu" class="sa-menu" aria-label="Applied AI Notes" hidden>
+<div class="sa-menu-body">
+<a class="sa-menu-home" href="/">&larr; Main site</a>
+<p class="sa-menu-h">Applied AI Notes</p>
+<ol class="sa-menu-main"><li><a href="/notes/"><span>01</span>All notes</a></li>
+<li><a href="./" aria-current="page"><span>02</span>Working with AI, from a Consultant's Lens</a></li>
+<li><a href="/notes/ai-requirements/2026-11/working-with-ai.html"><span>03</span>What Adopting Companies Report</a></li>
+<li><a href="/notes/building-agents/"><span>04</span>Building Agents Is Still Mostly Software Engineering</a></li>
+<li><a href="/notes/ai-requirements/2026-11/"><span>05</span>What Businesses Are Asking AI to Do</a></li></ol>
+<p class="sa-menu-h">Live data</p>
+<ol class="sa-menu-main"><li><a href="/outages/"><span>06</span>PR Outage Status</a></li><li><a href="/generation/"><span>07</span>PR Generation Status</a></li><li><a href="/reservoirs/"><span>08</span>PR Reservoir Levels</a></li><li><a href="/rentals/"><span>09</span>San Juan Rentals</a></li><li><a href="/pr-lmci/"><span>10</span>PR Labor Market Readings</a></li><li><a href="/economy/"><span>11</span>PR Economy Monitor</a></li></ol>
+<a class="sa-menu-mail" href="mailto:consult@sensadvisor.com">consult@sensadvisor.com</a>
+</div>
+</nav>
+<article>
+<header>
+<p class="kicker"><a href="/notes/">Applied AI Notes</a> · November 2026</p>
+<h1>Working with AI, from a Consultant's Lens</h1>
+<p class="sub">Kapoor and Moshtagi's essay on what clients pay consultants for, read through Anthropic's interviews with companies already deploying AI.</p>
+<div class="byline">J. A. Arroyo · SENS ADVISOR</div>
+</header>
+<p class="lede">On 23 November 2026, two pieces about AI and work appeared on the same day. In <i>AI as Normal Technology</i>, Sayash Kapoor and Rod Moshtagi argued that management consulting is more than a "thin wrapper on intelligence": clients pay for more than analysis, and past general-purpose technologies created new work for outside advisers rather than removing it. Anthropic's economics team published <i>Working with AI</i>, by Nathan Wilmers, Maxim Massenkoff and Peter McCrory, a set of 66 interviews at 58 US companies that are already deploying AI, which I summarised in <a href="../ai-requirements/2026-11/working-with-ai.html">What Adopting Companies Report</a>.</p>
+<p>This note reads the essay through the study. Where the essay asks what clients pay consultants for, the interviews show what happens inside companies once AI arrives, including what they stop paying outsiders for.</p>
+<p>My argument is that AI changes what clients will pay a consultant for, more than whether they pay one at all. The interviews show companies cutting some outsourced work, and advisers who sell analysis alone, or a tool without a handover, look exposed in the same way. What they struggle with sits inside the organisation: getting people to change how they work, checking what the AI produces, and owning a system once it is live. That is the work an adviser can still sell. It sets the shape of the engagement.</p>
+<div class="kpis">
+<div class="kpi"><b>2</b><span>of 58 companies had seen automation fully eliminate a position and lead to a job loss</span></div>
+<div class="kpi"><b>9</b><span>companies cut contractors, many of them offshore</span></div>
+<div class="kpi"><b>2/3</b><span>of companies reported hiring less because of AI</span></div>
+<div class="kpi"><b>10</b><span>said AI had led them to hire more</span></div>
+</div>
+<h2>The tension</h2>
+<p>The essay expects AI to raise demand for outside help, as the PC, the web and the cloud did. In the interviews, the clearest cuts fell on outside help. Layoffs from automation were rare, while contracted developers, customer service, legal counsel or back-office work were cut at nine companies, much of it offshore. One finance company let go of well over 100 offshore data and developer contractors.</p>
+<p>Consultants are outside help too. The study does not say that consultants were among the contractors cut, and I do not claim it. But it changes the question. It is no longer whether companies will keep paying outsiders, but which kinds of outside help AI removes, and which kinds it creates demand for.</p>
+<h2>What clients pay for, as the interviews show it</h2>
+<p>Kapoor and Moshtagi name five things clients buy: analysis, judgment, coordination, credibility, accountability. On each of them the interviews have something to say, some more fully than others.</p>
+<p><b>Analysis.</b> This is the part companies are starting to do for themselves. Interviewees often rated light-touch uses such as ad hoc data analysis and slide design as low value. Meanwhile, managers at a trucking company began running their own analyses on an agent-accessible data warehouse, instead of waiting in an analytics queue that could run "a year or two". Staff without coding experience built tools of their own, though some stalled before use: one accountant's prototype to audit 401(k) payments, work that had taken 80 hours, required implementation by a third-party vendor and was still out of active use months later. If analysis were all a consultant sold, the interviews would support the pessimists.</p>
+<p><b>Judgment.</b> The authors conclude that, at current model capabilities, experts remain essential to building and reviewing AI workflows, and reviewing AI output came up repeatedly as a bottleneck. There is a further point. Kapoor and Moshtagi call strategic advice a credence good, whose quality is hard to judge even afterwards. The interviewees described the value of their own AI uses in their own words, "not typically based on A/B tests or other quantitative assessments". That suggests a related problem of evaluation, though the study stops short of showing that AI is a credence good. Judgment may be needed both to advise and to tell whether the AI is working.</p>
+<p><b>Coordination.</b> Here the interviews give the essay the most support. Most bottlenecks came from inside the organisation; customer scepticism and regulation were rarely cited. At one company, management wanted document reviewers to double their output and met resistance. At a law firm, a conflict-checking agent shifted hard cases onto the conflicts staff, who pushed back, and the firm returned to its old process. The experts who design the prompts and judge the outputs are being asked to build what could replace them. No model settles that.</p>
+<p><b>Credibility.</b> The interviews show that tools lose credibility too. A law firm ended up with lightly used "zombie" apps; a customer service scoring system ran on a two-year-old model that managers no longer took seriously. A firm lends credibility to a recommendation, but a deployment has to keep it after the consultant has left.</p>
+<p><b>Accountability.</b> The study says least about this, and it may matter most of the five. Closest to it is one engineer who read every transcript of his alert agent for two months, and was still sampling them every two weeks six months later. Someone has to be answerable for a live system. Who that should be, when an outside firm built it, the interviews leave unsaid.</p>
+<h2>Does AI create consulting work?</h2>
+<p><b>It creates work, of a particular kind.</b> The applications interviewees rated highest in value tended to involve substantial organisational change, which took three forms in the study:</p>
+<ul><li><b>Broader roles</b>: one person or a small team owns a whole workflow or customer relationship.</li><li><b>Redeploying people to the bottleneck tasks</b>: engineers toward decisions, review and talking to users.</li><li><b>Common infrastructure</b>: shared data that agents and employees can query directly, with a safe place for nondevelopers' apps to run.</li></ul>
+<p>Ten companies reported hiring more because of AI, mostly into implementation and IT support roles. That is the organisational-change work the essay predicts. Yet these are companies' reports of their own hiring, rather than measures of consulting engagements. The interviews show implementation work expanding; whether outside consultants capture it is still open, a distinction the essay itself draws when it concedes that clients' own teams compete for it.</p>
+<p><b>Some of it dates quickly.</b> Many companies start by choosing a workflow and automating it from the top. Companies often attributed their contractor cuts to this kind of automation. Separately, interviewees described products built by outside vendors for one industry and function falling out of date as models improved: "It'll be obsolete in three months."</p>
+<p>The essay uses <i>Moneyball</i> to argue that once every competitor can buy the same analysis, the advantage moves to implementation. My reading of the interviews is narrower: the edge lies in the reorganisation, which depends on decisions and cooperation inside the company, whatever outside help it gets.</p>
+<h2>What this asks of consultants</h2>
+<p>Kapoor and Moshtagi tell firms to build capabilities clients cannot keep in-house, to work with the deployment teams of the AI companies, and to stay neutral across model providers. To these, the interviews add three practical requirements.</p>
+<ol><li><b>Design for the next model.</b> If implementations date as models improve, the deliverable should record which steps are business requirements and which are choices to revisit when the model changes. In the November edition of this series, a fixed workflow is the most common design described by projects that ask for an "agent" (41%). That is often the right choice, provided someone knows which parts are fixed for a reason.</li><li><b>Agree the checks before building.</b> In the November edition, 46% of projects state no success check. Where review is the bottleneck and value is described by impression, representative cases and acceptance criteria agreed in advance turn review into a defined check. That is a service of judgment a consultant can sell and a client can verify.</li><li><b>Hand over ownership, not just a tool.</b> Name who maintains the system once it is live, who handles its exceptions, who inherits the work it shifts, and check with them that the transfer is workable. One reader of the essay, Hugo Zurek, asked who owns the change once the engagement ends. On the evidence of the interviews, an engagement that cannot answer that question has not finished.</li></ol>
+<h2>Three questions the two sources leave open</h2>
+<p><b>Where tomorrow's experts come from.</b> This was the objection the essay's readers raised most often, and the interviews sharpen it. Experts are needed to build and check AI work, yet two-thirds of the companies are hiring less, mostly hiring they would otherwise have needed to grow, while the six AI-native startups that gave an estimate said they would need, on average, four times as many employees without AI. Some companies are redesigning training: a law firm now has junior lawyers mark up AI-written first drafts with a senior attorney, and a financial services firm turned its internship toward building domain expertise. Whether such programmes can supply enough experts, at the scale of the hiring that is no longer happening, neither source says.</p>
+<p><b>Who captures the new work.</b> Another reader, Henry Zhang, pointed out that the five sources of value explain why the work exists but leave open who is paid for it. In the interviews, it goes to in-house staff, internal technical teams and outside vendors; the study gives consultants no separate count. Zhang also proposed a test: follow a group of AI-transformation projects, ask what share of implementation spending went to consultants, internal teams and model vendors, and see whether that share held after the first project. A study of that kind would settle more than either source can.</p>
+<p><b>Firm size.</b> Compared with AI-adopting firms in the Census Bureau's Business Trends and Outlook Survey, the interviewed companies are larger, the study's authors report in its appendix, and skew toward software and finance. The essay's evidence comes mostly from Accenture, McKinsey and BCG. Neither says much about small firms or small clients, where the advantage of having seen hundreds of engagements is thinner and fewer people are on hand to inherit the exceptions of an AI system.</p>
+<h2>What it means</h2>
+<p>For a company hiring help with AI, the useful test is what the adviser leaves behind. A tool, however good, may date within months; agreed checks, clear ownership and a team able to reorganise help a client adapt as the tools change. For a consultant, the test runs the other way. AI makes analysis cheaper to produce, and a delivery that ends at the demo leaves the organisational problems where it found them. The engagement that ends with someone inside the client able to run, judge and change the system is the one that still has a buyer.</p>
+<details><summary>Source and limits</summary>
+<p>Both sources have an interest in the answer, and readers should weigh them with that in mind. The essay's co-author is a former PwC senior associate, and its authors thank consulting-firm employees for feedback, a point one reader raised directly, while <i>Working with AI</i> was published by Anthropic, which counts every one of the companies it interviewed among its own customers. The companies were selected for variety rather than statistical representativeness, the value of each use was the interviewee's own description, and the authors present the work as patterns for later quantitative research to test.</p>
+<p>In short, the two sources look at different things: an argument about an industry, and interviews with companies that buy AI. Neither tests the other. Study numbers and quotations come from the text of <i>Working with AI</i> and its appendix; figures attributed to Kapoor and Moshtagi are as their essay reports them. Reader comments are paraphrased from the essay's public comment thread, as it stood on 28 November 2026.</p>
+<p>Sources: Kapoor and Moshtagi, <a href="https://www.normaltech.ai/p/management-consulting-is-not-a-thin">"Management consulting is not a thin wrapper on intelligence"</a>, <i>AI as Normal Technology</i>; Wilmers, Massenkoff and McCrory, <a href="https://www.anthropic.com/research/working-with-ai"><i>Working with AI</i></a>, Anthropic. Both 23 November 2026.</p>
+</details>
+<details><summary>Use of AI tools</summary>
+<p>A language model helped to read both sources and the comment thread and to draft this text. I checked the figures against the sources and am responsible for the reading and the conclusions.</p>
+</details>
+<footer>SENS ADVISOR · consult@sensadvisor.com · November 2026</footer>
+</article>
+<script src="/assets/dash.js" defer></script></body></html>
