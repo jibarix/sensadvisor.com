@@ -111,11 +111,24 @@ var PAGES = {
             });
             return s + '<line x1="185" y1="8" x2="185" y2="306" stroke="#ededed" stroke-width="2"/>';
         }
+    },
+    grounding: {
+        eyebrow: 'Applied AI Notes', title: 'The Claude Sabotage Debate Isn’t Just About the Model', titleSize: 54,
+        url: 'sensadvisor.com/notes/grounding', sub: 'Three layers shape what an agent can do: the model, the harness and the project.',
+        art: function () {
+            // The note's three layers: project around harness around model.
+            var t = function (x, y, s, c) { return '<text x="' + x + '" y="' + y + '" font-family="Source Code Pro,Consolas,monospace" font-size="13" letter-spacing="1" fill="' + c + '">' + s + '</text>'; };
+            return '<rect x="2" y="2" width="366" height="326" rx="6" stroke="#2bd46f" stroke-width="3"/>' + t(20, 30, 'PROJECT', '#2bd46f')
+                + '<rect x="40" y="56" width="290" height="214" rx="6" stroke="#9aa0a6" stroke-width="2"/>' + t(58, 82, 'HARNESS', '#9aa0a6')
+                + '<rect x="100" y="120" width="170" height="100" rx="6" fill="#13603a"/>' + t(164, 175, 'MODEL', '#ededed')
+                + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (40 + i * 82) + '" y="290" width="70" height="14" rx="3" fill="' + G[1 + i % 3] + '"/>'; }).join('');
+        }
     }
 };
 var p = PAGES[new URLSearchParams(location.search).get('page')] || PAGES.outages;
 document.getElementById('eyebrow').textContent = p.eyebrow;
 document.getElementById('title').textContent = p.title;
+if (p.titleSize) document.getElementById('title').style.fontSize = p.titleSize + 'px';
 document.getElementById('sub').textContent = p.sub;
 document.getElementById('url').textContent = p.url;
 document.getElementById('art').innerHTML = p.art();
