@@ -123,6 +123,19 @@ var PAGES = {
                 + '<rect x="100" y="120" width="170" height="100" rx="6" fill="#13603a"/>' + t(164, 175, 'MODEL', '#ededed')
                 + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (40 + i * 82) + '" y="290" width="70" height="14" rx="3" fill="' + G[1 + i % 3] + '"/>'; }).join('');
         }
+    },
+    unsabotaging: {
+        eyebrow: 'Applied AI Notes', title: 'Unsabotaging Claude',
+        url: 'sensadvisor.com/notes/unsabotaging-claude', sub: 'Several teams that build on Claude give the final say to something outside the model.',
+        art: function () {
+            // The note's pattern: the agent proposes, something outside the model decides.
+            var t = function (x, y, s, c) { return '<text x="' + x + '" y="' + y + '" font-family="Source Code Pro,Consolas,monospace" font-size="13" letter-spacing="1" fill="' + c + '">' + s + '</text>'; };
+            return '<rect x="2" y="125" width="120" height="80" rx="6" fill="#13603a"/>' + t(36, 170, 'AGENT', '#ededed') + t(26, 232, 'PROPOSES', '#9aa0a6')
+                + '<line x1="128" y1="165" x2="166" y2="165" stroke="#ededed" stroke-width="2"/><polyline points="158,158 166,165 158,172" stroke="#ededed" stroke-width="2"/>'
+                + '<rect x="176" y="2" width="192" height="326" rx="6" stroke="#2bd46f" stroke-width="2" stroke-dasharray="6 5"/>' + t(194, 30, 'OUTSIDE THE MODEL', '#2bd46f')
+                + ['TEST', 'OLD SYSTEM', 'RULE', 'PERSON'].map(function (s, i) { var y = 52 + i * 58; return '<rect x="194" y="' + y + '" width="156" height="44" rx="4" stroke="#9aa0a6" stroke-width="2"/>' + t(210, y + 27, s, '#ededed'); }).join('')
+                + t(194, 310, 'DECIDES', '#2bd46f');
+        }
     }
 };
 var p = PAGES[new URLSearchParams(location.search).get('page')] || PAGES.outages;
