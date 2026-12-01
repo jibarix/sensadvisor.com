@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsabotaging Claude | Applied AI Notes | SENS ADVISOR</title>
+<meta name="description" content="Across fourteen Anthropic-hosted webinars, several teams described using tests, comparisons, repository rules or human approval to settle particular decisions. The examples illustrate how those teams work.">
+<link rel="canonical" href="https://sensadvisor.com/notes/unsabotaging-claude/">
+<meta property="og:title" content="Unsabotaging Claude | Applied AI Notes | SENS ADVISOR"><meta property="og:description" content="Across fourteen Anthropic-hosted webinars, several teams described using tests, comparisons, repository rules or human approval to settle particular decisions. The examples illustrate how those teams work.">
+<meta property="og:url" content="https://sensadvisor.com/notes/unsabotaging-claude/"><meta property="og:type" content="article"><meta property="og:site_name" content="SENS ADVISOR">
+<meta property="og:image" content="https://sensadvisor.com/assets/og/grounding.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01"><meta name="author" content="Jorge A. Arroyo">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Unsabotaging Claude | Applied AI Notes | SENS ADVISOR"><meta name="twitter:description" content="Across fourteen Anthropic-hosted webinars, several teams described using tests, comparisons, repository rules or human approval to settle particular decisions. The examples illustrate how those teams work.">
+<meta name="twitter:image" content="https://sensadvisor.com/assets/og/grounding.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Unsabotaging Claude", "description": "Across fourteen Anthropic-hosted webinars, several teams described using tests, comparisons, repository rules or human approval to settle particular decisions. The examples illustrate how those teams work.", "url": "https://sensadvisor.com/notes/unsabotaging-claude/", "datePublished": "2026-12-01", "inLanguage": "en", "image": "https://sensadvisor.com/assets/og.png", "author": {"@type": "Person", "name": "Jorge A. Arroyo", "url": "https://sensadvisor.com/"}, "publisher": {"@type": "Organization", "name": "SENS ADVISOR", "url": "https://sensadvisor.com/"}}</script>
+<link rel="preload" href="/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Source Code Pro';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/source-code-pro-latin.woff2) format('woff2')}
+:root{--ink:#0e0e10;--paper:#fff;--green:#009646;--dim:#333;--rule:rgba(14,14,16,.16);--gutter:clamp(16px,2.2vw,36px);
+--sans:'Helvetica Neue','Inter','Segoe UI Variable Display','Segoe UI',Arial,sans-serif;
+--mono:'Source Code Pro',ui-monospace,'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+:root{--heat:0,150,70}
+:root[data-theme="dark"]{--ink:#ededed;--paper:#0e0e10;--green:#36e08a;--dim:#9aa0a6;--rule:rgba(237,237,237,.16);color-scheme:dark}
+:root{--c-ink:#0e0e10;--c-green:#009646;--c-mid:#6b6b6b;--c-grey:#8a8a8a;--c-light:#a6a6a6;--c-pale:#e4e4e4;}:root[data-theme="dark"]{--c-ink:#ededed;--c-green:#36e08a;--c-mid:#9aa0a6;--c-grey:#6b6e73;--c-light:#55585d;--c-pale:#2a2c30;}
+article{max-width:1480px;margin:0 auto;padding:0 var(--gutter) 40px}
+article>header{margin:clamp(110px,10vw,150px) 0 clamp(56px,7vw,100px)}
+.kicker,th,.legend,.byline,figcaption,footer{font-family:var(--mono);font-weight:400;letter-spacing:.04em}
+.kicker{display:block;max-width:none;font-size:12px;text-transform:uppercase;margin:0 0 56px;padding-top:10px;border-top:1px solid var(--rule)}
+h1{font-weight:400;font-size:clamp(52px,6.4vw,120px);line-height:.92;letter-spacing:-.045em;margin:0;max-width:12ch}
+.sub{max-width:46ch;margin:26px 0 0;font-size:clamp(18px,1.5vw,24px);line-height:1.35;letter-spacing:-.01em}
+.byline{margin-top:44px;font-size:11px;text-transform:uppercase}
+h2{font-weight:400;font-size:clamp(26px,2.4vw,40px);line-height:1.05;letter-spacing:-.03em;
+margin:96px 0 28px;padding-top:10px;border-top:1px solid var(--rule)}
+h3{font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:44px 0 12px}
+p,ul,ol:not(.questions){max-width:72ch}p{margin:0 0 16px;font-size:17px}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.45;letter-spacing:-.005em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 var(--gutter);margin:48px 0}
+.kpi{padding:12px 0 18px;border-top:1px solid var(--rule)}
+.kpi b{display:block;font-size:clamp(44px,4.4vw,72px);font-weight:400;line-height:.92;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:14px;color:var(--dim);margin-top:12px;max-width:30ch}
+figure{margin:28px 0 36px;max-width:980px}figcaption{font-size:11px;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.chart{width:100%;height:auto;display:block}.lbl{font:13.5px var(--sans);fill:var(--ink)}
+.val{font:13px var(--sans);fill:var(--ink)}
+.in{font:11px var(--mono);fill:var(--ink)}.in.dk{fill:var(--paper)}
+.legend{font-size:11px;text-transform:uppercase;color:var(--dim);margin:8px 0}.legend span{margin-right:16px;white-space:nowrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);max-width:980px}@media(max-width:720px){.row{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:15px;border-top:1px solid var(--ink)}
+td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);vertical-align:bottom}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.words td,.words th{text-align:left}
+.req thead th{white-space:normal}.req tbody th{font:15px var(--sans);letter-spacing:0;color:var(--ink);text-transform:none;white-space:nowrap}
+.req tr.all th,.req tr.all td{border-top:1px solid var(--ink)}
+.heat td.h{text-align:center;padding:9px 6px;border-bottom:2px solid var(--paper)}
+.scroll{overflow-x:auto;max-width:980px}
+.questions{counter-reset:q;list-style:none;padding:0;margin:28px 0;max-width:980px}
+.questions li{counter-increment:q;padding:14px 0 18px 64px;position:relative;border-top:1px solid var(--rule)}
+.questions li:before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font:12px var(--mono);letter-spacing:.04em;color:var(--green)}
+.questions b{display:block;font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
+.note{font-size:14px;line-height:1.55;color:var(--dim);max-width:78ch}
+details{max-width:980px;border-top:1px solid var(--rule);padding:12px 0;margin-top:56px}
+details summary{cursor:pointer;font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+footer{font-size:11px;text-transform:uppercase;border-top:1px solid var(--rule);padding:30px 0 6px;margin-top:96px}
+a{color:var(--green)}
+.draft{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#b00020;color:#fff;font:12px var(--mono);text-align:center;padding:8px}
+
+.since{max-width:980px;border:1px solid var(--rule);padding:18px 22px 6px;margin:0 0 24px}
+.since h3{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.chart .grid{stroke:var(--rule);stroke-width:1}.chart .tick{font:10.5px var(--mono);fill:var(--dim)}
+.chart .link{stroke:var(--dim);stroke-width:2;opacity:.5}
+.chart .oct{fill:var(--paper);stroke:var(--c-grey);stroke-width:2}.chart .nov{fill:var(--green);stroke:var(--paper);stroke-width:2}
+.chart .lbl.mv{font-weight:600}.chart .hit{fill:transparent}.chart .dr:hover .hit{fill:var(--rule)}
+.legend i.ko{background:none;border:2px solid var(--c-grey);border-radius:50%}.legend i.kn{background:var(--green);border-radius:50%}
+details table{margin:18px 0}
+.kicker a{color:inherit}
+figure.dgf{overflow-x:auto;margin:32px 0 40px}figure.dgf svg{display:block;width:100%;min-width:640px;height:auto}.dg .bx{fill:none;stroke:var(--c-ink);stroke-width:1}.dg .fr{fill:none;stroke:var(--c-mid);stroke-width:1;stroke-dasharray:4 3}.dg .md{fill:none;stroke:var(--c-green);stroke-width:2}.dg .ln{fill:none;stroke:var(--c-ink);stroke-width:1.5}.dg .dl{fill:none;stroke:var(--c-mid);stroke-width:1;stroke-dasharray:3 3}.dg .ahd{fill:var(--c-ink)}.dg .sq{fill:var(--c-green)}.dg text{fill:var(--c-ink);font-family:var(--sans)}.dg .t1{font-size:16px}.dg .ti{font-size:14px}.dg .t3{font-size:12px;fill:var(--c-mid)}.dg .t2{font-size:12px;font-family:var(--mono);fill:var(--c-mid)}.dg .hd{font-size:11px;font-family:var(--mono);letter-spacing:.06em;fill:var(--c-mid)}.dg .num{font-family:var(--mono);font-size:14px;fill:var(--c-green)}
+figure.shot{margin:28px 0 36px;max-width:600px}figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule)}figure.shot figcaption a{color:inherit}
+sup.fnref{font-size:.7em;line-height:0}sup.fnref a{text-decoration:none;padding:0 1px}article hr{border:0;border-top:1px solid var(--rule);margin:40px auto;width:40%}ol.fn{font-size:.9em;padding-left:1.4em}ol.fn li{margin:0 0 8px}ol.fn a.fnback{text-decoration:none;font-family:var(--mono);color:var(--c-green);padding:0 2px}
+figure.dgf{overflow-x:auto;margin:32px 0 40px}figure.dgf svg{display:block;width:100%;min-width:640px;height:auto}.dg .bx{fill:none;stroke:var(--c-ink);stroke-width:1}.dg .fr{fill:none;stroke:var(--c-mid);stroke-width:1;stroke-dasharray:4 3}.dg .md{fill:none;stroke:var(--c-green);stroke-width:2}.dg .ln{fill:none;stroke:var(--c-ink);stroke-width:1.5}.dg .dl{fill:none;stroke:var(--c-mid);stroke-width:1;stroke-dasharray:3 3}.dg .ahd{fill:var(--c-ink)}.dg .sq{fill:var(--c-green)}.dg text{fill:var(--c-ink);font-family:var(--sans)}.dg .t1{font-size:16px}.dg .ti{font-size:14px}.dg .t3{font-size:12px;fill:var(--c-mid)}.dg .t2{font-size:12px;font-family:var(--mono);fill:var(--c-mid)}.dg .hd{font-size:11px;font-family:var(--mono);letter-spacing:.06em;fill:var(--c-mid)}.dg .num{font-family:var(--mono);font-size:14px;fill:var(--c-green)}
+figure.shot{margin:28px 0 36px;max-width:600px}figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule)}figure.shot figcaption a{color:inherit}
+sup.fnref{font-size:.7em;line-height:0}sup.fnref a{text-decoration:none;padding:0 1px}article hr{border:0;border-top:1px solid var(--rule);margin:40px auto;width:40%}ol.fn{font-size:.9em;padding-left:1.4em}ol.fn li{margin:0 0 8px}ol.fn a.fnback{text-decoration:none;font-family:var(--mono);color:var(--c-green);padding:0 2px}
+</style>
+<link rel="stylesheet" href="/assets/dash.css"></head><body>
+<header class="sa-chrome">
+<a class="sa-chip" href="/" aria-label="SENS ADVISOR, home">SENS ADVISOR</a>
+<div class="sa-chrome-r">
+<button class="sa-menu-btn" type="button" aria-expanded="false" aria-controls="sa-menu">Menu</button>
+<button class="sa-icon-btn sa-theme" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><span aria-hidden="true">&#9680;</span></button>
+</div>
+</header>
+<nav id="sa-menu" class="sa-menu" aria-label="Applied AI Notes" hidden>
+<div class="sa-menu-body">
+<a class="sa-menu-home" href="/">&larr; Main site</a>
+<p class="sa-menu-h">Applied AI Notes</p>
+<ol class="sa-menu-main"><li><a href="/notes/"><span>01</span>All notes</a></li>
+<li><a href="./" aria-current="page"><span>02</span>Unsabotaging Claude</a></li>
+<li><a href="/notes/grounding/"><span>03</span>The Claude Sabotage Debate Isn't Just About the Model</a></li>
+<li><a href="/notes/consultants-lens/"><span>04</span>Working with AI, from a Consultant's Lens</a></li>
+<li><a href="/notes/ai-requirements/2026-11/working-with-ai.html"><span>05</span>What Adopting Companies Report</a></li>
+<li><a href="/notes/building-agents/"><span>06</span>Building Agents Is Still Mostly Software Engineering</a></li>
+<li><a href="/notes/ai-requirements/2026-11/"><span>07</span>What Businesses Are Asking AI to Do</a></li></ol>
+<p class="sa-menu-h">Live data</p>
+<ol class="sa-menu-main"><li><a href="/outages/"><span>08</span>PR Outage Status</a></li><li><a href="/generation/"><span>09</span>PR Generation Status</a></li><li><a href="/reservoirs/"><span>10</span>PR Reservoir Levels</a></li><li><a href="/rentals/"><span>11</span>San Juan Rentals</a></li><li><a href="/pr-lmci/"><span>12</span>PR Labor Market Readings</a></li><li><a href="/economy/"><span>13</span>PR Economy Monitor</a></li></ol>
+<a class="sa-menu-mail" href="mailto:consult@sensadvisor.com">consult@sensadvisor.com</a>
+</div>
+</nav>
+<article>
+<header>
+<p class="kicker"><a href="/notes/">Applied AI Notes</a> · December 2026</p>
+<h1>Unsabotaging Claude</h1>
+<p class="sub">Several teams that build on Claude don't ask the model to be trustworthy. They give the final say to something outside the model.</p>
+<div class="byline">J. A. Arroyo · SENS ADVISOR</div>
+</header>
+<p class="lede">Last week I argued that the debate over Claude "sabotaging" its users was aimed at the wrong layer.<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup> A frontier model is capable but not trustworthy on its own, so trust has to come from what surrounds the model: rules written for the project, checks the model cannot talk its way past, a person at the irreversible steps, and loops that turn each failure into a new check.</p>
+<p>That was an argument, and the obvious next question is whether anyone actually works this way. Over 2026, Anthropic hosted fourteen webinars in which its own engineers and its customers, among them Outtake, Zed, ClickHouse, Warp, Notion and Stripe, showed how they build on Claude, and one pattern recurs across many of them.</p>
+<p>The agent investigates and proposes, and something outside the model has the final say over a particular action: a test, the old system run on the same inputs, a repository rule, or a person with the authority to say no. Rules that have to hold every time tend to move out of the prompt and into the harness. Not every talk fits; some demonstrations end with the agent's diagnosis, and some use other models as judges.</p>
+<p>These are mostly accounts and demonstrations, and the speakers were chosen by the company selling the model.<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup> Some speakers reported measurements on their own tasks. I use these examples to describe how teams work and treat the figures as the speakers' accounts; they show the direction practitioners are taking, which is not the same as proof that it works. With that caveat in mind, I'll take the pattern in three parts and end with what the pattern suggests for a single developer's setup.</p>
+<h2>The Agent Proposes, Something Else Decides</h2>
+<p>Legacy migration offers the clearest case. In Anthropic's webinar on modernizing COBOL, Morgan Lunt showed an agent converting an old banking program to Java, and at no point was the agent's own account of its work treated as enough.<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup> Each extracted business rule was shown next to the COBOL it came from. A rule could also be forwarded to the domain expert for confirmation, with the answer recorded on disk.</p>
+<p>Both programs were then run on identical simulated transactions, and the two versions agreed. Lunt called the comparison an "equivalence proof". The interesting moment came when the agent found a rounding case in which a naive translation could have left accounts a few cents off. Rather than settle the question itself, the agent flagged the rounding convention for a person to confirm.</p>
+<p>This is the pattern in miniature. The model did the expensive work of reading, extracting and translating. The old program supplied the comparison, and the agent asked whether its rounding convention was intended. The demonstration covered a single module, and the answer to the rounding question was not shown.</p>
+<p>Anthropic's demonstration of Claude in an incident channel follows the same line, although in a fictional workspace.<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup> The standing instruction tells Claude to investigate when an alert fires, to propose a fix, and to merge nothing without a human approving it. According to Kevin Martin, the prompt is not what enforces this; the repository's review rules and the channel settings are. Because Claude works under its own service account, its actions also appear in each tool's logs as its own.</p>
+<p>Notion described the same split from the side of permissions.<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup> Instead of one agent with broad access, the team built separate agents to investigate, to plan and to build, each with its own permissions. Who may trigger or edit an agent is set separately from which pages the agent may read. In their example many people can manage the investigator, but only a few manage the review agent.</p>
+<p>Evals are probably the most general form of the idea. Jimmy Chan of Anthropic described treating each production incident as a candidate test. The test has to fail against the version with the bug, which shows it exposes the problem, before a person approves it into the suite.<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup> When a new model ships, his advice is to swap the model alone, keep the prompt, tools and harness fixed, and run the regression suite first; people then read the regressions and weigh quality, latency and cost before deciding whether to ship.</p>
+<p>ClickHouse did a version of this.<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup> Ryadh Dahimene said the team replayed historical analytics conversations, many of them hand-labelled, and found comparable performance on those cases with a newer model. In neither talk does the model's own judgement settle whether the new model is good enough.</p>
+<figure class="dgf"><svg viewBox="0 0 800 360" class="dg" role="img" aria-labelledby="fs-t fs-d">
+<title id="fs-t">The model does the work; something outside it settles the question</title>
+<desc id="fs-d">Four examples from the webinars. In Anthropic's legacy-migration demonstration, the agent extracts the business rules and translates COBOL to Java; the old program, run on the same simulated transactions, supplies the comparison, and the agent asks a person to confirm a rounding convention. In Anthropic's incident-channel demonstration, in a fictional workspace, Claude investigates the alert and proposes a fix; the repository's review rules and the channel settings require a person to approve before anything merges. At Notion, separate agents investigate, plan and build; each has its own permissions, and in their example only a few people manage the review agent. In Anthropic's evals talk, a new model is swapped in with the prompt, tools and harness kept fixed; the regression suite runs first, and people read the regressions before deciding whether to ship.</desc>
+<defs><marker id="fsa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahd"/></marker></defs>
+<text x="0" y="24" class="hd">WHAT THE MODEL DOES</text>
+<text x="440" y="24" class="hd">WHAT SETTLES THE QUESTION</text>
+<rect x="0" y="40" width="360" height="64" rx="4" class="md"/>
+<text x="16" y="67" class="ti">Extracts rules, translates COBOL</text>
+<text x="16" y="89" class="t3">legacy-migration demo (Anthropic)</text>
+<rect x="440" y="40" width="360" height="64" rx="4" class="bx"/>
+<text x="456" y="67" class="ti">The old program, same inputs</text>
+<text x="456" y="89" class="t3">agent asks a person to confirm rounding</text>
+<path d="M360 72H436" class="ln" marker-end="url(#fsa)"/>
+<rect x="0" y="120" width="360" height="64" rx="4" class="md"/>
+<text x="16" y="147" class="ti">Investigates an alert, proposes a fix</text>
+<text x="16" y="169" class="t3">incident-channel demo (fictional workspace)</text>
+<rect x="440" y="120" width="360" height="64" rx="4" class="bx"/>
+<text x="456" y="147" class="ti">Review rules, channel settings</text>
+<text x="456" y="169" class="t3">a person approves before a merge</text>
+<path d="M360 152H436" class="ln" marker-end="url(#fsa)"/>
+<rect x="0" y="200" width="360" height="64" rx="4" class="md"/>
+<text x="16" y="227" class="ti">Separate agents investigate, plan, build</text>
+<text x="16" y="249" class="t3">Notion</text>
+<rect x="440" y="200" width="360" height="64" rx="4" class="bx"/>
+<text x="456" y="227" class="ti">Permissions for each agent</text>
+<text x="456" y="249" class="t3">few people manage the review agent</text>
+<path d="M360 232H436" class="ln" marker-end="url(#fsa)"/>
+<rect x="0" y="280" width="360" height="64" rx="4" class="md"/>
+<text x="16" y="307" class="ti">A new model runs the same tasks</text>
+<text x="16" y="329" class="t3">evals advice (Anthropic)</text>
+<rect x="440" y="280" width="360" height="64" rx="4" class="bx"/>
+<text x="456" y="307" class="ti">The regression suite</text>
+<text x="456" y="329" class="t3">people read regressions, then decide</text>
+<path d="M360 312H436" class="ln" marker-end="url(#fsa)"/>
+</svg><figcaption>Green boxes: the model’s work. Black boxes: what settles the question. The first two rows are Anthropic demonstrations, the second in a fictional workspace; the last is advice from Anthropic’s evals talk. Sources in notes 3 to 6.</figcaption></figure>
+<h2>Rules That Must Always Hold Leave the Prompt</h2>
+<p>The most direct statement of the second part came from Jack Hayford, an engineer at Outtake, whose agents investigate malicious websites and the campaigns behind them.<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup> As their investigations ran longer, the agent drifted, lost track of what a good investigation looked like, and in one case did not even save the evidence.</p>
+<p>For a problem of this kind, the natural fix is to add a line to the system prompt. That may work at first. In a long run, though, "prompts are suggestions", and he warned that any instruction in them will probably be ignored at some point. Outtake's answer was to identify the steps that must happen every time and to move them out of the prompt into the harness around the agent, so that the model no longer has to remember them.</p>
+<p>Freedom was kept where judgment pays, in choosing which leads to follow, while orchestration above that choice was constrained. Runs also stop at a turn limit and return their findings and open leads, which leaves any decision about going further with the user.</p>
+<figure class="dgf"><svg viewBox="0 0 800 330" class="dg" role="img" aria-labelledby="ph2-t ph2-d">
+<title id="ph2-t">A required step in the prompt versus in the harness</title>
+<desc id="ph2-d">Left, the prompt-only approach: a required step is requested by a line in the system prompt, and the agent on a long run may still skip it. Right: the harness, the code around the agent, enforces the required steps, while the agent chooses which leads to follow. When the turn limit is reached, the run returns its findings and open leads to the user, who decides whether to go further.</desc>
+<defs><marker id="pha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahd"/></marker></defs>
+<text x="0" y="24" class="hd">PROMPT-ONLY APPROACH</text>
+<rect x="0" y="44" width="360" height="64" rx="4" class="bx"/>
+<text x="16" y="71" class="ti">System prompt</text>
+<text x="16" y="93" class="t3">a line asks for the required step</text>
+<path d="M180 108V146" class="ln" marker-end="url(#pha)"/>
+<rect x="0" y="150" width="360" height="64" rx="4" class="md"/>
+<text x="16" y="177" class="ti">Agent on a long run</text>
+<text x="16" y="199" class="t3">the instruction may be ignored</text>
+<path d="M180 214V252" class="dl" marker-end="url(#pha)"/>
+<text x="16" y="276" class="ti">The step can be skipped</text>
+<rect x="430" y="36" width="370" height="290" rx="4" class="fr"/>
+<text x="446" y="56" class="hd">HARNESS ENFORCES REQUIRED STEPS</text>
+<rect x="450" y="70" width="330" height="56" rx="4" class="bx"/>
+<text x="466" y="94" class="ti">Required steps</text>
+<text x="466" y="114" class="t3">enforced in code, not left to memory</text>
+<rect x="450" y="148" width="330" height="56" rx="4" class="md"/>
+<text x="466" y="172" class="ti">Agent</text>
+<text x="466" y="192" class="t3">chooses which leads to follow</text>
+<path d="M615 204V246" class="ln" marker-end="url(#pha)"/>
+<text x="625" y="230" class="t3">when the limit is reached</text>
+<rect x="450" y="250" width="330" height="60" rx="4" class="bx"/>
+<text x="466" y="274" class="ti">Turn limit</text>
+<text x="466" y="294" class="t3">findings and open leads go to the user</text>
+</svg><figcaption>The problem Jack Hayford described at Outtake: as investigations ran longer, the agent drifted, and in one case it did not save the evidence (note 8). Green boxes: the model’s work.</figcaption></figure>
+<p>Anthropic's own code review shows what tends to happen when such a rule stays in the prompt. Lunt described a period in which one agent found issues and another fixed them, back and forth overnight.<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup> Agents asked to find problems keep finding smaller ones, and some pull requests went through fifty or a hundred commits and drifted from what their authors intended.</p>
+<p>Part of the fix was prompting, asking for all findings up front rather than one layer at a time, and most of their pull requests now converge within about three review cycles. By his account the tuning took weeks. In my own setup I would rather rely on a cap that stops a runaway review and surfaces whatever is still unresolved.</p>
+<p>This is also what Anthropic's documentation recommends, as I noted in the grounding note: rules that cannot have exceptions should be enforced with hooks, deny rules or managed settings rather than with instructions in CLAUDE.md.<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup> What the webinars add is a set of teams arriving at the same place from their own failures.</p>
+<h2>Each Failure Becomes a Check</h2>
+<p>The third part is the loop. A failure that is only fixed may come back, whereas a test, a rule or a gate can catch a recurrence of the behaviour it covers.</p>
+<p>Chan's eval workflow is the plainest version of this. Every incident and every support ticket is a candidate test, and a test that passes reliably graduates into the regression suite, where he recommends aiming for close to a 100% pass rate on each change.<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup> He also recommends a holdout set that the team never tunes against, so that the suite measures the agent rather than the team's own fitting to the suite.</p>
+<figure class="dgf"><svg viewBox="0 0 800 280" class="dg" role="img" aria-labelledby="fl-t fl-d">
+<title id="fl-t">How a failure becomes a check</title>
+<desc id="fl-d">A production incident or support ticket becomes a candidate test. The test must fail against the version with the bug, which shows it exposes the problem. A person approves it into the test set. Once the agent passes it reliably, it joins the regression suite, where the aim is close to a 100% pass rate on each change. When a new model arrives, the regression tests run first, and the team inspects the results before deciding to ship, hold or tune. If a new incident occurs after release, the loop starts again.</desc>
+<defs><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahd"/></marker></defs>
+<rect x="0" y="40" width="160" height="80" rx="4" class="bx"/>
+<text x="80" y="76" text-anchor="middle" class="ti">Incident or</text>
+<text x="80" y="96" text-anchor="middle" class="ti">support ticket</text>
+<rect x="190" y="40" width="160" height="80" rx="4" class="bx"/>
+<text x="270" y="70" text-anchor="middle" class="ti">Candidate test</text>
+<text x="270" y="92" text-anchor="middle" class="t3">must fail on the</text>
+<text x="270" y="108" text-anchor="middle" class="t3">version with the bug</text>
+<rect x="380" y="40" width="160" height="80" rx="4" class="bx"/>
+<text x="460" y="70" text-anchor="middle" class="ti">A person</text>
+<text x="460" y="92" text-anchor="middle" class="t3">approves it</text>
+<text x="460" y="108" text-anchor="middle" class="t3">into the test set</text>
+<rect x="640" y="40" width="160" height="80" rx="4" class="bx"/>
+<text x="720" y="70" text-anchor="middle" class="ti">Regression suite</text>
+<text x="720" y="92" text-anchor="middle" class="t3">aim: close to 100%</text>
+<text x="720" y="108" text-anchor="middle" class="t3">on each change</text>
+<path d="M160 80H186" class="ln" marker-end="url(#fla)"/>
+<path d="M350 80H376" class="ln" marker-end="url(#fla)"/>
+<path d="M540 80H636" class="ln" marker-end="url(#fla)"/>
+<text x="590" y="66" text-anchor="middle" class="t3">once the agent</text>
+<text x="590" y="102" text-anchor="middle" class="t3">passes reliably</text>
+<path d="M720 120V166" class="ln" marker-end="url(#fla)"/>
+<rect x="540" y="170" width="260" height="90" rx="4" class="bx"/>
+<text x="670" y="198" text-anchor="middle" class="ti">Model upgrade decision</text>
+<text x="670" y="220" text-anchor="middle" class="t3">run regression tests first;</text>
+<text x="670" y="238" text-anchor="middle" class="t3">inspect results, then ship, hold or tune</text>
+<path d="M540 215H164" class="dl" marker-end="url(#fla)"/>
+<text x="352" y="205" text-anchor="middle" class="t3">if a new incident occurs after release</text>
+<rect x="0" y="175" width="160" height="80" rx="4" class="fr"/>
+<text x="80" y="211" text-anchor="middle" class="ti">New incident</text>
+<text x="80" y="231" text-anchor="middle" class="t3">in production</text>
+<path d="M80 175V124" class="dl" marker-end="url(#fla)"/>
+</svg><figcaption>The eval workflow described by Jimmy Chan of Anthropic (note 6). He also recommends a holdout set the team never tunes against. A check can catch a recurrence of the behaviour it covers, not every new failure.</figcaption></figure>
+<p>In the Zed segment, Neel Chotai showed a saved run in which Claude wrote a fix and a test, then removed its own fix and reran the test to confirm that the test failed, before restoring the fix.<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup> He said he had not asked for this. The habit is a good one, but what makes it worth anything is that the test runner, not the model's description of its work, reports the failure.</p>
+<p>Warp applied the loop to the agent's instructions.<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup> Zach Lloyd described it for code review: maintainers comment on the agent's output, and a second agent reads those comments and proposes an edit to the skill, delivered as a pull request. He demonstrated it on issue triage, where the proposed edit changed when the agent applied a label, and said a person would approve and merge it before the behaviour changed. He did not report a measured improvement afterwards.</p>
+<p>Probably the weakest link in these loops is the person. Most of the designs above leave some decision to a human, and the condition from the grounding note still holds: a person is a check only if they have the time to be one. None of the talks says how much time reviewers had. Sudheer Anne, who leads engineering for Stripe Capital, reported monthly merged pull requests in his organization up about 60% from January to August, said the extra output means more reviews and decisions, and said burnout is among the things he hears most from his engineers and managers.<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup> A team that adds agents without adding review time may have quietly removed its last check.</p>
+<h2>What This Means for Your Setup</h2>
+<p>These teams used tests, comparisons, permissions or people to settle particular questions, such as whether two programs produced the same output or whether a change could merge. The model did the investigating, extracting and drafting.</p>
+<p>For a single developer the translation is small. Write the project's rules down, turn the ones that must always hold into hooks, permissions or tests, and keep merges and deletions for yourself. When something goes wrong, add a check before adding a sentence to the prompt.</p>
+<p>Whether Claude sabotages anyone is the wrong question; the useful one is what in your setup would stop the model if it did.</p>
+<details><summary>Notes</summary>
+<ol class="fn"><li id="fn-1" value="1">"The Claude Sabotage Debate Isn't Just About the Model", Applied AI Notes, November 2026 (../grounding/). Anthropic, "Best practices for Claude Code", section "Enforce the rules that can't have exceptions". <a class="fnback" href="#fnref-1" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-2" value="2">All fourteen webinars were hosted by Anthropic, which chose the speakers. Most speakers are Anthropic staff or customers presenting their own product. Some speakers reported measurements on their own tasks. I use these examples to describe how teams work and treat the figures as the speakers' accounts. Speaker names follow Anthropic's event pages. Timestamps are approximate. <a class="fnback" href="#fnref-2" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-3" value="3">"Modernizing legacy code with Claude Code", 24 September 2026, Morgan Lunt, about 00:28 to 00:39. This was a demonstration on sample code, not a customer migration. <a class="fnback" href="#fnref-3" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-4" value="4">"Claude Tag on-call: A new teammate in your incident channel", 15 October 2026, Kevin Martin, about 00:09 to 00:22. The workspace and its tools are fictional. <a class="fnback" href="#fnref-4" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-5" value="5">"How to ship and scale agents with Claude Managed Agents", 16 July 2026, Eric Liu (Notion), about 00:31 and 00:54. <a class="fnback" href="#fnref-5" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-6" value="6">"Evals for AI agents: How product builders get the most out of every new model", 14 July 2026, Jimmy Chan, about 00:20, 00:35 to 00:37 and 00:41. <a class="fnback" href="#fnref-6" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-7" value="7">"Production-grade agents on Claude Sonnet 5: Live with Zed and ClickHouse", 13 July 2026, Ryadh Dahimene (ClickHouse), about 00:50. He reported comparable results with about 30% fewer tokens, without saying how many cases were replayed. <a class="fnback" href="#fnref-7" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-8" value="8">"Long-running agents: How Outtake built a cyber investigator on Claude", 28 April 2026, Jack Hayford, about 00:26, 00:33 and 00:41. The warning about instructions is his judgement about long runs. <a class="fnback" href="#fnref-8" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-9" value="9">"How the Claude Code team does code review", 18 November 2026, Morgan Lunt, about 00:12 to 00:14. He also reported more merged pull requests and fewer reverts after automating review; he gave no counts behind those figures, so I leave them out. <a class="fnback" href="#fnref-9" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-10" value="10">Same webinar as note 7, Neel Chotai (Zed), about 00:16. The run was recorded earlier that day and replayed. <a class="fnback" href="#fnref-10" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-11" value="11">"How Warp builds self improving agents on Claude", 13 May 2026, Zach Lloyd, about 00:09 to 00:28. <a class="fnback" href="#fnref-11" aria-label="Back to the text">&#8593;&#xFE0E;</a></li><li id="fn-12" value="12">"AI as an engineering leadership multiplier", 8 October 2026, Sudheer Anne (Stripe), about 00:04 to 00:08. He reported the figure for his own organization and said the rise held, at a smaller size, after adjusting for headcount; he gave no counts. <a class="fnback" href="#fnref-12" aria-label="Back to the text">&#8593;&#xFE0E;</a></li></ol>
+</details>
+<details><summary>Use of AI tools</summary>
+<p>Claude (Anthropic) drafted this text under my direction, and a Codex model (OpenAI) checked the draft against its sources; I checked the claims and the final wording.</p>
+</details>
+<footer>SENS ADVISOR · consult@sensadvisor.com · December 2026</footer>
+</article>
+<script src="/assets/dash.js" defer></script></body></html>
