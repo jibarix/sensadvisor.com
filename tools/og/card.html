@@ -112,6 +112,20 @@ var PAGES = {
             return s + '<line x1="185" y1="8" x2="185" y2="306" stroke="#ededed" stroke-width="2"/>';
         }
     },
+    'market-notes': {
+        eyebrow: 'Market Notes', title: 'S&P 500 Buybacks, Dividends and Earnings', titleSize: 54,
+        url: 'sensadvisor.com/market-notes', sub: 'Quarterly totals rebuilt company by company from the members\u2019 SEC filings.',
+        art: function () {
+            // Stacked quarterly bars: buybacks over dividends.
+            var s = axis();
+            [0.55, 0.62, 0.58, 0.7, 0.66, 0.78, 0.74, 0.86].forEach(function (v, i) {
+                var x = 10 + i * 44, b = v * 190, d = 70 + i * 3;
+                s += '<rect x="' + x + '" y="' + (300 - d) + '" width="32" height="' + d + '" fill="#13603a"/>';
+                s += '<rect x="' + x + '" y="' + (300 - d - b) + '" width="32" height="' + b + '" fill="#2bd46f"/>';
+            });
+            return s;
+        }
+    },
     grounding: {
         eyebrow: 'Applied AI Notes', title: 'The Claude Sabotage Debate Isn’t Just About the Model', titleSize: 54,
         url: 'sensadvisor.com/notes/grounding', sub: 'Three layers shape what an agent can do: the model, the harness and the project.',

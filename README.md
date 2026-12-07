@@ -15,6 +15,10 @@ Static site hosted on GitHub Pages. The analytics sub-folders
 here — don't hand-edit them, edit the source template/generator
 in the sibling repo instead.
 
+The `/market-notes/<quarter>/` pages are rendered by
+`build/render_market_note.py` in sensadvisor-drafts (sources in its
+`market-notes/<quarter>/`) and copied here; edit the notes there.
+
 Cross-repo push uses the `sensadvisor-deploy` GitHub App
 (contents:write on this repo only). Each source repo has
 `APP_ID` and `APP_PRIVATE_KEY` secrets; workflows mint a
