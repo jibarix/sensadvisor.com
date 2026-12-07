@@ -45,3 +45,6 @@ _archive/
 
 # Before/after comparison pages (local review aid, never publish)
 _compare/
+
+# --- Python caches (the note builders import tools/site_menu.py) ---
+__pycache__/
