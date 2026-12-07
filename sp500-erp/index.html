@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Theme init: set data-theme before paint to avoid a flash -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'dark' && t !== 'light') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<link rel="preload" href="/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Source Code Pro';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/source-code-pro-latin.woff2) format('woff2')}</style>
+
+<style>
+  :root {
+    --primary-bg: #ffffff;
+    --primary-text: #000000;
+    --secondary-text: #333333;
+    --border-primary: #000000;
+    --accent-light: #f0f0f0;
+    --accent-lighter: #f9f9f9;
+    --ok: #76ad2a;
+    --warn: #faa72a;
+    --crit: #e04343;
+    --page-gutter: clamp(20px, 4vw, 64px);
+    --signal: #008f43;
+    --grid-dot: rgba(0, 0, 0, 0.065);
+    --chart-text: #333333;
+    --chart-grid: #dddddd;
+  }
+
+  /* ===== Dark theme (shared toggle; syncs via localStorage 'theme') ===== */
+  :root[data-theme="dark"] {
+    --primary-bg: #0e0e10;
+    --primary-text: #ededed;
+    --secondary-text: #9aa0a6;
+    --border-primary: #3a3d42;
+    --accent-light: #212327;
+    --accent-lighter: #16171a;
+
+    --signal: #36e08a;
+    --grid-dot: rgba(255, 255, 255, 0.055);
+    --chart-text: #d7d9dc;
+    --chart-grid: #34373c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --primary-bg: #0e0e10;
+      --primary-text: #ededed;
+      --secondary-text: #9aa0a6;
+      --border-primary: #3a3d42;
+      --accent-light: #212327;
+      --accent-lighter: #16171a;
+
+      --signal: #36e08a;
+      --grid-dot: rgba(255, 255, 255, 0.055);
+      --chart-text: #d7d9dc;
+      --chart-grid: #34373c;
+    }
+  }
+  body, .analytics-index, .panel { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+  /* Charts carry baked-in light colors; float them on a light tile so they stay legible in dark mode. */
+  :root[data-theme="dark"] canvas { background: #ffffff; }
+  :root[data-theme="dark"] .panel img[src$=".png"] { background: #ffffff; }
+
+  /* Scroll progress and quick return for a long analytical page. */
+  .back-to-top {
+    --top-progress: 0deg;
+    position: fixed;
+    right: clamp(18px, 2.2vw, 40px);
+    bottom: calc(clamp(18px, 2.2vw, 40px) + env(safe-area-inset-bottom, 0px));
+    z-index: 8000;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-content: center;
+    gap: 1px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--signal) var(--top-progress), var(--accent-light) 0);
+    color: var(--primary-text);
+    font-family: inherit;
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.94);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    isolation: isolate;
+  }
+  .back-to-top::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--primary-bg);
+    transition: background-color 0.25s ease;
+  }
+  .back-to-top .top-arrow { font-size: 0.9rem; line-height: 0.8; letter-spacing: 0; }
+  .back-to-top.is-visible { opacity: 0.9; pointer-events: auto; transform: translateY(0) scale(1); }
+  .back-to-top:hover { opacity: 1; transform: translateY(-3px) scale(1); }
+  .back-to-top:focus-visible { opacity: 1; outline: 2px solid var(--signal); outline-offset: 4px; }
+  @media print { .back-to-top { display: none; } }
+  @media (max-width: 480px) { .back-to-top { width: 52px; height: 52px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top { transition: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    scroll-padding-top: 56px;
+  }
+
+  body {
+    font-family: 'Source Code Pro', monospace;
+    position: relative;
+    background-color: var(--primary-bg);
+    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-attachment: fixed;
+    color: var(--primary-text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .analytics-index {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-primary);
+    background: color-mix(in srgb, var(--primary-bg) 94%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .analytics-index-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+  .analytics-index-label {
+    margin-right: auto;
+    color: var(--secondary-text);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .analytics-index a {
+    flex: 0 0 auto;
+    padding: 11px 0 10px;
+    border-bottom: 2px solid transparent;
+    color: var(--secondary-text);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .analytics-index a:hover,
+  .analytics-index a:focus-visible {
+    color: var(--primary-text);
+    border-bottom-color: var(--signal);
+  }
+
+  @media (max-width: 768px) {
+    .analytics-index-inner {
+      gap: 22px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: none;
+    }
+    .analytics-index-inner::-webkit-scrollbar { display: none; }
+    .analytics-index-label { display: none; }
+  }
+
+  .container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+
+  .header {
+    background: transparent;
+    margin: clamp(40px, 6vw, 72px) 0 clamp(28px, 4vw, 44px);
+  }
+
+  .header-kicker {
+    display: block;
+    margin-bottom: clamp(14px, 1.6vw, 22px);
+    color: var(--signal);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .header h1 { font-size: 1.8rem; font-weight: 600; margin-top: 10px; }
+  .header .subtitle { font-size: 0.9rem; color: var(--secondary-text); margin-top: 6px; max-width: 64ch; }
+
+  .panel {
+    background: var(--primary-bg);
+    border: 2px solid var(--border-primary);
+    border-radius: 8px; padding: 26px; margin-bottom: 34px;
+    transition: all 0.2s ease;
+  }
+  .panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+  .panel h2 {
+    font-size: 1.25rem; font-weight: 600; margin-bottom: 14px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .panel-note { font-size: 0.75rem; font-weight: 400; color: var(--secondary-text); }
+  .explain p { font-size: 0.8rem; color: var(--secondary-text); margin-bottom: 12px; }
+
+  .chart-container { position: relative; width: 100%; height: 350px; }
+  .chart-container.tall { height: 560px; }
+
+  .nav-anchor { display: block; position: relative; top: 0; visibility: hidden; }
+
+  .controls { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .controls select, .controls button {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem; padding: 6px 12px;
+    border: 2px solid var(--border-primary); border-radius: 4px;
+    background: var(--primary-bg); color: var(--primary-text); cursor: pointer;
+  }
+  .controls button:hover { background: var(--primary-text); color: var(--primary-bg); }
+  .controls button.active { background: var(--primary-text); color: var(--primary-bg); }
+  .controls .spacer { flex: 1; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--accent-light); }
+  th {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--secondary-text); border-bottom: 2px solid var(--border-primary);
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover { background: var(--accent-lighter); }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--primary-text); }
+  th.sortable:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; color: var(--primary-text); }
+  th.sortable::after { content: " \2195"; opacity: 0.3; }
+  th.sortable.asc::after { content: " \2191"; opacity: 1; }
+  th.sortable.desc::after { content: " \2193"; opacity: 1; }
+  .table-wrap { overflow-x: auto; }
+  .no-data { text-align: center; padding: 40px; color: var(--secondary-text); font-style: italic; }
+
+  .badge { font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 10px; letter-spacing: 0.3px; white-space: nowrap; }
+  .badge-op { background: var(--accent-light); color: #444; border: 1px solid #ccc; }
+  /* Status badge: the band's text colour arrives as two custom properties (light / dark),
+     so the badge follows the theme toggle without a re-render. */
+  .badge-status { color: var(--badge-text); }
+  :root[data-theme="dark"] .badge-status { color: var(--badge-text-dark, var(--primary-text)); }
+  :root[data-theme="dark"] .badge-op { color: var(--secondary-text); border-color: var(--border-primary); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .badge-status { color: var(--badge-text-dark, var(--primary-text)); }
+    :root:not([data-theme="light"]) .badge-op { color: var(--secondary-text); border-color: var(--border-primary); }
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .table-details > summary {
+    list-style: none; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--secondary-text);
+    padding: 6px 0; margin-top: 4px;
+  }
+  .table-details > summary:hover { color: var(--primary-text); }
+  .table-details[open] > summary { margin-bottom: 8px; }
+  /* ---- Provenance grammar: measurements look factual, official thresholds look
+     attributed, model outputs look visibly provisional, old data looks dated. ---- */
+  .prov {
+    display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+    font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 1px 6px; border-radius: 10px; white-space: nowrap; line-height: 1.5;
+  }
+  .prov-measured   { border: 1.5px solid #111;                 color: #111;     background: transparent; }
+  .prov-official   { border: 1px solid #2c6a86;                color: #1f5a72;  background: rgba(58,134,168,0.10); }
+  .prov-historical { border: 1px solid rgba(150,110,80,0.6);   color: #7a5a3a;  background: rgba(150,110,80,0.10); }
+
+  .layer-banner {
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+    font-size: 0.74rem; color: var(--secondary-text);
+    padding: 8px 12px; border: 1px solid var(--accent-light); border-radius: 6px; margin-bottom: 16px;
+  }
+  .layer-measured   { background: rgba(0,0,0,0.03); }
+  .layer-official   { background: rgba(58,134,168,0.06); }
+  .layer-historical { background: rgba(150,110,80,0.07); }
+
+  /* Dark-mode legibility: the provenance badges / layer banners above use hardcoded
+     light-theme colors (e.g. #111 measured), which go near-invisible on the dark
+     surface. Re-light them; these selectors outrank the plain .prov-* rules. */
+  :root[data-theme="dark"] .prov-measured   { border-color: var(--primary-text); color: var(--primary-text); }
+  :root[data-theme="dark"] .prov-official   { border-color: #4f93ad; color: #7fc4e0; }
+  :root[data-theme="dark"] .prov-historical { border-color: rgba(190,150,110,0.6); color: #cba680; }
+  :root[data-theme="dark"] .layer-measured  { background: rgba(255,255,255,0.04); }
+  .source-note {
+    font-size: 0.75rem; color: var(--secondary-text); margin-top: 30px;
+    padding-top: 16px; border-top: 1px solid var(--accent-light);
+  }
+  .source-note a { color: var(--primary-text); }
+
+  /* Status hero */
+  .status-hero {
+    border: 3px solid var(--border-primary); border-radius: 12px;
+    padding: 32px 32px; margin-bottom: 22px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 8px;
+    transition: border-color 0.4s ease, background 0.4s ease;
+  }
+  .status-dot {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    margin-bottom: 4px;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(0,0,0,0.15); }
+    50% { opacity: 0.6; box-shadow: 0 0 24px rgba(0,0,0,0.25); }
+  }
+  .status-hero .status-label { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.3px; line-height: 1.1; }
+  .status-hero .status-reason { font-size: 0.95rem; color: var(--secondary-text); max-width: 680px; }
+  .status-hero .status-breakdown {
+    display: flex; gap: 10px; margin-top: 12px;
+    font-size: 0.8rem; color: var(--secondary-text); flex-wrap: wrap;
+    justify-content: center;
+  }
+  .status-hero .status-breakdown .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 12px; border: 1px solid #ddd; font-weight: 600;
+  }
+  .status-hero .status-breakdown .chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .status-hero .status-timestamp { font-size: 0.75rem; color: var(--secondary-text); margin-top: 10px; }
+  .status-hero .status-change {
+    margin-top: 8px; font-size: 0.85rem; color: var(--secondary-text);
+    display: flex; flex-wrap: wrap; gap: 4px 18px;
+  }
+  .status-hero .status-change:empty { display: none; }
+  .status-hero .status-change .arrow { font-weight: 700; font-size: 0.95rem; }
+
+  /* Stat tiles */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; margin-bottom: 34px;
+  }
+  .stat-tile {
+    border: 2px solid var(--border-primary); border-radius: 8px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .stat-tile:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.10); }
+  .stat-tile .stat-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--secondary-text);
+  }
+  .stat-tile .stat-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-tile .stat-value small { font-size: 0.85rem; font-weight: 500; color: var(--secondary-text); }
+  .stat-tile .stat-sub { font-size: 0.72rem; color: var(--secondary-text); }
+  .stat-tile.accent-crit { border-color: var(--crit); }
+  .stat-tile.accent-warn { border-color: var(--warn); }
+  .stat-tile.accent-ok { border-color: var(--ok); }
+
+  @media (max-width: 768px) {
+    .status-hero { padding: 24px 18px; }
+    .status-hero .status-label { font-size: 1.2rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-container { height: 300px; }
+    .chart-container.tall { height: 620px; }
+  }
+
+  /* ===== Water-system analytical shell ===== */
+  :root[data-theme="dark"] canvas { background: transparent; }
+  /* clip, not hidden: hidden makes .container a scroll container, which leaves the sticky
+     panel headings below with nothing to stick against. flow-root keeps the block
+     formatting context that hidden used to provide. */
+  .container { display: flow-root; overflow-x: clip; }
+  .header { margin: clamp(52px, 9vw, 128px) 0 clamp(48px, 8vw, 104px); }
+  .header-kicker { margin-bottom: clamp(18px, 2vw, 28px); }
+  .header h1 {
+    max-width: 1180px;
+    margin: 0;
+    font-size: clamp(3.25rem, 7.6vw, 8.2rem);
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+    text-wrap: balance;
+  }
+  .page-sub {
+    max-width: 900px;
+    margin-top: clamp(24px, 4vw, 48px);
+    color: var(--secondary-text);
+    font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+  }
+  .monitor-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(26px, 4vw, 48px);
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+    color: var(--secondary-text);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .monitor-meta span { padding: 14px 16px 14px 0; }
+  .monitor-meta span + span { padding-left: 16px; border-left: 1px solid var(--accent-light); }
+  .monitor-meta strong { color: var(--primary-text); font-weight: 600; }
+  .signal-readout {
+    display: grid;
+    grid-template-columns: minmax(540px, 1.15fr) minmax(420px, 0.85fr);
+    margin: 0 0 clamp(46px, 7vw, 94px);
+    border-top: 2px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+  }
+  .status-hero {
+    display: grid;
+    grid-template-columns: minmax(170px, 0.42fr) minmax(0, 0.58fr);
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid var(--border-primary);
+    border-radius: 0;
+    text-align: left;
+  }
+  .reservoir-primary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(28px, 4vw, 54px) clamp(20px, 3vw, 42px) clamp(28px, 4vw, 54px) 0;
+    border-right: 1px solid var(--accent-light);
+  }
+  .signal-label,
+  .signal-vintage {
+    color: var(--secondary-text);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .reservoir-count {
+    margin: 16px 0 6px;
+    font-size: clamp(4.6rem, 8vw, 8.5rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.09em;
+    font-variant-numeric: tabular-nums;
+  }
+  .reservoir-primary-status {
+    color: var(--signal);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .signal-vintage { margin-top: 28px; }
+  .status-detail {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(28px, 4vw, 54px);
+  }
+  .status-dot { width: 14px; height: 14px; margin: 0 0 18px; }
+  .status-hero .status-label {
+    font-size: clamp(1.7rem, 3vw, 3.2rem);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+  }
+  .status-hero .status-reason { margin-top: 16px; font-size: 0.84rem; }
+  .status-hero .status-breakdown {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    justify-content: flex-start;
+    margin-top: 22px;
+  }
+  .status-hero .status-breakdown .chip {
+    padding: 3px 8px;
+    border-color: var(--accent-light);
+    border-radius: 0;
+  }
+  .status-hero .status-change { margin-top: 18px; }
+  .status-hero .status-timestamp { margin-top: 12px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+  }
+  .stat-tile {
+    min-height: 130px;
+    justify-content: space-between;
+    padding: clamp(18px, 2.5vw, 30px);
+    border: 0;
+    border-bottom: 1px solid var(--accent-light);
+    border-radius: 0;
+  }
+  .stat-tile:nth-child(odd) { border-right: 1px solid var(--accent-light); }
+  .stat-tile:hover { transform: none; box-shadow: none; }
+  .stat-tile.accent-crit { border-top: 3px solid var(--crit); }
+  .stat-tile.accent-warn { border-top: 3px solid var(--warn); }
+  .stat-tile.accent-ok { border-top: 3px solid var(--ok); }
+  .stat-tile .stat-value {
+    margin-top: 18px;
+    font-size: clamp(1.45rem, 2.5vw, 2.45rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.28fr) minmax(0, 1fr);
+    gap: 0 clamp(28px, 6vw, 96px);
+    min-width: 0;
+    margin: 0;
+    padding: clamp(42px, 7vw, 96px) 0;
+    border: 0;
+    border-top: 1px solid var(--border-primary);
+    border-radius: 0;
+    background: transparent;
+  }
+  .panel:hover { transform: none; box-shadow: none; }
+  .panel h2 {
+    align-self: start;
+    position: sticky;
+    top: 74px;
+    display: block;
+    max-width: 300px;
+    margin: 0;
+    font-size: clamp(1.35rem, 2vw, 2.05rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .panel h2 .panel-note {
+    display: block;
+    width: auto;
+    max-width: 270px;
+    margin-top: 12px;
+    line-height: 1.45;
+  }
+  .panel > :not(h2) { grid-column: 2; min-width: 0; }
+  .panel .chart-container {
+    min-height: 320px;
+    border-top: 1px solid var(--accent-light);
+    padding-top: 18px;
+  }
+  .panel .table-wrap { min-width: 0; }
+  #res-table { min-width: 1040px; }
+  .layer-banner { border-radius: 0; }
+  .explain p { font-size: clamp(0.82rem, 0.95vw, 0.92rem); }
+  .source-note { margin: 0; padding: 22px 0 54px; }
+  .footer {
+    padding: 30px 0 6px;
+    border-top: 1px solid var(--border-primary);
+    color: var(--secondary-text);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  @media (max-width: 1120px) {
+    .signal-readout { grid-template-columns: 1fr; }
+    .status-hero { border-right: 0; border-bottom: 1px solid var(--border-primary); }
+  }
+  @media (max-width: 980px) {
+    .panel { grid-template-columns: 1fr; gap: 24px; }
+    .panel h2 { position: static; max-width: none; }
+    .panel h2 .panel-note { max-width: none; }
+    .panel > :not(h2) { grid-column: 1; }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 0 var(--page-gutter); }
+    .header { margin-top: 42px; }
+    .header h1 { font-size: clamp(2.8rem, 12vw, 4.4rem); }
+    .monitor-meta { grid-template-columns: 1fr; }
+    .monitor-meta span { padding: 11px 0; }
+    .monitor-meta span + span {
+      padding-left: 0;
+      border-top: 1px solid var(--accent-light);
+      border-left: 0;
+    }
+    .status-hero { grid-template-columns: 1fr; }
+    .reservoir-primary {
+      padding-right: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--accent-light);
+    }
+    .status-detail { padding-right: 0; padding-left: 0; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-tile {
+      min-height: 108px;
+      border-right: 0 !important;
+      border-bottom: 1px solid var(--accent-light) !important;
+    }
+    .panel .chart-container { height: 300px; min-height: 300px; }
+    .panel .chart-container.tall { height: 620px; min-height: 620px; }
+  }
+  /* ===== Economy page ===== */
+  .panel .chart-container + .chart-container { margin-top: 28px; }
+  .chg { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .chg.good { color: #1d7a3c; }
+  .chg.bad  { color: #b32020; }
+  .chg.flat { color: var(--secondary-text); }
+  :root[data-theme="dark"] .chg.good { color: #7fd99a; }
+  :root[data-theme="dark"] .chg.bad  { color: #ff9a9a; }
+  .tag {
+    display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid var(--border-primary);
+    font-family: var(--sa-mono, 'Source Code Pro', monospace); font-size: 10px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--secondary-text); vertical-align: 1px;
+  }
+  .st { font-family: var(--sa-mono, 'Source Code Pro', monospace); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .st::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+  .st-live::before { background: var(--ok); }
+  .st-lagging::before { background: var(--warn); }
+  .st-stale::before { background: var(--crit); }
+  #econ-table .block-row th {
+    padding-top: 18px; background: transparent; color: var(--secondary-text);
+    font-family: var(--sa-mono, 'Source Code Pro', monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-align: left;
+  }
+  #econ-table th.num { text-align: right; }
+  .pulse-month { margin: 26px 0 4px; font-size: 1rem; font-weight: 600; }
+  .pulse-month:first-child { margin-top: 8px; }
+  .pulse-month span { font-weight: 400; color: var(--secondary-text); font-size: 0.85rem; margin-left: 6px; }
+  details.pulse-table { margin-top: 28px; }
+  .explain a { color: var(--signal); }
+  details.pulse-table summary { cursor: pointer; color: var(--secondary-text); font-size: 0.85rem; margin-bottom: 10px; }
+  details.pulse-table summary, .table-details > summary { list-style: none; }
+  details.pulse-table summary::-webkit-details-marker, .table-details > summary::-webkit-details-marker { display: none; }
+  details.pulse-table summary::before, .table-details > summary::before {
+    content: "+"; display: inline-block; width: 1.1em; font-family: 'Source Code Pro', monospace; color: var(--signal);
+  }
+  details.pulse-table[open] summary::before, .table-details[open] > summary::before { content: "\2212"; }
+  /* Comparison bars: plain HTML, so labels wrap instead of being cut, and phones put them above. */
+  .pb { margin: 6px 0 4px; font-family: 'Source Code Pro', monospace; font-size: 13px; color: var(--chart-text, var(--secondary-text)); }
+  .pb-row, .pb-axis { display: grid; grid-template-columns: minmax(0, 19rem) 1fr; column-gap: 14px; align-items: center; }
+  .pb-row { padding: 5px 0; }
+  .pb-label { text-align: right; line-height: 1.3; color: var(--primary-text); }
+  .pb-track { position: relative; height: 22px; }
+  .pb-track i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--chart-grid, #333); }
+  .pb-track i.z { background: var(--chart-text, #999); }
+  .pb-bar { position: absolute; top: 3px; height: 16px; }
+  .pb-bar.good { background: var(--signal); } .pb-bar.bad { background: var(--crit); } .pb-bar.flat { background: var(--secondary-text); }
+  .pb-val { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .pb-axis .pb-track { height: 18px; }
+  .pb-axis span { position: absolute; transform: translateX(-50%); font-size: 11px; white-space: nowrap; }
+  .pb-axis span.first { transform: none; } .pb-axis span.last { transform: translateX(-100%); }
+  @media (max-width: 640px) {
+    .pb-row { grid-template-columns: 1fr; padding: 6px 0 2px; }
+    .pb-label { text-align: left; margin-bottom: 3px; }
+    .pb-axis { grid-template-columns: 1fr; }
+    .pb-axis > div:first-child { display: none; }
+  }
+</style>
+<title>S&amp;P 500 Equity Risk Premium | SENS ADVISOR</title>
+<meta name="description" content="The implied equity risk premium of the S&amp;P 500 each month, with trailing earnings, dividends and buybacks built from the index members' SEC filings.">
+<link rel="stylesheet" href="/assets/dash.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; gap: 22px; margin-top: 18px; }
+  @media (max-width: 1000px) { .flow { grid-template-columns: 1fr; } }
+  .flow-step { position: relative; border-top: 2px solid var(--signal); padding-top: 12px; }
+  @media (min-width: 1001px) { .flow-step:not(:last-child)::after { content: "\2192"; position: absolute; right: -17px; top: -13px; color: var(--signal); font-size: 16px; } }
+  .flow-h { font-family: 'Source Code Pro', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--signal); margin-bottom: 12px; }
+  .flow-box { border: 1px solid var(--border-primary); padding: 10px 12px; margin-bottom: 10px; }
+  .flow-box b { display: block; font-weight: 500; font-size: 13px; margin: 2px 0; }
+  .flow-v { display: block; font-size: 19px; color: var(--primary-text); }
+  .flow-src { display: block; font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--secondary-text); }
+  .flow-x, .flow-note { display: block; font-size: 12.5px; color: var(--secondary-text); margin: 4px 0 10px; }
+  .flow-result { border: 2px solid var(--signal); }
+  .flow-result .flow-v { font-size: 26px; color: var(--signal); }
+  .flow-t td, .flow-t th { font-size: 12.5px; padding: 6px 5px; white-space: nowrap; }
+  .relmap { margin: 14px 0 22px; overflow-x: auto; }
+  .relmap svg { width: 100%; min-width: 760px; height: auto; display: block; }
+  .relmap .m-box { fill: var(--bg-primary, transparent); stroke: var(--border-primary); stroke-width: 1; }
+  .relmap .m-hi { stroke: var(--signal); stroke-width: 2; }
+  .relmap .m-t { font-family: 'Source Code Pro', monospace; font-size: 11.5px; fill: var(--secondary-text); }
+  .relmap .m-v { font-size: 15px; fill: var(--primary-text); }
+  .relmap .m-hi ~ .m-v { fill: var(--signal); font-weight: 600; }
+  .relmap .m-e { fill: none; stroke: var(--secondary-text); stroke-width: 1.2; opacity: .7; }
+  .relmap .m-ah { fill: var(--secondary-text); }
+  .relmap .m-s { font-size: 12px; fill: var(--secondary-text); }
+  .relmap a:hover .m-box { stroke: var(--signal); }
+</style>
+</head>
+<body>
+<button class="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+  <span>Top</span>
+  <span class="top-arrow" aria-hidden="true">&#8593;</span>
+</button>
+<header class="sa-chrome">
+  <a class="sa-chip" href="/" aria-label="SENS ADVISOR, home">SENS ADVISOR</a>
+  <div class="sa-chrome-r">
+    <button class="sa-menu-btn" type="button" aria-expanded="false" aria-controls="sa-menu">Menu</button>
+    <button class="sa-icon-btn sa-theme" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </div>
+</header>
+<nav id="sa-menu" class="sa-menu" aria-label="Dashboards" hidden>
+  <div class="sa-menu-body">
+    <a class="sa-menu-home" href="/">&larr; Main site</a>
+    <p class="sa-menu-h">Live data</p>
+    <ol class="sa-menu-main">
+      <li><a href="/outages/"><span>01</span>PR Outage Status</a></li>
+      <li><a href="/generation/"><span>02</span>PR Generation Status</a></li>
+      <li><a href="/reservoirs/"><span>03</span>PR Reservoir Levels</a></li>
+      <li><a href="/rentals/"><span>04</span>San Juan Rentals</a></li>
+      <li><a href="/pr-lmci/"><span>05</span>PR Labor Market Readings</a></li>
+      <li><a href="/economy/"><span>06</span>PR Economy Monitor</a></li>
+    </ol>
+    <p class="sa-menu-h">Markets</p>
+    <ol class="sa-menu-main">
+      <li><a href="/sp500-erp/" aria-current="page"><span>07</span>S&amp;P 500 Equity Risk Premium</a></li>
+      <li><a href="/market-notes/"><span>08</span>Market Notes</a></li>
+    </ol>
+    <p class="sa-menu-h">Notes</p>
+    <ol class="sa-menu-main">
+      <li><a href="/notes/"><span>09</span>Applied AI Notes</a></li>
+    </ol>
+    <a class="sa-menu-mail" href="mailto:consult@sensadvisor.com">consult@sensadvisor.com</a>
+  </div>
+</nav>
+
+<nav class="analytics-index" aria-label="Dashboard sections">
+  <div class="analytics-index-inner">
+    <span class="analytics-index-label">S&amp;P 500 ERP</span>
+    <a href="#pulse">Latest</a><a href="#erp">ERP</a><a href="#change">Change</a><a href="#inputs">Components</a><a href="#payout">Payouts</a><a href="#forecast">Forecasts</a><a href="#quarters">Quarters</a><a href="#nowcast">Nowcast</a><a href="#check">Check</a><a href="#how">How it's built</a><a href="#method">Method</a>
+  </div>
+</nav>
+<script src="/assets/dash.js" defer></script>
+<div class="container">
+  <header class="header">
+    <span class="header-kicker">Analytics / Markets</span>
+    <h1>S&amp;P 500 Equity Risk Premium</h1>
+    <p class="page-sub">The return investors expect from US stocks over Treasuries, implied each month from the index level, with the cash the index's companies return built from their own SEC filings. The method is Aswath Damodaran&rsquo;s (NYU Stern).</p>
+    <div class="monitor-meta">
+      <span><strong>Latest month</strong><br>Dec 2026</span>
+      <span><strong>Latest full quarter</strong><br>Q2 2026</span>
+      <span><strong>Sources</strong><br>SEC EDGAR / FactSet / Yahoo / FRED</span>
+    </div>
+  </header>
+
+<span class="nav-anchor" id="pulse"></span>
+<div class="signal-readout">
+  <div class="status-hero" aria-live="polite">
+    <div class="reservoir-primary">
+      <span class="signal-label">Implied equity risk premium &middot; Dec 2026</span>
+      <strong class="reservoir-count">4.71%</strong>
+      <span class="reservoir-primary-status">+22 bp vs Nov 2026</span>
+      <span class="signal-vintage">S&amp;P 500 at 7,344.73 on Nov 30, 2026</span>
+    </div>
+    <div class="status-detail">
+      <div class="status-label">Inputs from public sources</div>
+      <div class="status-reason">The premium over the 10-year Treasury that equates the index level with expected cash returned to shareholders: trailing dividends and buybacks from the members' SEC filings, grown at analysts' forecasts (FactSet) and then at the risk-free rate. Each month is read at the previous month's last close. Earnings are GAAP, from the filings, so the result differs from Damodaran's published figure, which uses his providers' earnings.</div>
+      <div class="status-timestamp">Generated 2026-12-07</div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-tile"><span class="stat-label">Damodaran's published figure</span><span class="stat-value">4.62%</span><span class="stat-sub">Start of Dec 2026; a check, not an input</span></div>
+    <div class="stat-tile"><span class="stat-label">Trailing cash yield</span><span class="stat-value">2.74%</span><span class="stat-sub">Dividends + buybacks, 12 months, / market value</span></div>
+    <div class="stat-tile"><span class="stat-label">Analysts' growth, 2026</span><span class="stat-value">33.5%</span><span class="stat-sub">FactSet bottom-up earnings per share, as published by the sample day</span></div>
+    <div class="stat-tile"><span class="stat-label">Analysts' growth, 2027</span><span class="stat-value">16.7%</span><span class="stat-sub">Next year, same source</span></div>
+  </div>
+</div>
+
+<span class="nav-anchor" id="erp"></span>
+<div class="panel"><h2>Implied equity risk premium <span class="panel-note">Monthly, as of the previous month&rsquo;s last trading day</span></h2>
+<div class="explain"><p>S&amp;P Dow Jones Indices' figures for the index's trailing earnings, dividends and buybacks stopped at Q3 2025. Here the same model runs on totals built from the members' SEC filings each month. The dashed line is the same model with S&amp;P's last published figures held fixed. The dots are Damodaran's own published start-of-month figure, shown only as a check on the result.</p></div>
+<div class="chart-container"><canvas id="chart-erp" role="img" aria-label="Line chart: implied equity risk premium by month, with inputs from SEC filings and with S&amp;P&#x27;s last published inputs."></canvas></div></div>
+
+<span class="nav-anchor" id="change"></span>
+<div class="panel"><h2>What moved the premium <span class="panel-note">Change from the month before, basis points</span></h2>
+<div class="explain"><p>Each input group is changed in turn, in the order shown, and the premium re-solved; the steps add up to the month's change, and a different order would split it differently. <strong>Prices</strong>: the index level. <strong>Treasury</strong>: the 10-year rate, including its part in the 5-year growth path. <strong>Payouts</strong>: trailing earnings and cash returned per index unit. <strong>Growth</strong>: analysts' earnings forecasts as FactSet published them up to the sample day; they move on to the next three years in the first month whose sample day falls after FactSet starts showing them (February in 2026), so that month's growth step also holds the change of base year. <strong>Other</strong>: time (one month closer to the next cash flow) and the change in the 10-year return on equity; in January it also holds the model's roll to a new year (-16 bp in January 2026).</p></div>
+<div class="chart-container"><canvas id="chart-change" role="img" aria-label="Stacked bar chart: change in the premium from the month before, split by input group, basis points."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col" class="num">ERP before</th><th scope="col" class="num">Prices</th><th scope="col" class="num">Treasury</th><th scope="col" class="num">Payouts</th><th scope="col" class="num">Growth</th><th scope="col" class="num">Other</th><th scope="col" class="num">Total</th><th scope="col" class="num">ERP after</th></tr></thead><tbody><tr><td class="">Dec 2026</td><td class="num">4.49%</td><td class="num">+14.0</td><td class="num">+0.3</td><td class="num">-0.3</td><td class="num">+5.3</td><td class="num">+2.8</td><td class="num">+22.2</td><td class="num">4.71%</td></tr><tr><td class="">Nov 2026</td><td class="num">4.21%</td><td class="num">+3.9</td><td class="num">+11.4</td><td class="num">-0.5</td><td class="num">+10.8</td><td class="num">+2.3</td><td class="num">+28.0</td><td class="num">4.49%</td></tr><tr><td class="">Oct 2026</td><td class="num">4.30%</td><td class="num">+1.9</td><td class="num">-17.4</td><td class="num">-0.1</td><td class="num">+4.1</td><td class="num">+2.3</td><td class="num">-9.2</td><td class="num">4.21%</td></tr><tr><td class="">Sep 2026</td><td class="num">4.27%</td><td class="num">-10.7</td><td class="num">+0.0</td><td class="num">-0.3</td><td class="num">+11.5</td><td class="num">+2.7</td><td class="num">+3.3</td><td class="num">4.30%</td></tr><tr><td class="">Aug 2026</td><td class="num">4.36%</td><td class="num">+0.5</td><td class="num">-10.2</td><td class="num">-1.4</td><td class="num">-1.0</td><td class="num">+2.6</td><td class="num">-9.4</td><td class="num">4.27%</td></tr><tr><td class="">Jul 2026</td><td class="num">4.12%</td><td class="num">+4.3</td><td class="num">+0.3</td><td class="num">-0.4</td><td class="num">+17.9</td><td class="num">+2.2</td><td class="num">+24.3</td><td class="num">4.36%</td></tr><tr><td class="">Jun 2026</td><td class="num">4.25%</td><td class="num">-20.4</td><td class="num">-1.6</td><td class="num">-0.1</td><td class="num">+7.0</td><td class="num">+2.2</td><td class="num">-12.9</td><td class="num">4.12%</td></tr><tr><td class="">May 2026</td><td class="num">4.69%</td><td class="num">-43.5</td><td class="num">-3.3</td><td class="num">-0.9</td><td class="num">+1.0</td><td class="num">+2.1</td><td class="num">-44.6</td><td class="num">4.25%</td></tr><tr><td class="">Apr 2026</td><td class="num">4.39%</td><td class="num">+23.1</td><td class="num">-12.0</td><td class="num">+0.1</td><td class="num">+13.0</td><td class="num">+6.1</td><td class="num">+30.3</td><td class="num">4.69%</td></tr><tr><td class="">Mar 2026</td><td class="num">4.17%</td><td class="num">+3.6</td><td class="num">+9.9</td><td class="num">+0.2</td><td class="num">+6.0</td><td class="num">+1.8</td><td class="num">+21.6</td><td class="num">4.39%</td></tr><tr><td class="">Feb 2026</td><td class="num">3.65%</td><td class="num">-4.8</td><td class="num">-2.4</td><td class="num">-0.3</td><td class="num">+58.7</td><td class="num">+1.8</td><td class="num">+53.0</td><td class="num">4.17%</td></tr><tr><td class="">Jan 2026</td><td class="num">3.82%</td><td class="num">+0.2</td><td class="num">-4.6</td><td class="num">-0.0</td><td class="num">+2.7</td><td class="num">-15.7</td><td class="num">-17.4</td><td class="num">3.65%</td></tr><tr><td class="">Dec 2025</td><td class="num">3.75%</td><td class="num">-0.5</td><td class="num">+2.6</td><td class="num">-0.3</td><td class="num">+3.9</td><td class="num">+1.7</td><td class="num">+7.4</td><td class="num">3.82%</td></tr><tr><td class="">Nov 2025</td><td class="num">3.77%</td><td class="num">-8.3</td><td class="num">+1.4</td><td class="num">-0.3</td><td class="num">+3.1</td><td class="num">+1.3</td><td class="num">-2.8</td><td class="num">3.75%</td></tr><tr><td class="">Oct 2025</td><td class="num">3.86%</td><td class="num">-13.1</td><td class="num">+2.0</td><td class="num">-0.1</td><td class="num">+1.0</td><td class="num">+1.5</td><td class="num">-8.7</td><td class="num">3.77%</td></tr><tr><td class="">Sep 2025</td><td class="num">3.87%</td><td class="num">-7.2</td><td class="num">+4.2</td><td class="num">-0.3</td><td class="num">+0.4</td><td class="num">+1.7</td><td class="num">-1.3</td><td class="num">3.86%</td></tr><tr><td class="">Aug 2025</td><td class="num">3.96%</td><td class="num">-8.3</td><td class="num">-4.0</td><td class="num">-0.2</td><td class="num">+2.7</td><td class="num">+1.3</td><td class="num">-8.5</td><td class="num">3.87%</td></tr></tbody></table></div></details></div>
+
+<span class="nav-anchor" id="inputs"></span>
+<div class="panel"><h2>Components <span class="panel-note">Trailing 12 months as of the sample day</span></h2>
+<div class="chart-container"><canvas id="chart-rates" role="img" aria-label="Line chart: 10-year Treasury, trailing cash yield and earnings yield by month."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col" class="num">Sample day</th><th scope="col" class="num">Analysts' growth, this year</th><th scope="col" class="num">Next year</th><th scope="col" class="num">GAAP earnings (cont. ops)</th><th scope="col" class="num">Dividends</th><th scope="col" class="num">Buybacks</th><th scope="col" class="num">Stock issued</th><th scope="col" class="num">Market value</th><th scope="col" class="num">Priced</th><th scope="col" class="num">Reported</th></tr></thead><tbody><tr><td class="">Dec 2026</td><td class="">Nov 30, 2026</td><td class="num">33.50%</td><td class="num">16.74%</td><td class="num">2,829.9</td><td class="num">731.9</td><td class="num">1,103.0</td><td class="num">69.5</td><td class="num">66,970</td><td class="num">498/500</td><td class="num">496/500</td></tr><tr><td class="">Nov 2026</td><td class="">Oct 30, 2026</td><td class="num">32.48%</td><td class="num">16.48%</td><td class="num">2,772.0</td><td class="num">733.9</td><td class="num">1,098.9</td><td class="num">66.8</td><td class="num">68,814</td><td class="num">498/500</td><td class="num">496/500</td></tr><tr><td class="">Oct 2026</td><td class="">Sep 30, 2026</td><td class="num">31.54%</td><td class="num">15.39%</td><td class="num">2,678.4</td><td class="num">729.9</td><td class="num">1,098.3</td><td class="num">67.3</td><td class="num">69,231</td><td class="num">495/500</td><td class="num">497/500</td></tr><tr><td class="">Sep 2026</td><td class="">Aug 31, 2026</td><td class="num">31.49%</td><td class="num">14.81%</td><td class="num">2,658.3</td><td class="num">729.6</td><td class="num">1,091.4</td><td class="num">47.3</td><td class="num">69,301</td><td class="num">495/500</td><td class="num">497/500</td></tr><tr><td class="">Aug 2026</td><td class="">Jul 31, 2026</td><td class="num">27.88%</td><td class="num">14.73%</td><td class="num">2,552.4</td><td class="num">721.0</td><td class="num">1,055.3</td><td class="num">45.3</td><td class="num">67,498</td><td class="num">492/500</td><td class="num">497/500</td></tr><tr><td class="">Jul 2026</td><td class="">Jun 30, 2026</td><td class="num">24.17%</td><td class="num">16.58%</td><td class="num">2,382.7</td><td class="num">719.3</td><td class="num">1,054.7</td><td class="num">49.3</td><td class="num">67,432</td><td class="num">492/500</td><td class="num">497/500</td></tr><tr><td class="">Jun 2026</td><td class="">May 29, 2026</td><td class="num">23.41%</td><td class="num">15.09%</td><td class="num">2,343.0</td><td class="num">719.7</td><td class="num">1,056.9</td><td class="num">48.7</td><td class="num">67,840</td><td class="num">491/500</td><td class="num">499/500</td></tr><tr><td class="">May 2026</td><td class="">Apr 30, 2026</td><td class="num">19.87%</td><td class="num">15.69%</td><td class="num">2,270.0</td><td class="num">708.5</td><td class="num">1,021.5</td><td class="num">51.2</td><td class="num">64,549</td><td class="num">490/500</td><td class="num">499/500</td></tr><tr><td class="">Apr 2026</td><td class="">Mar 31, 2026</td><td class="num">17.87%</td><td class="num">16.50%</td><td class="num">2,194.0</td><td class="num">700.0</td><td class="num">1,033.8</td><td class="num">51.5</td><td class="num">58,568</td><td class="num">489/500</td><td class="num">499/500</td></tr><tr><td class="">Mar 2026</td><td class="">Feb 27, 2026</td><td class="num">14.41%</td><td class="num">15.79%</td><td class="num">2,197.6</td><td class="num">699.0</td><td class="num">1,033.6</td><td class="num">51.8</td><td class="num">61,710</td><td class="num">490/500</td><td class="num">499/500</td></tr><tr><td class="">Feb 2026</td><td class="">Jan 30, 2026</td><td class="num">14.00%</td><td class="num">15.41%</td><td class="num">2,182.1</td><td class="num">688.6</td><td class="num">1,016.1</td><td class="num">49.4</td><td class="num">62,243</td><td class="num">489/500</td><td class="num">498/500</td></tr><tr><td class="">Jan 2026</td><td class="">Dec 31, 2025</td><td class="num">11.50%</td><td class="num">14.35%</td><td class="num">2,138.5</td><td class="num">685.5</td><td class="num">1,010.5</td><td class="num">51.7</td><td class="num">61,175</td><td class="num">486/498</td><td class="num">495/498</td></tr><tr><td class="">Dec 2025</td><td class="">Nov 28, 2025</td><td class="num">11.35%</td><td class="num">13.99%</td><td class="num">2,133.4</td><td class="num">685.3</td><td class="num">1,010.2</td><td class="num">51.8</td><td class="num">61,021</td><td class="num">486/499</td><td class="num">496/499</td></tr><tr><td class="">Nov 2025</td><td class="">Oct 31, 2025</td><td class="num">10.24%</td><td class="num">13.96%</td><td class="num">2,083.2</td><td class="num">688.0</td><td class="num">995.5</td><td class="num">52.7</td><td class="num">60,321</td><td class="num">485/500</td><td class="num">498/500</td></tr><tr><td class="">Oct 2025</td><td class="">Sep 30, 2025</td><td class="num">10.13%</td><td class="num">13.51%</td><td class="num">2,037.3</td><td class="num">682.8</td><td class="num">995.7</td><td class="num">52.8</td><td class="num">59,180</td><td class="num">485/500</td><td class="num">499/500</td></tr><tr><td class="">Sep 2025</td><td class="">Aug 29, 2025</td><td class="num">10.48%</td><td class="num">13.19%</td><td class="num">2,024.4</td><td class="num">682.1</td><td class="num">996.7</td><td class="num">51.5</td><td class="num">56,736</td><td class="num">485/500</td><td class="num">499/500</td></tr><tr><td class="">Aug 2025</td><td class="">Jul 31, 2025</td><td class="num">9.04%</td><td class="num">13.86%</td><td class="num">1,991.7</td><td class="num">679.0</td><td class="num">1,000.2</td><td class="num">47.0</td><td class="num">55,515</td><td class="num">484/500</td><td class="num">500/500</td></tr><tr><td class="">Jul 2025</td><td class="">Jun 30, 2025</td><td class="num">8.72%</td><td class="num">13.60%</td><td class="num">1,973.3</td><td class="num">678.2</td><td class="num">1,000.8</td><td class="num">69.9</td><td class="num">54,024</td><td class="num">481/500</td><td class="num">500/500</td></tr></tbody></table></div></details>
+<p class="panel-note">Members are the index at the end of the previous month. "Priced" = members with a Yahoo Finance price and share count; "Reported" = members with earnings in their SEC filings. Figures are as filed by the sample day, the previous month&rsquo;s last trading day, whose close sets the index level. Analysts' growth comes from FactSet's S&amp;P 500 bottom-up earnings per share for three calendar years, read from the chart in the latest weekly Earnings Insight on or before the sample day (the readings, with issue and page, are in the downloads).</p></div>
+
+<span class="nav-anchor" id="payout"></span>
+<div class="panel"><h2>Payout yields <span class="panel-note">Calendar years, on year-end market value</span></h2>
+<div class="explain"><p>Market value through 2024 is S&amp;P DJI's published year-end figure; from 2025 it is computed from Yahoo Finance (all share classes, not float-adjusted), which runs about 3% to 5% above S&amp;P's. The source of each year is in the table. Net payout = dividends + buybacks &minus; stock issued.</p></div>
+<div class="chart-container"><canvas id="chart-payout" role="img" aria-label="Stacked bar chart: dividend and buyback yields by year, with net payout and earnings yields as lines."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col" class="num">Market value</th><th scope="col" class="num">Market value source</th><th scope="col" class="num">Dividends</th><th scope="col" class="num">Buybacks</th><th scope="col" class="num">Stock issued</th><th scope="col" class="num">Dividend yield</th><th scope="col" class="num">Buyback yield</th><th scope="col" class="num">Net payout yield</th><th scope="col" class="num">Earnings yield</th></tr></thead><tbody><tr><td class="">12 months to Dec 2026 (monthly)</td><td class="num">66,970</td><td class="">Yahoo Finance</td><td class="num">731.9</td><td class="num">1,103.0</td><td class="num">69.5</td><td class="num">1.09%</td><td class="num">1.65%</td><td class="num">2.64%</td><td class="num">4.23%</td></tr><tr><td class="">2025</td><td class="num">61,175</td><td class="">Yahoo Finance (486 of 498 priced)</td><td class="num">704.4</td><td class="num">1,033.2</td><td class="num">49.9</td><td class="num">1.15%</td><td class="num">1.69%</td><td class="num">2.76%</td><td class="num">3.54%</td></tr><tr><td class="">2024</td><td class="num">49,805</td><td class="">S&amp;P DJI (published)</td><td class="num">668.5</td><td class="num">938.2</td><td class="num">49.7</td><td class="num">1.34%</td><td class="num">1.88%</td><td class="num">3.13%</td><td class="num">3.80%</td></tr><tr><td class="">2023</td><td class="num">40,039</td><td class="">S&amp;P DJI (published)</td><td class="num">617.0</td><td class="num">792.9</td><td class="num">41.8</td><td class="num">1.54%</td><td class="num">1.98%</td><td class="num">3.42%</td><td class="num">4.39%</td></tr><tr><td class="">2022</td><td class="num">32,133</td><td class="">S&amp;P DJI (published)</td><td class="num">592.2</td><td class="num">928.2</td><td class="num">42.0</td><td class="num">1.84%</td><td class="num">2.89%</td><td class="num">4.60%</td><td class="num">4.80%</td></tr><tr><td class="">2021</td><td class="num">40,356</td><td class="">S&amp;P DJI (published)</td><td class="num">543.4</td><td class="num">879.8</td><td class="num">50.8</td><td class="num">1.35%</td><td class="num">2.18%</td><td class="num">3.40%</td><td class="num">4.53%</td></tr><tr><td class="">2020</td><td class="num">31,659</td><td class="">S&amp;P DJI (published)</td><td class="num">518.3</td><td class="num">519.6</td><td class="num">76.8</td><td class="num">1.64%</td><td class="num">1.64%</td><td class="num">3.04%</td><td class="num">2.70%</td></tr><tr><td class="">2019</td><td class="num">26,760</td><td class="">S&amp;P DJI (published)</td><td class="num">510.7</td><td class="num">732.0</td><td class="num">48.1</td><td class="num">1.91%</td><td class="num">2.74%</td><td class="num">4.46%</td><td class="num">4.73%</td></tr><tr><td class="">2018</td><td class="num">21,027</td><td class="">S&amp;P DJI (published)</td><td class="num">484.9</td><td class="num">818.2</td><td class="num">36.7</td><td class="num">2.31%</td><td class="num">3.89%</td><td class="num">6.02%</td><td class="num">5.71%</td></tr></tbody></table></div></details></div>
+
+<span class="nav-anchor" id="forecast"></span>
+<div class="panel"><h2>Forecasts <span class="panel-note">FactSet bottom-up earnings per share for the S&amp;P 500</span></h2>
+<div class="explain"><p>Growth for the next two years comes from analysts&rsquo; earnings per share for three calendar years; after that it falls in equal steps to the Treasury rate by year 5. The dashed line is the average over the five years that the model uses.</p></div>
+<div class="chart-container"><canvas id="chart-growth" role="img" aria-label="Line chart: analysts&#x27; earnings growth for this year and next, and the 5-year average growth the model uses."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col" class="num">FactSet issue</th><th scope="col" class="num">Base year</th><th scope="col" class="num">EPS, base year</th><th scope="col" class="num">Next year</th><th scope="col" class="num">Year after</th><th scope="col" class="num">Growth, next year</th><th scope="col" class="num">Year after</th></tr></thead><tbody><tr><td class="">Dec 2026</td><td class="">2026-11-20 p25</td><td class="">2025</td><td class="num">274.72</td><td class="num">366.76</td><td class="num">428.14</td><td class="num">33.5%</td><td class="num">16.7%</td></tr><tr><td class="">Nov 2026</td><td class="">2026-10-30 p33</td><td class="">2025</td><td class="num">274.72</td><td class="num">363.94</td><td class="num">423.90</td><td class="num">32.5%</td><td class="num">16.5%</td></tr><tr><td class="">Oct 2026</td><td class="">2026-09-25 p31</td><td class="">2025</td><td class="num">274.72</td><td class="num">361.37</td><td class="num">416.97</td><td class="num">31.5%</td><td class="num">15.4%</td></tr><tr><td class="">Sep 2026</td><td class="">2026-08-28 p32</td><td class="">2025</td><td class="num">274.72</td><td class="num">361.24</td><td class="num">414.75</td><td class="num">31.5%</td><td class="num">14.8%</td></tr><tr><td class="">Aug 2026</td><td class="">2026-07-31 p36</td><td class="">2025</td><td class="num">274.74</td><td class="num">351.33</td><td class="num">403.08</td><td class="num">27.9%</td><td class="num">14.7%</td></tr><tr><td class="">Jul 2026</td><td class="">2026-06-26 p26</td><td class="">2025</td><td class="num">274.54</td><td class="num">340.91</td><td class="num">397.42</td><td class="num">24.2%</td><td class="num">16.6%</td></tr><tr><td class="">Jun 2026</td><td class="">2026-05-21 p32</td><td class="">2025</td><td class="num">271.23</td><td class="num">334.73</td><td class="num">385.23</td><td class="num">23.4%</td><td class="num">15.1%</td></tr><tr><td class="">May 2026</td><td class="">2026-04-24 p31</td><td class="">2025</td><td class="num">271.23</td><td class="num">325.11</td><td class="num">376.12</td><td class="num">19.9%</td><td class="num">15.7%</td></tr><tr><td class="">Apr 2026</td><td class="">2026-03-27 p29</td><td class="">2025</td><td class="num">271.23</td><td class="num">319.70</td><td class="num">372.45</td><td class="num">17.9%</td><td class="num">16.5%</td></tr><tr><td class="">Mar 2026</td><td class="">2026-02-27 p35</td><td class="">2025</td><td class="num">274.13</td><td class="num">313.62</td><td class="num">363.14</td><td class="num">14.4%</td><td class="num">15.8%</td></tr><tr><td class="">Feb 2026</td><td class="">2026-01-30 p34</td><td class="">2025</td><td class="num">272.91</td><td class="num">311.12</td><td class="num">359.06</td><td class="num">14.0%</td><td class="num">15.4%</td></tr><tr><td class="">Jan 2026</td><td class="">2025-12-19 p31</td><td class="">2024</td><td class="num">243.02</td><td class="num">270.96</td><td class="num">309.83</td><td class="num">11.5%</td><td class="num">14.3%</td></tr><tr><td class="">Dec 2025</td><td class="">2025-11-21 p33</td><td class="">2024</td><td class="num">243.02</td><td class="num">270.61</td><td class="num">308.48</td><td class="num">11.4%</td><td class="num">14.0%</td></tr><tr><td class="">Nov 2025</td><td class="">2025-10-31 p33</td><td class="">2024</td><td class="num">243.02</td><td class="num">267.90</td><td class="num">305.29</td><td class="num">10.2%</td><td class="num">14.0%</td></tr><tr><td class="">Oct 2025</td><td class="">2025-09-26 p27</td><td class="">2024</td><td class="num">243.02</td><td class="num">267.65</td><td class="num">303.82</td><td class="num">10.1%</td><td class="num">13.5%</td></tr><tr><td class="">Sep 2025</td><td class="">2025-08-29 p33</td><td class="">2024</td><td class="num">243.02</td><td class="num">268.48</td><td class="num">303.88</td><td class="num">10.5%</td><td class="num">13.2%</td></tr><tr><td class="">Aug 2025</td><td class="">2025-07-25 p34</td><td class="">2024</td><td class="num">243.02</td><td class="num">264.98</td><td class="num">301.70</td><td class="num">9.0%</td><td class="num">13.9%</td></tr><tr><td class="">Jul 2025</td><td class="">2025-06-27 p29</td><td class="">2024</td><td class="num">243.02</td><td class="num">264.21</td><td class="num">300.15</td><td class="num">8.7%</td><td class="num">13.6%</td></tr></tbody></table></div></details></div>
+
+<span class="nav-anchor" id="quarters"></span>
+<div class="panel"><h2>Quarterly history <span class="panel-note">Members&rsquo; totals from SEC filings, $ billions</span></h2>
+<div class="explain"><p>The quarter-by-quarter record behind the trailing figures. Each quarter in detail (sectors, largest buyers, what changed): <a href="/market-notes/">Market Notes</a>.</p></div>
+<div class="chart-container tall"><canvas id="chart-quarters" role="img" aria-label="Bar chart: S&amp;P 500 buybacks and dividends by quarter, $ billions."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Quarter</th><th scope="col" class="num">GAAP earnings</th><th scope="col" class="num">Dividends</th><th scope="col" class="num">Buybacks</th><th scope="col" class="num">Stock issued</th><th scope="col" class="num">Reported</th><th scope="col" class="num">Bought back</th><th scope="col" class="num">Paid dividend</th></tr></thead><tbody><tr><td class="">Q3 2026 <span class="badge">prelim</span></td><td class="num">675.2</td><td class="num">178.1</td><td class="num">239.4</td><td class="num">47.7</td><td class="num">482/500</td><td class="num">315</td><td class="num">383</td></tr><tr><td class="">Q2 2026</td><td class="num">848.1</td><td class="num">185.2</td><td class="num">281.2</td><td class="num">14.3</td><td class="num">498/500</td><td class="num">346</td><td class="num">393</td></tr><tr><td class="">Q1 2026</td><td class="num">683.5</td><td class="num">190.5</td><td class="num">321.8</td><td class="num">8.9</td><td class="num">499/500</td><td class="num">358</td><td class="num">398</td></tr><tr><td class="">Q4 2025</td><td class="num">573.2</td><td class="num">178.3</td><td class="num">258.2</td><td class="num">13.7</td><td class="num">496/498</td><td class="num">331</td><td class="num">397</td></tr><tr><td class="">Q3 2025</td><td class="num">581.9</td><td class="num">179.6</td><td class="num">248.6</td><td class="num">12.3</td><td class="num">499/500</td><td class="num">333</td><td class="num">400</td></tr><tr><td class="">Q2 2025</td><td class="num">530.2</td><td class="num">171.3</td><td class="num">233.9</td><td class="num">11.8</td><td class="num">497/500</td><td class="num">335</td><td class="num">400</td></tr><tr><td class="">Q1 2025</td><td class="num">482.4</td><td class="num">175.1</td><td class="num">292.5</td><td class="num">12.1</td><td class="num">500/500</td><td class="num">343</td><td class="num">399</td></tr><tr><td class="">Q4 2024</td><td class="num">514.9</td><td class="num">172.1</td><td class="num">241.6</td><td class="num">18.3</td><td class="num">500/500</td><td class="num">332</td><td class="num">398</td></tr><tr><td class="">Q3 2024</td><td class="num">476.1</td><td class="num">164.8</td><td class="num">227.9</td><td class="num">12.3</td><td class="num">500/500</td><td class="num">326</td><td class="num">394</td></tr><tr><td class="">Q2 2024</td><td class="num">472.4</td><td class="num">162.3</td><td class="num">233.1</td><td class="num">8.3</td><td class="num">498/500</td><td class="num">317</td><td class="num">392</td></tr><tr><td class="">Q1 2024</td><td class="num">430.4</td><td class="num">169.4</td><td class="num">235.7</td><td class="num">10.8</td><td class="num">500/500</td><td class="num">310</td><td class="num">396</td></tr><tr><td class="">Q4 2023</td><td class="num">429.5</td><td class="num">160.3</td><td class="num">219.8</td><td class="num">7.9</td><td class="num">500/500</td><td class="num">317</td><td class="num">393</td></tr><tr><td class="">Q3 2023</td><td class="num">452.1</td><td class="num">151.1</td><td class="num">186.5</td><td class="num">12.3</td><td class="num">499/500</td><td class="num">293</td><td class="num">393</td></tr><tr><td class="">Q2 2023</td><td class="num">443.5</td><td class="num">149.7</td><td class="num">172.8</td><td class="num">9.1</td><td class="num">499/500</td><td class="num">296</td><td class="num">394</td></tr><tr><td class="">Q1 2023</td><td class="num">433.7</td><td class="num">155.9</td><td class="num">213.8</td><td class="num">12.5</td><td class="num">499/500</td><td class="num">319</td><td class="num">391</td></tr><tr><td class="">Q4 2022</td><td class="num">358.3</td><td class="num">149.8</td><td class="num">208.6</td><td class="num">9.9</td><td class="num">498/500</td><td class="num">311</td><td class="num">393</td></tr><tr><td class="">Q3 2022</td><td class="num">396.9</td><td class="num">149.8</td><td class="num">210.4</td><td class="num">12.7</td><td class="num">495/500</td><td class="num">317</td><td class="num">394</td></tr><tr><td class="">Q2 2022</td><td class="num">372.7</td><td class="num">146.8</td><td class="num">228.6</td><td class="num">9.4</td><td class="num">498/500</td><td class="num">331</td><td class="num">393</td></tr><tr><td class="">Q1 2022</td><td class="num">414.8</td><td class="num">145.9</td><td class="num">280.6</td><td class="num">10.0</td><td class="num">497/500</td><td class="num">335</td><td class="num">387</td></tr><tr><td class="">Q4 2021</td><td class="num">494.6</td><td class="num">140.0</td><td class="num">270.8</td><td class="num">12.2</td><td class="num">498/500</td><td class="num">320</td><td class="num">390</td></tr><tr><td class="">Q3 2021</td><td class="num">453.0</td><td class="num">135.6</td><td class="num">233.1</td><td class="num">10.4</td><td class="num">499/500</td><td class="num">304</td><td class="num">388</td></tr><tr><td class="">Q2 2021</td><td class="num">465.0</td><td class="num">130.7</td><td class="num">198.0</td><td class="num">9.8</td><td class="num">498/500</td><td class="num">286</td><td class="num">383</td></tr><tr><td class="">Q1 2021</td><td class="num">414.7</td><td class="num">137.1</td><td class="num">178.0</td><td class="num">18.4</td><td class="num">498/500</td><td class="num">295</td><td class="num">384</td></tr><tr><td class="">Q4 2020</td><td class="num">292.4</td><td class="num">125.9</td><td class="num">130.0</td><td class="num">22.0</td><td class="num">497/500</td><td class="num">251</td><td class="num">379</td></tr><tr><td class="">Q3 2020</td><td class="num">298.9</td><td class="num">122.3</td><td class="num">103.2</td><td class="num">11.0</td><td class="num">497/500</td><td class="num">192</td><td class="num">376</td></tr><tr><td class="">Q2 2020</td><td class="num">160.5</td><td class="num">125.9</td><td class="num">88.8</td><td class="num">32.6</td><td class="num">499/500</td><td class="num">172</td><td class="num">389</td></tr><tr><td class="">Q1 2020</td><td class="num">102.6</td><td class="num">144.3</td><td class="num">197.5</td><td class="num">11.3</td><td class="num">498/500</td><td class="num">345</td><td class="num">414</td></tr><tr><td class="">Q4 2019</td><td class="num">326.4</td><td class="num">131.8</td><td class="num">182.5</td><td class="num">13.4</td><td class="num">498/500</td><td class="num">328</td><td class="num">412</td></tr><tr><td class="">Q3 2019</td><td class="num">300.4</td><td class="num">125.6</td><td class="num">179.0</td><td class="num">12.9</td><td class="num">499/500</td><td class="num">344</td><td class="num">408</td></tr><tr><td class="">Q2 2019</td><td class="num">316.5</td><td class="num">125.6</td><td class="num">165.4</td><td class="num">10.1</td><td class="num">497/500</td><td class="num">327</td><td class="num">411</td></tr><tr><td class="">Q1 2019</td><td class="num">321.9</td><td class="num">127.7</td><td class="num">205.1</td><td class="num">11.7</td><td class="num">499/500</td><td class="num">339</td><td class="num">411</td></tr><tr><td class="">Q4 2018</td><td class="num">252.7</td><td class="num">126.6</td><td class="num">225.1</td><td class="num">9.1</td><td class="num">498/500</td><td class="num">353</td><td class="num">402</td></tr><tr><td class="">Q3 2018</td><td class="num">332.7</td><td class="num">119.4</td><td class="num">204.9</td><td class="num">9.3</td><td class="num">498/500</td><td class="num">342</td><td class="num">401</td></tr><tr><td class="">Q2 2018</td><td class="num">313.2</td><td class="num">119.8</td><td class="num">193.1</td><td class="num">6.1</td><td class="num">499/500</td><td class="num">336</td><td class="num">404</td></tr><tr><td class="">Q1 2018</td><td class="num">301.6</td><td class="num">119.1</td><td class="num">195.1</td><td class="num">12.1</td><td class="num">497/500</td><td class="num">353</td><td class="num">406</td></tr></tbody></table></div></details>
+<p class="panel-note">Members at quarter end. "Reported" = members with earnings in their SEC filings / members.</p></div>
+
+<span class="nav-anchor" id="nowcast"></span>
+<div class="panel"><h2>Nowcast <span class="panel-note">Estimating a quarter while companies are still filing</span></h2>
+<div class="explain"><p>Members that have not filed yet are estimated from their previous quarter, scaled by how much the members that have filed changed from that quarter. The first nowcast published as the quarter's filings come in will be for Q4 2026, from late January 2027.</p>
+<p>The current nowcast, for Q3 2026, is in the latest <a href="/market-notes/">Market Note</a>; this panel shows how well the method has done on past quarters.</p></div>
+<p class="panel-note"><b>Backtest, 30 quarters (2019 to Q2 2026)</b></p>
+<div class="chart-container"><canvas id="chart-nowcast" role="img" aria-label="Line chart: nowcast backtest, median error by days after quarter end."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Days after quarter end</th><th scope="col" class="num">Members filed (median)</th><th scope="col" class="num">Buybacks: median error</th><th scope="col" class="num">Buybacks: mean error</th><th scope="col" class="num">Buybacks: same quarter last year</th><th scope="col" class="num">Dividends: median error</th><th scope="col" class="num">Dividends: mean error</th><th scope="col" class="num">Dividends: same quarter last year</th></tr></thead><tbody><tr><td class="">14 days</td><td class="num">4%</td><td class="num">20.6%</td><td class="num">24.5%</td><td class="num">16.8%</td><td class="num">9.7%</td><td class="num">20.0%</td><td class="num">6.5%</td></tr><tr><td class="">21 days</td><td class="num">7%</td><td class="num">17.4%</td><td class="num">21.0%</td><td class="num">16.8%</td><td class="num">6.4%</td><td class="num">11.4%</td><td class="num">6.5%</td></tr><tr><td class="">28 days</td><td class="num">24%</td><td class="num">5.5%</td><td class="num">8.6%</td><td class="num">16.8%</td><td class="num">2.8%</td><td class="num">3.8%</td><td class="num">6.5%</td></tr><tr><td class="">35 days</td><td class="num">57%</td><td class="num">3.2%</td><td class="num">5.0%</td><td class="num">16.8%</td><td class="num">1.4%</td><td class="num">2.3%</td><td class="num">6.5%</td></tr><tr><td class="">42 days</td><td class="num">82%</td><td class="num">2.8%</td><td class="num">3.5%</td><td class="num">16.8%</td><td class="num">0.6%</td><td class="num">1.3%</td><td class="num">6.5%</td></tr><tr><td class="">49 days</td><td class="num">83%</td><td class="num">2.8%</td><td class="num">3.0%</td><td class="num">16.8%</td><td class="num">0.5%</td><td class="num">0.9%</td><td class="num">6.5%</td></tr><tr><td class="">56 days</td><td class="num">86%</td><td class="num">1.7%</td><td class="num">2.2%</td><td class="num">16.8%</td><td class="num">0.3%</td><td class="num">0.6%</td><td class="num">6.5%</td></tr><tr><td class="">63 days</td><td class="num">90%</td><td class="num">1.4%</td><td class="num">1.6%</td><td class="num">16.8%</td><td class="num">0.2%</td><td class="num">0.3%</td><td class="num">6.5%</td></tr><tr><td class="">70 days</td><td class="num">92%</td><td class="num">1.0%</td><td class="num">1.1%</td><td class="num">16.8%</td><td class="num">0.1%</td><td class="num">0.3%</td><td class="num">6.5%</td></tr><tr><td class="">84 days</td><td class="num">94%</td><td class="num">0.6%</td><td class="num">0.8%</td><td class="num">16.8%</td><td class="num">0.0%</td><td class="num">0.2%</td><td class="num">6.5%</td></tr></tbody></table></div></details>
+<p class="panel-note">Absolute error as a share of the quarter's final total. Filed figures as first reported. The method was chosen on these same quarters, so its errors here are likely smaller than they will be going forward.</p></div>
+
+<span class="nav-anchor" id="check"></span>
+<div class="panel"><h2>Check against S&amp;P DJI <span class="panel-note">S&amp;P's published totals vs totals from SEC filings, $ billions</span></h2>
+<div class="explain"><p>Buybacks agree within about 1%. Dividends from the filings run 3% to 7% higher and GAAP earnings 5% to 9% higher than S&amp;P's &ldquo;as reported&rdquo; earnings; the cause has not been established.</p></div>
+<div class="chart-container"><canvas id="chart-check" role="img" aria-label="Bar chart: difference between the filing totals and S&amp;P DJI&#x27;s published totals, percent."></canvas></div>
+<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Period</th><th scope="col" class="num">S&amp;P buybacks</th><th scope="col" class="num">Filings</th><th scope="col" class="num">Diff</th><th scope="col" class="num">S&amp;P dividends</th><th scope="col" class="num">Filings</th><th scope="col" class="num">Diff</th><th scope="col" class="num">S&amp;P earnings</th><th scope="col" class="num">Filings</th><th scope="col" class="num">Diff</th></tr></thead><tbody><tr><td class="">2018</td><td class="num">806.4</td><td class="num">818.2</td><td class="num">+1.5%</td><td class="num">456.3</td><td class="num">484.9</td><td class="num">+6.3%</td><td class="num">1,119.4</td><td class="num">1,200.2</td><td class="num">+7.2%</td></tr><tr><td class="">2019</td><td class="num">728.7</td><td class="num">732.0</td><td class="num">+0.4%</td><td class="num">485.5</td><td class="num">510.7</td><td class="num">+5.2%</td><td class="num">1,158.2</td><td class="num">1,265.2</td><td class="num">+9.2%</td></tr><tr><td class="">2020</td><td class="num">519.8</td><td class="num">519.6</td><td class="num">-0.0%</td><td class="num">483.2</td><td class="num">518.3</td><td class="num">+7.3%</td><td class="num">784.2</td><td class="num">854.4</td><td class="num">+9.0%</td></tr><tr><td class="">2021</td><td class="num">881.7</td><td class="num">879.8</td><td class="num">-0.2%</td><td class="num">511.2</td><td class="num">543.4</td><td class="num">+6.3%</td><td class="num">1,675.2</td><td class="num">1,827.2</td><td class="num">+9.1%</td></tr><tr><td class="">2022</td><td class="num">922.7</td><td class="num">928.2</td><td class="num">+0.6%</td><td class="num">564.6</td><td class="num">592.2</td><td class="num">+4.9%</td><td class="num">1,453.4</td><td class="num">1,542.7</td><td class="num">+6.1%</td></tr><tr><td class="">2023</td><td class="num">795.2</td><td class="num">792.9</td><td class="num">-0.3%</td><td class="num">588.2</td><td class="num">617.0</td><td class="num">+4.9%</td><td class="num">1,610.7</td><td class="num">1,758.9</td><td class="num">+9.2%</td></tr><tr><td class="">2024</td><td class="num">942.5</td><td class="num">938.2</td><td class="num">-0.5%</td><td class="num">629.6</td><td class="num">668.5</td><td class="num">+6.2%</td><td class="num">1,771.2</td><td class="num">1,893.8</td><td class="num">+6.9%</td></tr><tr><td class="">Q4 2024</td><td class="num">243.2</td><td class="num">241.5</td><td class="num">-0.7%</td><td class="num">167.6</td><td class="num">172.1</td><td class="num">+2.7%</td><td class="num">488.5</td><td class="num">514.9</td><td class="num">+5.4%</td></tr><tr><td class="">Q1 2025</td><td class="num">293.4</td><td class="num">292.5</td><td class="num">-0.3%</td><td class="num">164.1</td><td class="num">175.1</td><td class="num">+6.7%</td><td class="num">456.6</td><td class="num">482.4</td><td class="num">+5.6%</td></tr><tr><td class="">Q2 2025</td><td class="num">234.6</td><td class="num">233.9</td><td class="num">-0.3%</td><td class="num">165.2</td><td class="num">171.3</td><td class="num">+3.7%</td><td class="num">498.9</td><td class="num">530.2</td><td class="num">+6.3%</td></tr><tr><td class="">Q3 2025</td><td class="num">249.0</td><td class="num">248.6</td><td class="num">-0.2%</td><td class="num">168.1</td><td class="num">179.6</td><td class="num">+6.9%</td><td class="num">550.7</td><td class="num">581.9</td><td class="num">+5.7%</td></tr></tbody></table></div></details></div>
+
+<span class="nav-anchor" id="how"></span>
+<div class="panel"><h2>How the premium is built <span class="panel-note">With the numbers for Dec 2026</span></h2>
+<div class="explain"><p>The implied premium is the extra return over the 10-year Treasury that makes the cash the index is expected to return to shareholders worth exactly the index level. The map shows how each source feeds the result; the four steps below give the arithmetic.</p></div>
+<figure class="relmap"><svg viewBox="-2 -2 1010 544" role="img" aria-label="Diagram: how the sources feed the inputs, the cash flows and the implied premium, and how the same filings feed the quarterly totals and the Market Notes.">
+<defs><marker id="m-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="m-ah"/></marker></defs>
+<path d="M236,34.0 C244.0,34.0 244.0,34.0 252,34.0" class="m-e" marker-end="url(#m-arr)"/><path d="M236,124.0 C244.0,124.0 244.0,34.0 252,34.0" class="m-e" marker-end="url(#m-arr)"/><path d="M236,34.0 C244.0,34.0 244.0,124.0 252,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M236,304.0 C244.0,304.0 244.0,259.0 252,259.0" class="m-e" marker-end="url(#m-arr)"/><path d="M236,214.0 C244.0,214.0 244.0,259.0 252,259.0" class="m-e" marker-end="url(#m-arr)"/><path d="M236,394.0 C244.0,394.0 244.0,394.0 252,394.0" class="m-e" marker-end="url(#m-arr)"/><path d="M236,214.0 C244.0,214.0 244.0,394.0 252,394.0" class="m-e" marker-end="url(#m-arr)"/><path d="M492,34.0 C500.0,34.0 500.0,124.0 508,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M492,124.0 C500.0,124.0 500.0,124.0 508,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M492,259.0 C500.0,259.0 500.0,124.0 508,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M492,394.0 C500.0,394.0 500.0,124.0 508,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M630.0,158 L630.0,221" class="m-e" marker-end="url(#m-arr)"/><path d="M748,124.0 C756.0,124.0 756.0,124.0 764,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M748,259.0 C756.0,259.0 756.0,124.0 764,124.0" class="m-e" marker-end="url(#m-arr)"/><path d="M886.0,158 L886.0,221" class="m-e" marker-end="url(#m-arr)"/><path d="M236,34.0 C244.0,34.0 244.0,504.0 252,504.0" class="m-e" marker-end="url(#m-arr)"/><path d="M492,504.0 C500.0,504.0 500.0,504.0 508,504.0" class="m-e" marker-end="url(#m-arr)"/>
+<g><rect x="0" y="0" width="236" height="68" rx="3" class="m-box"/><text x="10" y="20" class="m-t">SEC filings, 12 months</text><text x="10" y="41" class="m-v">$1,835B cash returned</text><text x="10" y="58" class="m-s">GAAP earnings $2,830B</text></g><g><rect x="0" y="90" width="236" height="68" rx="3" class="m-box"/><text x="10" y="110" class="m-t">Yahoo Finance</text><text x="10" y="131" class="m-v">S&amp;P 500 at 7,345</text><text x="10" y="148" class="m-s">members' value $67.0T</text></g><g><rect x="0" y="180" width="236" height="68" rx="3" class="m-box"/><text x="10" y="200" class="m-t">FRED</text><text x="10" y="221" class="m-v">10-year Treasury 4.93%</text></g><g><rect x="0" y="270" width="236" height="68" rx="3" class="m-box"/><text x="10" y="290" class="m-t">FactSet EPS, 2025&#8211;2027</text><text x="10" y="311" class="m-v">$275 &#183; $367 &#183; $428</text><text x="10" y="328" class="m-s">issue 2026-11-20 p25</text></g><g><rect x="0" y="360" width="236" height="68" rx="3" class="m-box"/><text x="10" y="380" class="m-t">Return on equity</text><text x="10" y="401" class="m-v">19.54%</text><text x="10" y="418" class="m-s">10-year average</text></g><g><rect x="256" y="0" width="236" height="68" rx="3" class="m-box"/><text x="266" y="20" class="m-t">Cash per index unit</text><text x="266" y="41" class="m-v">201.23 a year</text><text x="266" y="58" class="m-s">cash &#215; index / value</text></g><g><rect x="256" y="90" width="236" height="68" rx="3" class="m-box"/><text x="266" y="110" class="m-t">Payout ratio now</text><text x="266" y="131" class="m-v">64.8%</text><text x="266" y="148" class="m-s">cash / earnings</text></g><g><rect x="256" y="225" width="236" height="68" rx="3" class="m-box"/><text x="266" y="245" class="m-t">Growth, years 1&#8211;5</text><text x="266" y="266" class="m-v">14.96% a year</text><text x="266" y="283" class="m-s">fades to the Treasury rate</text></g><g><rect x="256" y="360" width="236" height="68" rx="3" class="m-box"/><text x="266" y="380" class="m-t">Payout in year 5</text><text x="266" y="401" class="m-v">74.8%</text><text x="266" y="418" class="m-s">1 &#8722; Treasury / ROE</text></g><g><rect x="512" y="90" width="236" height="68" rx="3" class="m-box"/><text x="522" y="110" class="m-t">Cash flows, years 1&#8211;5</text><text x="522" y="131" class="m-v">211.0 &#8230; 412.5</text><text x="522" y="148" class="m-s">earnings &#215; payout</text></g><g><rect x="512" y="225" width="236" height="68" rx="3" class="m-box"/><text x="522" y="245" class="m-t">After year 5</text><text x="522" y="266" class="m-v">value 9,190</text><text x="522" y="283" class="m-s">grows at the Treasury rate</text></g><g><rect x="768" y="90" width="236" height="68" rx="3" class="m-box"/><text x="778" y="110" class="m-t">Solve: value = index</text><text x="778" y="131" class="m-v">r = 9.64%</text><text x="778" y="148" class="m-s">index 7,345</text></g><a href="#erp"><g><rect x="768" y="225" width="236" height="68" rx="3" class="m-box m-hi"/><text x="778" y="245" class="m-t">Implied premium</text><text x="778" y="266" class="m-v">4.71%</text><text x="778" y="283" class="m-s">r &#8722; Treasury</text></g></a><a href="#quarters"><g><rect x="256" y="470" width="236" height="68" rx="3" class="m-box"/><text x="266" y="490" class="m-t">Totals by quarter</text><text x="266" y="511" class="m-v">Q2 2026: buybacks $281B</text><text x="266" y="528" class="m-s">history on this page</text></g></a><a href="/market-notes/"><g><rect x="512" y="470" width="236" height="68" rx="3" class="m-box"/><text x="522" y="490" class="m-t">Market Notes</text><text x="522" y="511" class="m-v">each quarter in detail</text><text x="522" y="528" class="m-s">sectors, largest buyers</text></g></a>
+</svg><figcaption class="panel-note">Values for Dec 2026 (sample day Nov 30, 2026). The premium box links to the chart; the bottom row links to the quarterly history and the Market Notes.</figcaption></figure>
+<div class="flow">
+  <div class="flow-step"><div class="flow-h">1 &middot; Sources, Nov 30, 2026</div>
+    <div class="flow-box"><span class="flow-src">Yahoo Finance</span><b>S&amp;P 500 close</b><span class="flow-v">7,344.73</span></div>
+    <div class="flow-box"><span class="flow-src">FRED, DGS10</span><b>10-year Treasury</b><span class="flow-v">4.93%</span></div>
+    <div class="flow-box"><span class="flow-src">SEC EDGAR filings</span><b>Members' trailing 12 months</b><span class="flow-v">$1,834.8B cash returned</span><span class='flow-x'>dividends $731.9B + buybacks $1,103.0B; GAAP earnings $2,829.9B</span></div>
+    <div class="flow-box"><span class="flow-src">Yahoo Finance</span><b>Members' market value</b><span class="flow-v">$66,970B</span></div>
+    <div class="flow-box"><span class="flow-src">FactSet Earnings Insight, 2026-11-20 p25</span><b>Analysts' earnings per share, index</b><span class="flow-v">2025: $274.72 &middot; 2026: $366.76 &middot; 2027: $428.14</span><span class='flow-x'>growth 2026: +33.5% &middot; 2027: +16.7%</span></div>
+    <div class="flow-box"><span class="flow-src">S&amp;P DJI, multpl.com, SEC filings</span><b>10-year average return on equity</b><span class="flow-v">19.54%</span><span class='flow-x'>operating earnings / book value for 2017&ndash;2025, plus the last 12 months on GAAP earnings (24.6%)</span></div>
+  </div>
+  <div class="flow-step"><div class="flow-h">2 &middot; Per index unit</div>
+    <p class="flow-note">Totals are put on the index's scale: &times; index / market value = &times; 0.1097.</p>
+    <div class="flow-box"><span class="flow-src">dividends + buybacks</span><b>Cash returned, 12 months</b><span class="flow-v">201.23</span></div>
+    <div class="flow-box"><span class="flow-src">GAAP</span><b>Earnings, 12 months</b><span class="flow-v">310.35</span></div>
+    <div class="flow-box"><span class="flow-src">cash returned / earnings</span><b>Payout ratio now</b><span class="flow-v">64.8%</span></div>
+    <div class="flow-box"><span class="flow-src">sustainable: 1 &minus; Treasury / ROE</span><b>Payout ratio in year 5</b><span class="flow-v">74.8%</span><span class='flow-x'>the payout moves to it in equal steps over 5 years</span></div>
+    <div class="flow-box"><span class="flow-src">average of the path</span><b>Earnings growth, years 1-5</b><span class="flow-v">14.96% a year</span><span class='flow-x'>2026, 2027 from analysts, then falling in equal steps to the Treasury rate by year 5</span></div>
+  </div>
+  <div class="flow-step"><div class="flow-h">3 &middot; Expected cash flows</div>
+    <p class="flow-note">Earnings start from the 2025 figure and grow at the 5-year average; after year 5 they grow at the Treasury rate.</p>
+    <div class="table-wrap"><table class="flow-t"><thead><tr><th scope="col"></th><th scope="col" class="num">Earnings</th><th scope="col" class="num">Payout</th><th scope="col" class="num">Cash flow</th></tr></thead><tbody><tr><td>Year 1</td><td class="num">315.83</td><td class="num">66.8%</td><td class="num">211.04</td></tr><tr><td>Year 2</td><td class="num">363.09</td><td class="num">68.8%</td><td class="num">249.83</td></tr><tr><td>Year 3</td><td class="num">417.41</td><td class="num">70.8%</td><td class="num">295.50</td></tr><tr><td>Year 4</td><td class="num">479.87</td><td class="num">72.8%</td><td class="num">349.24</td></tr><tr><td>Year 5</td><td class="num">551.68</td><td class="num">74.8%</td><td class="num">412.45</td></tr><tr><td>After year 5</td><td class="num">578.88</td><td class="num">74.8%</td><td class="num">432.79</td></tr></tbody></table></div>
+    <div class="flow-box"><span class="flow-src">cash flow after year 5 / (r &minus; Treasury)</span><b>Value after year 5</b><span class="flow-v">9,190</span></div>
+  </div>
+  <div class="flow-step"><div class="flow-h">4 &middot; Solve</div>
+    <p class="flow-note">Find the discount rate r at which the present value of the cash flows equals the index level (7,344.73). Year 1 counts only the part of the year left (0.08 of a year).</p>
+    <div class="flow-box"><span class="flow-src">solved</span><b>Expected return on stocks, r</b><span class="flow-v">9.64%</span></div>
+    <div class="flow-box flow-result"><span class="flow-src">r &minus; 10-year Treasury</span><b>Implied equity risk premium</b><span class="flow-v">4.71%</span></div>
+  </div>
+</div></div>
+
+<span class="nav-anchor" id="method"></span>
+<div class="panel"><h2>Method <span class="panel-note">How the figures are built</span></h2><div class="explain">
+<p><strong>Members.</strong> The index's members at each month or quarter end, from dated past versions of Wikipedia's list of S&amp;P 500 companies, cross-checked against an independent public history (github.com/fja05680/sp500).</p>
+<p><strong>Figures.</strong> From each company's XBRL data on SEC EDGAR: buybacks are cash paid to repurchase common stock plus shares withheld for employee taxes on vested stock pay; dividends are cash dividends paid; earnings are GAAP net income attributable to the company (from continuing operations in the ERP inputs). Where a company does not report the cash-paid figure, the nearest reported item stands in: dividends declared, the cost of shares repurchased, or net income including minority interests; these have not been reconciled to each company&rsquo;s statements. Fiscal quarters go to the calendar quarter holding their midpoint. Company totals, not float-weighted.</p>
+<p><strong>Market value.</strong> Close times shares outstanding from Yahoo Finance, each company under its current ticker on SEC's list. Members delisted since (mostly acquired) have no Yahoo price and are left out; the "Priced" column shows how many.</p>
+<p><strong>The ERP model.</strong> Aswath Damodaran&rsquo;s implied-premium model, as set out in his paper <i>Equity Risk Premiums (ERP): Determinants, Estimation, and Implications &ndash; The 2026 Edition</i> (March 2026) and used in the implied premium he publishes at the start of each month on <a href="https://pages.stern.nyu.edu/~adamodar/">his NYU Stern site</a>. The cash-flow equations are the same as his spreadsheet&rsquo;s: given the inputs in his June 2026 spreadsheet, this code returns his published 4.18%. The inputs are not built exactly as his are; the differences are listed under <i>Where the inputs differ from his</i>. This page runs his model on public inputs: index level, 10-year Treasury, analysts' earnings forecasts, GAAP earnings and a payout adjusted to a sustainable level using a 10-year average return on equity. Each month uses the index close, 10-year Treasury and FactSet forecasts of its sample day (the previous month's last trading day). The trailing earnings, dividends, buybacks and the market value used to put them per index unit come from the filings and Yahoo Finance; the dashed line keeps S&amp;P's last published trailing figures with everything else the same.</p>
+<p><strong>Earnings: GAAP.</strong> Trailing earnings are GAAP net income from continuing operations as filed with the SEC, and so is the latest row of the return on equity. Damodaran&rsquo;s earnings come from his own data providers; in most years checked (2016 to 2024, except 2020) his yearly figures equal S&amp;P DJI&rsquo;s operating earnings, which leave out items S&amp;P judges non-recurring. Because the earnings differ, this premium will always differ from his, even with the same model.</p>
+<p><strong>Check.</strong> Damodaran&rsquo;s published start-of-month figures are used only to check the result, never as inputs. Against his trailing-12-month, adjusted-payout estimate (<a href="https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx">ERPbymonth.xlsx</a>), the premium here is within 0.06 points in 13 of 18 months from Jul 2025 to Dec 2026; the larger gaps are Sep 2025 (+0.18), Jan 2026 (&minus;0.53), Sep 2026 (+0.16), Nov 2026 (+0.08), Dec 2026 (+0.09). January 2026 is lower because no FactSet issue before December 31, 2025 showed a 2027 estimate (see <i>Analysts' forecasts</i>); the other gaps have no established cause.</p>
+<p><strong>Why the two differ.</strong> (1) Earnings: GAAP here, his providers&rsquo; figures there (above). (2) Analysts&rsquo; forecasts: the same three yearly earnings levels and growth from their ratios, but from FactSet; his come from his own providers. (3) Trailing cash returned and earnings: his headline uses figures updated each quarter; here they are updated each month from the filings. (4) Return on equity: his is the average of ten rows, the nine latest completed years and the trailing four quarters, with operating earnings over book value; here the rows are the same, but the trailing row uses GAAP earnings over the members&rsquo; shareholders&rsquo; equity a year earlier (SEC filings), and 2025 uses S&amp;P&rsquo;s operating earnings for the 12 months to September 2025 over filings equity, because S&amp;P has not published operating earnings for the fourth quarter of 2025. A year enters the average from the March sample day after it ends, as in his note that a year&rsquo;s update comes in March; his December 2026 spreadsheet still ends at 2024. Shareholders&rsquo; equity from the filings is about 7% above the book value implied by S&amp;P&rsquo;s per-share figure for 2024; the difference has not been reconciled. (5) Timing of the first cash flow: in his December 2026 spreadsheet the estimate is dated November, so the first year counts 2/12 of a year; here December counts 1/12.</p>
+<p><strong>Analysts' forecasts.</strong> From FactSet's weekly Earnings Insight (public PDFs), the chart &ldquo;S&amp;P 500 Calendar Year Bottom-Up EPS Actuals &amp; Estimates&rdquo;: its last three bars are the base year and the next two, and growth is the ratio of each to the one before, as in Damodaran&rsquo;s spreadsheet. Each month uses the latest issue on or before its sample day, so nothing published later is used. FactSet&rsquo;s figures are analysts&rsquo; estimates of earnings per share as companies and analysts adjust them, not GAAP. In January 2026 the chart still showed 2024 to 2026 (its first 2027 figure appeared in January 2026 issues), so that month uses 2024 as the base year.</p>
+<p><strong>Limits.</strong> Two banks that failed in 2023 (First Republic, Signature Bank) have no XBRL data on EDGAR. Recent quarters are preliminary until every member has filed.</p>
+</div></div>
+
+  <div class="source-note">
+    <p><b>Data sources:</b> SEC EDGAR, the members' <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">XBRL filings</a> (earnings, dividends, buybacks); FactSet, <a href="https://insight.factset.com/topic/earnings">Earnings Insight</a> (analysts' growth forecasts); Yahoo Finance (prices and shares outstanding); FRED, <a href="https://fred.stlouisfed.org/series/DGS10">10-year Treasury yield</a>; S&amp;P DJI's published index totals for the check and the market value through 2024; method: Aswath Damodaran, NYU Stern (<a href="https://pages.stern.nyu.edu/~adamodar/">Damodaran Online</a>); index members from Wikipedia's dated list, cross-checked with <a href="https://github.com/fja05680/sp500">fja05680/sp500</a>. Gathered and computed by SENS ADVISOR. This page is not affiliated with any of these sources.</p>
+    <p><b>Downloads:</b> <a href="erp_monthly.csv">ERP by month</a> &bull; <a href="erp_change.csv">ERP change breakdown</a> &bull; <a href="inputs_monthly.csv">Inputs by month</a> &bull; <a href="payout_yields_annual.csv">Payout yields by year</a> &bull; <a href="sp500_quarterly.csv">Index totals by quarter</a> &bull; <a href="company_quarterly.csv">Company figures by quarter</a> &bull; <a href="nowcast_backtest.csv">Nowcast backtest</a> &bull; <a href="factset_eps_levels.csv">FactSet EPS readings</a> &bull; <a href="roe_rows_monthly.csv">Return on equity rows by month</a></p>
+  </div>
+
+  <footer class="footer">
+    <p class="footer-built">Built by SENS ADVISOR. <a href="/#contact">Discuss a business challenge &rarr;</a></p>
+    <p>&copy; <span id="copyright-year">2026</span> Sens ABI LLC. All rights reserved. | Standard W9/1099 Process for US Clients</p>
+  </footer>
+<script>document.getElementById('copyright-year').textContent=new Date().getFullYear();</script>
+</div>
+<script src="/assets/vendor/chart-4.5.1.umd.js"></script>
+<script>
+  // Chart specs written by build_page.py; drawn in the dashboards' Chart.js style.
+  const SPECS = {"chart-erp": {"type": "line", "labels": ["Jul 2025", "Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"], "digits": 2, "suffix": "%", "series": [{"label": "Implied ERP, inputs from SEC filings", "data": [3.958, 3.873, 3.86, 3.773, 3.746, 3.819, 3.645, 4.175, 4.391, 4.693, 4.247, 4.118, 4.361, 4.267, 4.3, 4.208, 4.488, 4.71]}, {"label": "Same model, S&P's last published inputs", "data": [3.939, 3.857, 3.849, 3.764, 3.74, 3.816, 3.641, 4.174, 4.387, 4.689, 4.252, 4.124, 4.371, 4.29, 4.324, 4.232, 4.518, 4.745], "color": 1, "dash": true}, {"label": "Damodaran's published figure (check only)", "data": [3.94, 3.84, 3.68, 3.78, 3.73, 3.79, 4.18, 4.17, 4.38, 4.67, 4.24, 4.18, 4.3, 4.28, 4.14, 4.2, 4.41, 4.62], "color": 3, "points": true, "noline": true}]}, "chart-change": {"type": "bar", "stacked": true, "labels": ["Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"], "digits": 1, "suffix": " bp", "series": [{"label": "Prices", "data": [-8.35, -7.21, -13.09, -8.31, -0.48, 0.2, -4.85, 3.59, 23.1, -43.48, -20.41, 4.35, 0.55, -10.67, 1.9, 3.89, 14.02], "color": 0}, {"label": "Treasury", "data": [-3.99, 4.24, 2.04, 1.43, 2.58, -4.6, -2.37, 9.95, -11.97, -3.3, -1.56, 0.32, -10.2, 0.0, -17.43, 11.44, 0.34], "color": 2}, {"label": "Payouts", "data": [-0.19, -0.33, -0.11, -0.31, -0.26, -0.03, -0.3, 0.25, 0.07, -0.86, -0.1, -0.38, -1.35, -0.28, -0.06, -0.55, -0.35], "color": 3}, {"label": "Growth", "data": [2.71, 0.38, 1.0, 3.13, 3.86, 2.73, 58.72, 6.0, 12.99, 0.98, 6.98, 17.86, -0.98, 11.52, 4.1, 10.83, 5.34], "color": 4}, {"label": "Other", "data": [1.33, 1.66, 1.46, 1.28, 1.67, -15.69, 1.76, 1.8, 6.07, 2.08, 2.2, 2.15, 2.58, 2.69, 2.32, 2.35, 2.81], "color": 1}]}, "chart-rates": {"type": "line", "labels": ["Jul 2025", "Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"], "digits": 2, "suffix": "%", "series": [{"label": "10-year Treasury", "data": [4.24, 4.37, 4.23, 4.16, 4.11, 4.02, 4.18, 4.26, 3.97, 4.3, 4.4, 4.45, 4.44, 4.75, 4.75, 5.29, 4.94, 4.93], "color": 1}, {"label": "Cash yield (dividends + buybacks, 12 months)", "data": [3.108, 3.025, 2.959, 2.836, 2.791, 2.778, 2.772, 2.739, 2.808, 2.96, 2.68, 2.619, 2.631, 2.632, 2.628, 2.641, 2.663, 2.74]}, {"label": "Earnings yield (GAAP, 12 months)", "data": [3.653, 3.588, 3.568, 3.443, 3.454, 3.496, 3.496, 3.506, 3.561, 3.746, 3.517, 3.454, 3.534, 3.782, 3.836, 3.869, 4.028, 4.226], "color": 2}]}, "chart-growth": {"type": "line", "labels": ["Jul 2025", "Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"], "digits": 1, "suffix": "%", "series": [{"label": "Analysts' growth, this year", "data": [8.72, 9.04, 10.48, 10.13, 10.24, 11.35, 11.5, 14.0, 14.41, 17.87, 19.87, 23.41, 24.17, 27.88, 31.49, 31.54, 32.48, 33.5]}, {"label": "Next year", "data": [13.6, 13.86, 13.19, 13.51, 13.96, 13.99, 14.35, 15.41, 15.79, 16.5, 15.69, 15.09, 16.58, 14.73, 14.81, 15.39, 16.48, 16.74], "color": 2}, {"label": "5-year average used by the model", "data": [8.84, 9.05, 9.02, 9.05, 9.22, 9.42, 9.65, 10.59, 10.7, 11.78, 11.88, 12.31, 13.04, 13.1, 13.76, 14.23, 14.69, 14.96], "color": 3, "dash": true}]}, "chart-quarters": {"type": "bar", "labels": ["Q1 2018", "Q2 2018", "Q3 2018", "Q4 2018", "Q1 2019", "Q2 2019", "Q3 2019", "Q4 2019", "Q1 2020", "Q2 2020", "Q3 2020", "Q4 2020", "Q1 2021", "Q2 2021", "Q3 2021", "Q4 2021", "Q1 2022", "Q2 2022", "Q3 2022", "Q4 2022", "Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023", "Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026", "Q3 2026 (prelim)"], "digits": 1, "prefix": "$", "suffix": "B", "series": [{"label": "Buybacks", "data": [195.12, 193.07, 204.89, 225.14, 205.1, 165.39, 179.02, 182.46, 197.47, 88.84, 103.23, 130.03, 177.95, 197.96, 233.13, 270.77, 280.65, 228.62, 210.37, 208.59, 213.82, 172.84, 186.5, 219.77, 235.67, 233.06, 227.94, 241.57, 292.49, 233.89, 248.59, 258.24, 321.78, 281.25, 239.42]}, {"label": "Dividends", "data": [119.05, 119.77, 119.43, 126.61, 127.67, 125.59, 125.61, 131.84, 144.27, 125.85, 122.32, 125.9, 137.11, 130.73, 135.57, 139.97, 145.87, 146.75, 149.78, 149.78, 155.94, 149.67, 151.11, 160.28, 169.42, 162.27, 164.77, 172.08, 175.08, 171.32, 179.65, 178.31, 190.51, 185.24, 178.12], "color": 1}]}, "chart-payout": {"type": "bar", "stacked": true, "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "12m to Dec 2026"], "digits": 2, "suffix": "%", "series": [{"label": "Dividend yield", "data": [2.306, 1.908, 1.637, 1.346, 1.843, 1.541, 1.342, 1.151, 1.093], "color": 1}, {"label": "Buyback yield", "data": [3.891, 2.735, 1.641, 2.18, 2.889, 1.98, 1.884, 1.689, 1.647]}, {"label": "Net payout yield", "type": "line", "data": [6.023, 4.464, 3.036, 3.401, 4.601, 3.417, 3.126, 2.759, 2.636], "color": 3, "points": true}, {"label": "Earnings yield", "type": "line", "data": [5.708, 4.728, 2.699, 4.528, 4.801, 4.393, 3.803, 3.544, 4.226], "color": 2, "points": true, "dash": true}]}, "chart-nowcast": {"type": "line", "labels": ["14 days", "21 days", "28 days", "35 days", "42 days", "49 days", "56 days", "63 days", "70 days", "84 days"], "digits": 1, "suffix": "%", "series": [{"label": "Buybacks, nowcast", "data": [20.64, 17.43, 5.54, 3.22, 2.83, 2.8, 1.75, 1.41, 0.97, 0.56], "points": true}, {"label": "Dividends, nowcast", "data": [9.68, 6.37, 2.8, 1.37, 0.59, 0.47, 0.31, 0.16, 0.12, 0.04], "color": 2, "points": true}, {"label": "Buybacks, same quarter last year", "data": [16.78, 16.78, 16.78, 16.78, 16.78, 16.78, 16.78, 16.78, 16.78, 16.78], "color": 1, "dash": true}]}, "chart-check": {"type": "bar", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "Q4 2024", "Q1 2025", "Q2 2025", "Q3 2025"], "digits": 1, "suffix": "%", "series": [{"label": "Buybacks", "data": [1.47, 0.44, -0.04, -0.22, 0.6, -0.28, -0.47, -0.71, -0.33, -0.29, -0.17], "color": 0}, {"label": "Dividends", "data": [6.26, 5.2, 7.28, 6.29, 4.89, 4.89, 6.18, 2.7, 6.69, 3.73, 6.88], "color": 2}, {"label": "GAAP earnings", "data": [7.22, 9.23, 8.96, 9.07, 6.14, 9.2, 6.92, 5.39, 5.64, 6.29, 5.67], "color": 3}]}};
+  const chartFont = { family: "'Source Code Pro', monospace" };
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const palette = () => [css("--signal") || "#008f43", css("--secondary-text") || "#666", "#3a86a8", "#d1793f", "#8a63b8"];
+  const charts = [];
+  function drawCharts() {
+    charts.splice(0).forEach(c => c.destroy());
+    Chart.defaults.font.family = chartFont.family;
+    Chart.defaults.color = css("--chart-text") || "#333";
+    Chart.defaults.borderColor = css("--chart-grid") || "#ddd";
+    const pal = palette();
+    for (const [id, sp] of Object.entries(SPECS)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const fmtv = v => (sp.prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: sp.digits, maximumFractionDigits: sp.digits }) + (sp.suffix || "");
+      charts.push(new Chart(el, {
+        type: sp.type,
+        data: { labels: sp.labels, datasets: sp.series.map(s => ({
+          type: s.type || sp.type, label: s.label, data: s.data, order: (s.type || sp.type) === "line" ? 0 : 1,
+          ...(sp.stacked ? { stack: (s.type || sp.type) === "line" ? "line-" + s.label : "bars" } : {}),
+          borderColor: pal[s.color || 0], backgroundColor: pal[s.color || 0],
+          borderWidth: (s.type || sp.type) === "bar" ? 0 : (s.dash ? 1.5 : 2.5), borderDash: s.dash ? [6, 5] : [],
+          showLine: !s.noline, pointRadius: s.points ? 3 : 0, pointHoverRadius: 4, tension: 0.15, spanGaps: true,
+        })) },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: false,
+          indexAxis: sp.horizontal ? "y" : "x",
+          interaction: { mode: "index", intersect: false, axis: sp.horizontal ? "y" : "x" },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 14, boxHeight: sp.type === "bar" ? 10 : 2, color: css("--chart-text"), font: chartFont } },
+            tooltip: { callbacks: { label: ctx => { const v = sp.horizontal ? ctx.parsed.x : ctx.parsed.y; return v == null ? null : " " + ctx.dataset.label + ": " + fmtv(v); } } },
+          },
+          scales: (() => {
+            const cat = { grid: { display: false }, stacked: !!sp.stacked, ticks: sp.horizontal ? { autoSkip: false } : { maxRotation: 0, autoSkip: true, autoSkipPadding: 12 } };
+            const val = { stacked: !!sp.stacked, ticks: { callback: v => fmtv(v) } };
+            return sp.horizontal ? { x: val, y: cat } : { x: cat, y: val };
+          })(),
+        },
+      }));
+    }
+  }
+  window.refreshAnalyticsTheme = drawCharts;
+  drawCharts();
+</script>
+<script>
+  // Scroll-progress back-to-top control.
+  (function () {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var backToTop = document.querySelector('.back-to-top');
+    var topControlFrame = 0;
+
+    function syncBackToTop() {
+      topControlFrame = 0;
+      if (!backToTop) return;
+      var scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      var revealAt = Math.max(420, window.innerHeight * 0.8);
+      var visible = window.scrollY > revealAt;
+      backToTop.style.setProperty('--top-progress', (progress * 360).toFixed(1) + 'deg');
+      backToTop.classList.toggle('is-visible', visible);
+      backToTop.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      backToTop.tabIndex = visible ? 0 : -1;
+    }
+
+    function queueTopControlSync() {
+      if (!topControlFrame) { topControlFrame = window.requestAnimationFrame(syncBackToTop); }
+    }
+
+    if (backToTop) {
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+      syncBackToTop();
+      window.addEventListener('scroll', queueTopControlSync, { passive: true });
+      window.addEventListener('resize', queueTopControlSync, { passive: true });
+    }
+  })();
+</script>
+</body>
+</html>
