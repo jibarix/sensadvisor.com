@@ -772,7 +772,6 @@
     <h1>Puerto Rico Reservoir Levels</h1>
     <p class="page-sub">Independent level comparison built from USGS sensor data against PRASA's published operating thresholds — not an official water-supply forecast.</p>
     <div class="monitor-meta">
-      <span><strong>Monitor</strong><br>Live gauge readings</span>
       <span><strong>Gauge cadence</strong><br>15&ndash;60 minutes</span>
       <span><strong>Sources</strong><br>USGS / PRASA</span>
     </div>
@@ -804,11 +803,6 @@
   <span class="nav-anchor" id="map"></span>
   <div class="panel">
     <h2>Where they are <span class="panel-note" id="map-note"></span></h2>
-    <div class="layer-banner layer-measured">
-      <span class="prov prov-measured">Level source: USGS</span>
-      <span class="prov prov-official">Threshold source: PRASA</span>
-      <span>Each dot is a damsite gauge, colored by the PRASA alert band its current level falls in. Select one for its detail and its level history.</span>
-    </div>
     <div class="map-wrap">
       <svg id="pr-map" role="group" aria-label="Map of Puerto Rico showing the monitored reservoirs"></svg>
       <div class="map-pop" id="map-pop" role="dialog" aria-label="Reservoir detail" hidden></div>
@@ -820,29 +814,19 @@
   <span class="nav-anchor" id="overview"></span>
   <div class="panel">
     <h2>Position within operating range <span class="panel-note">0% = Control line (lowest published) · 100% = Desborde crest (spillover)</span></h2>
-    <div class="layer-banner layer-official">
-      <span class="prov prov-measured">Level source: USGS</span>
-      <span class="prov prov-official">Threshold source: PRASA</span>
-      <span>Where each measured level sits between two of PRASA's official published lines.</span>
-    </div>
     <div class="explain">
-      <p>Each bar shows where a reservoir's measured level sits between its <b>Control</b> floor (PRASA's lowest published operating line, 0%) and its <b>Desborde</b> crest (the spillway, 100%). This is a <b>position within the operating range, not percent of total water volume</b> — a reservoir at 62% here is 62% of the way from its Control line up to the spillway, not holding 62% of its water. Bars are colored by the alert band the reservoir is currently in; reservoirs in the lowest operating bands sort to the top.</p>
+      <p>Position between PRASA's lines, not percent of water volume.</p>
     </div>
     <div class="chart-container tall"><canvas id="chart-overview" role="img" aria-label="Bar chart: each reservoir's position within its operating range, from the Control line (0%) to the Desborde crest (100%), coloured by PRASA alert band. The same figures are in the reservoir table below."></canvas></div>
     <div class="band-legend" id="band-legend"></div>
-    <div id="band-table-wrap"></div>
   </div>
 
   <!-- Storage capacity & sedimentation -->
   <span class="nav-anchor" id="storage"></span>
   <div class="panel">
-    <h2>Estimated usable capacity as of 2015 <span class="panel-note">Historical · DRNA/PRASA PIRA (2016) · % of original</span></h2>
-    <div class="layer-banner layer-historical">
-      <span class="prov prov-historical">Historical · 2015 estimate</span>
-      <span>PIRA (2016) estimates for 2015, extrapolated from each reservoir's last field bathymetric survey at the time (1997&ndash;2012). Newer USGS surveys exist for some reservoirs but are not included here, so present-day losses may be larger.</span>
-    </div>
+    <h2>Estimated usable capacity as of 2015 <span class="panel-note">% of original design storage · PIRA (2016)</span></h2>
     <div class="explain">
-      <p>Each bar is normalized to a reservoir's <b>original</b> design storage (100%): the solid blue part is the share PIRA estimated was still usable in 2015, the faded brown part is the share it estimated had silted in by then. These are not 2015 measurements: PIRA extrapolated each figure to 2015 from the reservoir's last field bathymetric survey, which dates from 1997 to 2012 depending on the reservoir (the hover shows the year; the two newest reservoirs had not been re-surveyed). Bars are ordered worst-first, so you can compare proportional loss regardless of reservoir size — Puerto Rico's older dams have lost heavily, several down to a third or less of their built capacity, reducing the water-storage buffer available during dry periods. Hover for the absolute volumes (Mm³). Source: DRNA/PRASA <i>Plan Integral de Recursos de Agua</i> (2016), Tabla 5.5. Present-day siltation may be greater; newer USGS surveys exist for some reservoirs but are not included here.</p>
+      <p>Estimates extrapolated from 1997&ndash;2012 surveys; newer USGS surveys are not included, so losses today may be larger.</p>
     </div>
     <div class="chart-container tall"><canvas id="chart-storage" role="img" aria-label="Stacked bar chart: for each reservoir, the share of original design storage estimated usable in 2015 and the share lost to sedimentation, ordered by largest loss first. Estimates from PIRA (2016)."></canvas></div>
   </div>
@@ -851,15 +835,14 @@
   <span class="nav-anchor" id="table"></span>
   <div class="panel">
     <h2>Reservoir status <span class="panel-note" id="table-note"></span></h2>
-    <div class="layer-banner layer-measured">
-      <span class="prov prov-measured">Level source: USGS</span>
-      <span>Live gauge readings. The <b>Status</b> column compares each level to PRASA's official bands; <b>Position</b> is location within the operating range, not percent of total volume.</span>
-    </div>
     <!-- Collapsed now that the map carries the per-reservoir read. The table stays because a
          map answers "where" and a table answers "which is worst" -- sorting nineteen rows by
          position or by 24h change is a question no amount of dots on an island can settle. -->
     <details class="table-details">
       <summary>Show all reservoirs as a sortable table</summary>
+    <div class="explain">
+      <p><b>Position</b> is the place within the operating range, not percent of total volume. <b>Status</b> compares each level with PRASA's bands; no official rationing announcement is implied.</p>
+    </div>
     <div class="table-wrap">
       <table id="res-table">
         <thead>
@@ -885,7 +868,7 @@
   <!-- History -->
   <span class="nav-anchor" id="history"></span>
   <div class="panel">
-    <h2>Level history <span class="panel-note">gauge elevation vs the five alert lines</span></h2>
+    <h2>Level history <span class="panel-note">Gauge elevation, m above sea level · PRASA's five alert lines, shaded and dashed</span></h2>
     <div class="controls">
       <label class="sr-only" for="hist-site">Reservoir</label>
       <select id="hist-site"></select>
@@ -898,11 +881,28 @@
     <div class="chart-container"><canvas id="chart-history" role="img" aria-label="Line chart: gauge elevation over time for the selected reservoir, against PRASA's five alert lines."></canvas></div>
     <div class="explain" style="margin-top:14px;">
       <p id="hist-note"></p>
+      <details class="table-details" id="hist-profile-wrap" hidden>
+        <summary>About this reservoir</summary>
+        <p id="hist-profile"></p>
+      </details>
     </div>
   </div>
 
+  <div class="panel">
+    <details class="table-details" id="method-details">
+      <summary>How this is measured</summary>
+    <div class="explain">
+      <p><b>What the bands mean.</b></p>
+      <div id="band-table-wrap"></div>
+      <p style="margin-top:14px;"><b>Operating-range chart.</b> Bars are sorted by alert band first, lowest band on top, then by position within the band.</p>
+      <p><b>Storage chart.</b> PIRA extrapolated each figure to 2015 from the reservoir's last field bathymetric survey (the hover shows the year; the two newest reservoirs had not been re-surveyed). Bars are ordered by share lost, largest first. Source: DRNA/PRASA <i>Plan Integral de Recursos de Agua</i> (2016), Tabla 5.5.</p>
+      <p><b>Levels:</b> <a href="https://waterservices.usgs.gov/">USGS Water Services</a> instantaneous values, parameter 72376 (reservoir elevation above local mean sea level, meters), from the USGS damsite gauges. <b>Alert lines (Desborde, Seguridad, Observación, Ajustes, Control):</b> transcribed from PRASA's "Monitoreo Diario de Embalses" chart and cross-checked against the dam-crest elevations in PIRA Tabla 3.5 (within about 1 m for ungated-overflow dams). <b>Reservoir facts</b> (storage and sedimentation, safe yield, dam type and size, basin, year, owner, uses): DRNA/PRASA <i>Plan Integral de Recursos de Agua</i> (PIRA), June 2016, Tabla 3.5 and Tabla 5.5; a 2015 snapshot.</p>
+    </div>
+    </details>
+  </div>
+
   <div class="source-note">
-    <p><b>Data source:</b> <a href="https://waterservices.usgs.gov/">USGS Water Services</a> instantaneous values, parameter 72376 (reservoir elevation above local mean sea level, meters), read from the damsite gauges the USGS operates for PR's principal embalses. <b>Alert bands (Desborde / Seguridad / Observación / Ajustes / Control):</b> transcribed from PRASA's official "Monitoreo Diario de Embalses" chart — independently corroborated by the dam-crest elevations in PIRA Tabla 3.5 (agreement within ~1 m for ungated-overflow dams). <b>Reservoir facts</b> (storage &amp; sedimentation, safe yield, dam type/size, basin, year, owner, uses): DRNA/PRASA <i>Plan Integral de Recursos de Agua</i> (PIRA), Junio 2016 — Tabla 3.5 (información general) and Tabla 5.5 (sedimentación); a 2015 snapshot. This page is not affiliated with USGS, PRASA, or PREPA; the status read is an independent indicator, not an official rationing notice.</p>
+    <p>Not affiliated with USGS, PRASA or PREPA. This is an independent indicator, not an official rationing notice.</p>
   </div>
 
   <footer class="footer">
@@ -1186,20 +1186,20 @@
       color = "#e04343";
       label = `${nConcern} reservoir${nConcern === 1 ? "" : "s"} in the Control band or lower`;
       reason = worst === 4
-        ? `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} in the Control band — below the Ajustes line, PRASA's lowest operating band. Water supply from ${worstNames.length === 1 ? "it" : "these"} is under the most stress. Being in this band does not by itself constitute or announce rationing.`
-        : `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} below the Control line, PRASA's lowest published operating line — the band it labels "Fuera de Servicio" (out of service). Water supply from ${worstNames.length === 1 ? "it" : "these"} is under the most stress.`;
+        ? `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} in the Control band, PRASA's lowest operating band. Water supply from ${worstNames.length === 1 ? "it" : "these"} is under the most stress. Being in this band does not by itself constitute or announce rationing.`
+        : `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} below the Control line, PRASA's lowest published line, the band it labels "Fuera de Servicio" (out of service). Water supply from ${worstNames.length === 1 ? "it" : "these"} is under the most stress.`;
     } else if (worst === 3) {
       color = "#d1793f";
       label = `${nAdjust} reservoir${nAdjust === 1 ? "" : "s"} in the adjustment band`;
-      reason = `${listNames(worstNames)} ${worstNames.length === 1 ? "has" : "have"} dropped into "Ajustes" — the adjustment band, one step above Control, the lowest operating band. Worth watching.`;
+      reason = `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} in Ajustes, one band above Control, PRASA's lowest operating band.`;
     } else if (worst === 2) {
       color = "#faa72a";
       label = `${nWatch} reservoir${nWatch === 1 ? "" : "s"} on watch`;
-      reason = `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} in the "Observación" band — below normal but above the adjustment threshold. No rationing indicated.`;
+      reason = `${listNames(worstNames)} ${worstNames.length === 1 ? "is" : "are"} in the Observación band, below normal. No rationing indicated.`;
     } else {
       color = "#76ad2a";
       label = "Reservoirs healthy";
-      reason = "Every tracked reservoir is at or above its Seguridad line — normal-to-full operating range, no rationing indicated.";
+      reason = "Every tracked reservoir is at or above its Seguridad line. No rationing indicated.";
     }
 
     document.getElementById("status-dot").style.background = color;
@@ -1207,11 +1207,8 @@
     document.getElementById("status-label").textContent = label;
     document.getElementById("status-reason").textContent = reason;
     document.getElementById("reservoir-primary-value").textContent = ranked.length;
-    document.getElementById("reservoir-primary-status").textContent =
-      nConcern ? `${nConcern} in Control or lower`
-      : nAdjust ? `${nAdjust} in Ajustes`
-      : nWatch ? `${nWatch} in Observación`
-      : "All at or above Seguridad";
+    // The band count is in the heading beside it, the chips and the tiles; clear the loading text.
+    document.getElementById("reservoir-primary-status").textContent = "";
 
     // Breakdown chips, worst-first, only nonzero bands.
     const order = ["Fuera de Servicio", "Control", "Ajustes", "Observación", "Seguridad", "Desborde"];
@@ -1220,11 +1217,9 @@
       .map(s => `<span class="chip"><span class="dot" style="background:${BANDS[s].color}"></span>${counts[s]} ${s}</span>`)
       .join("");
 
-    // Change line: how many reservoirs sit below normal, plus the 24h level
-    // direction across all sites. Reservoirs move slowly, so a full day is the
+    // Change line: the 24h level direction across all sites. Reservoirs move slowly, so a full day is the
     // right window (vs the generation/outage hero, which reads the last hour).
     // Arrow + words carry the meaning; kept muted to stay factual.
-    const nBelowNormal = ranked.filter(r => r.status_rank >= 2).length;
     let up = 0, down = 0;
     for (const r of statusRows) {
       const d = r.delta24h;
@@ -1237,9 +1232,8 @@
     let arrow = "→", word = "steady over 24h";
     if (down > up) { arrow = "↓"; word = "trending lower over 24h"; }
     else if (up > down) { arrow = "↑"; word = "trending higher over 24h"; }
-    const countPart = nBelowNormal > 0 ? `${nBelowNormal} below normal` : "All at or above normal";
     document.getElementById("status-change").innerHTML =
-      `<span>${countPart} · <span class="arrow">${arrow}</span> ${word}</span>`;
+      `<span><span class="arrow">${arrow}</span> ${word}</span>`;
 
     const latest = statusRows.reduce((m, r) => {
       const t = r.measured_at ? new Date(r.measured_at).getTime() : 0;
@@ -1247,7 +1241,7 @@
     }, 0);
     document.getElementById("status-timestamp").innerHTML =
       `<span class="prov prov-measured">Level source: USGS</span> <span class="prov prov-official">Threshold source: PRASA</span> `
-      + (latest ? `Latest reading ${relTime(new Date(latest).toISOString())} · gauges report every 15–60 min · reload to refresh` : "");
+      + (latest ? `Latest reading ${relTime(new Date(latest).toISOString())} · reload to refresh` : "");
   }
 
   function listNames(names) {
@@ -1291,7 +1285,7 @@
       const capOrig = withCap.reduce((s, r) => s + num(r.capacity_orig_mm3), 0);
       const lostPct = capOrig ? (1 - capNow / capOrig) * 100 : null;
       tiles.push({
-        label: "System storage",
+        label: "Storage capacity (2015 est.)",
         valueHtml: `${fmt(capNow, 0)} <small>Mm³</small>`,
         sub: lostPct === null ? "PIRA 2016 snapshot"
           : `${fmt(lostPct, 0)}% lost to silt vs ${fmt(capOrig, 0)} Mm³ built (PIRA 2016)`,
@@ -1383,7 +1377,7 @@
             </tr>`).join("")}
         </tbody>
       </table>
-      <div class="band-attrib">The <b>band names and level lines are PRASA's</b>, transcribed from its official "Monitoreo Diario de Embalses" chart. The plain-language column is <b>SENS's own description of where the level sits</b> on that ladder — not a statement of PRASA policy. Crossing a line is a level threshold, not an announced PRASA action.</div>`;
+      <div class="band-attrib">Band names and lines are PRASA's, from its "Monitoreo Diario de Embalses" chart. The descriptions are SENS's, not PRASA policy. Crossing a line is a level threshold, not an announced PRASA action.</div>`;
   }
 
   // --- Storage: original design capacity vs what's silted in (PIRA 2016) ---
@@ -1427,7 +1421,7 @@
         responsive: true, maintainAspectRatio: false,
         plugins: {
           title: { display: true, font: { ...chartFont, size: 11 },
-            text: ["Estimated usable capacity as of 2015", "PIRA (2016) estimate from 1997–2012 surveys", "Newer surveys are not included here"] },
+            text: ["PIRA (2016) estimate from 1997–2012 surveys", "Newer surveys are not included here"] },
           legend: { labels: { font: { ...chartFont, size: 11 } } },
           tooltip: {
             titleFont: chartFont, bodyFont: chartFont,
@@ -1464,18 +1458,6 @@
     });
   }
 
-  // Plain-language one-line summary shown under each table row — synthesizes the columns
-  // into a sentence a non-specialist can read without decoding the band names.
-  function rowSummary(r) {
-    const band = r.status;
-    const d = num(r.delta24h);
-    const moved = d === null ? "no 24-hour change is reported"
-      : Math.abs(d) < 0.005 ? "held flat over the last 24 hours"
-      : `${d < 0 ? "fell" : "rose"} ${fmt(Math.abs(d), 2)} m over the last 24 hours`;
-    const where = band ? `In PRASA's <b>${band}</b> band` : "Not yet classified against PRASA's bands";
-    return `${where}; ${moved}. No official rationing announcement is implied.`;
-  }
-
   // --- Reservoir table ---
   function renderTable() {
     document.getElementById("table-note").textContent =
@@ -1506,7 +1488,7 @@
       const silted = r.pct_capacity == null ? null : 100 - Number(r.pct_capacity);
       const capTitle = capO === null ? "" : `original ${fmt(capO, 1)} Mm³ · ${fmt(silted, 0)}% silted since ${esc(r.year_built || "built")}`;
       const sy = num(r.safe_yield_mgd);
-      return `<tr class="res-row">
+      return `<tr>
         <td>${esc(r.name)}</td>
         <td>${esc(r.municipio || "—")}</td>
         <td><span class="badge badge-op">${esc(r.operator || "—")}</span></td>
@@ -1522,8 +1504,7 @@
         <td class="num" title="Rendimiento Seguro — sustainable raw-water supply (PIRA 2008)">${sy === null ? "—" : fmt(sy, 1)}</td>
         <td class="num" style="color:${dColor}">${d === null ? "—" : signed(d, 2) + " m"}</td>
         <td class="num" title="${r.measured_at || ""}">${isStale(r.measured_at) ? `<span style="color:var(--warn)" title="gauge offline — no new reading">${relTime(r.measured_at)} ⚠︎</span>` : relTime(r.measured_at)}</td>
-      </tr>
-      <tr class="row-summary"><td colspan="10">${rowSummary(r)}</td></tr>`;
+      </tr>`;
     }).join("");
     document.querySelector("#res-table tbody").innerHTML =
       body || '<tr><td colspan="10" class="no-data">No data.</td></tr>';
@@ -1636,7 +1617,7 @@
   const MAP_W = 1000, MAP_PAD = 26;
   const SVG_NS = "http://www.w3.org/2000/svg";
   // Carraizo supplies the San Juan metro area and is the reservoir most readers arrive looking
-  // for. The worst-off dam is still called out in the panel subtitle so ranking is not lost.
+  // for. The worst-off dam is named in the status sentence and the "Lowest reservoir" tile.
   const MAP_DEFAULT_SITE = "50059000";
   let mapProj = null, selSite = null;
 
@@ -1705,13 +1686,12 @@
       .map(([name, b]) => `<span class="band-legend-item"><span class="band-swatch" style="background:${b.color}"></span>${name} <span style="opacity:.6">(${b.label})</span></span>`)
       .join("");
 
-    const worst = placed.filter(r => r.status_rank !== null)
-      .reduce((m, r) => (m === null || r.status_rank > m.status_rank) ? r : m, null);
     const count = placed.length === statusRows.length
       ? `${placed.length} reservoirs`
       : `${placed.length} of ${statusRows.length} reservoirs located`;
+    // The count shows only when some reservoirs could not be placed on the map.
     document.getElementById("map-note").textContent =
-      worst ? `${count} · lowest band right now: ${worst.name} (${worst.status})` : count;
+      (placed.length === statusRows.length ? "" : count + " · ") + "Colored by PRASA alert band · select a dot for detail";
   }
 
   // One selected reservoir for the whole page. The map and the history select are two controls
@@ -1868,6 +1848,12 @@
     return s;
   }
 
+  function setProfile(r) {
+    const s = profileLine(r).trim();
+    document.getElementById("hist-profile").innerHTML = s;
+    document.getElementById("hist-profile-wrap").hidden = !s;
+  }
+
   function renderHistory() {
     const r = statusRows.find(x => x.site_no === histSite);
     const el = document.getElementById("chart-history");
@@ -1891,10 +1877,11 @@
         ? new Date(lastIso).toLocaleString("en-US", { timeZone: AST_TZ, dateStyle: "medium", timeStyle: "short" }) + " AST"
         : "unknown";
       if (isStale(lastIso)) {
-        note.innerHTML = `<b>${esc(r.name)}</b> — its USGS gauge has not reported a new elevation since <b>${relTime(lastIso)}</b> (${lastLabel}). The water-level sensor appears offline; the chart resumes automatically once USGS publishes new readings. Last known level <b>${fmt(r.level_m, 2)} m</b> (${esc(r.status)}).` + profileLine(r);
+        note.innerHTML = `<b>${esc(r.name)}</b>: no new USGS reading since <b>${relTime(lastIso)}</b> (${lastLabel}). The gauge appears offline. Last level <b>${fmt(r.level_m, 2)} m</b> (${esc(r.status)}).`;
       } else {
-        note.innerHTML = `<b>${esc(r.name)}</b> — not enough stored history yet for this window. The reservoir poller began recording recently; the chart fills in as readings accumulate. Current level <b>${fmt(r.level_m, 2)} m</b> (${esc(r.status)}).` + profileLine(r);
+        note.innerHTML = `<b>${esc(r.name)}</b>: not enough readings in this window to draw a line. Current level <b>${fmt(r.level_m, 2)} m</b> (${esc(r.status)}).`;
       }
+      setProfile(r);
       return;
     }
 
@@ -1955,8 +1942,8 @@
     chartHistory.$bands = thresholds;
     chartHistory.update();
 
-    const spanDays = (series[series.length - 1].t - series[0].t) / 86400000;
-    note.innerHTML = `<b>${esc(r.name)}</b> (${esc(r.municipio || "—")}, ${esc(r.operator || "—")}) — currently <b>${fmt(r.level_m, 2)} m</b>, in the <b>${esc(r.status)}</b> band. Shaded bands and dashed lines are PRASA's alert levels; the reservoir spills at <b>${fmt(thresholds.desborde_m, 2)} m</b>, enters the Control band (the lowest operating band) below <b>${fmt(thresholds.ajustes_m, 2)} m</b>, and is out of service (Fuera de Servicio) below <b>${fmt(thresholds.control_m, 2)} m</b>. Showing ${series.length} readings over ${spanDays < 1 ? "under a day" : fmt(spanDays, 0) + " day" + (spanDays >= 2 ? "s" : "")}.` + profileLine(r);
+    note.innerHTML = `<b>${esc(r.name)}</b> (${esc(r.municipio || "—")}, ${esc(r.operator || "—")}): <b>${fmt(r.level_m, 2)} m</b>, in the <b>${esc(r.status)}</b> band. Spills at <b>${fmt(thresholds.desborde_m, 2)} m</b>; Control band below <b>${fmt(thresholds.ajustes_m, 2)} m</b>; out of service (Fuera de Servicio) below <b>${fmt(thresholds.control_m, 2)} m</b>.`;
+    setProfile(r);
   }
 
   function showError(msg) {

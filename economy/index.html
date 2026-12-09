@@ -752,7 +752,7 @@
   <header class="header">
     <span class="header-kicker">Analytics / Economy</span>
     <h1>Puerto Rico Economy Monitor</h1>
-    <p class="page-sub">The main island-wide indicators in one place, each shown with the month it actually describes. Dollar figures are read after inflation, and every change is against the same month a year earlier.</p>
+    <p class="page-sub">Puerto Rico's main monthly indicators. Every change is against the same month a year earlier; figures marked (real) are after inflation.</p>
     <div class="monitor-meta">
       <span><strong>Latest data</strong><br><span id="meta-edition">&mdash;</span></span>
       <span><strong>Refresh</strong><br>Weekly, as agencies publish</span>
@@ -773,7 +773,6 @@
         <div class="status-label" id="status-label">Loading&hellip;</div>
         <div class="status-reason" id="status-reason">Reading the latest edition.</div>
         <div class="status-breakdown" id="status-breakdown"></div>
-        <div class="status-timestamp" id="status-timestamp"></div>
       </div>
     </div>
     <div class="stats-grid" id="stats-grid"></div>
@@ -783,7 +782,7 @@
   <div class="panel">
     <h2>All indicators <span class="panel-note">Change from a year earlier, grouped by the month each indicator last reported</span></h2>
     <div class="explain">
-      <p>Green means the change went the way that is good for the economy (more sales, more revenue, fewer bankruptcies, cheaper gasoline), red the other way; grey marks indicators with no good direction, such as the price index itself. <b>Real</b> marks dollar series read after Puerto Rico's own consumer price index. Each group compares one month with the same month a year before, so bars in different groups describe different months. Hotel occupancy is a change in percentage points.</p>
+      <p>Green: the change is good for the economy (for bankruptcies and gasoline prices, that means down). Red: the opposite. Grey: no good direction, such as the price index. <b>(real)</b>: after inflation.</p>
     </div>
     <div id="pulse-groups"></div>
     <details class="pulse-table">
@@ -809,7 +808,7 @@
   <div class="panel">
     <h2>Economic activity <span class="panel-note">Economic Activity Index (IAE) &middot; monthly</span></h2>
     <div class="explain">
-      <p>The Economic Activity Index combines payroll jobs, electricity generation, cement sales and gasoline consumption into one monthly reading of the island's economy. The dashed line is its 12-month average, which smooths out single-month noise.</p>
+      <p>The index combines payroll jobs, electricity generation, cement sales and gasoline consumption.</p>
     </div>
     <div class="chart-container"><canvas id="chart-activity" role="img" aria-label="Line chart: Puerto Rico Economic Activity Index by month, with its 12-month average."></canvas></div>
   </div>
@@ -818,8 +817,8 @@
   <div class="panel">
     <h2>Prices <span class="panel-note">Puerto Rico CPI &middot; change from a year earlier, %</span></h2>
     <div class="explain">
-      <p>Inflation for all items and four of the main spending groups, from the consumer price index the Puerto Rico Department of Labor publishes. Above zero, prices are higher than a year before.</p>
-      <p><b>Electricity-corrected line (estimate).</b> The official index has held its electricity component at one value for years, so it misses every change in power rates. The green line in the first chart swaps that frozen value for the residential price the US Energy Information Administration measures each month (<a href="https://www.eia.gov/electricity/monthly/">Electric Power Monthly</a>, table 8.4). The price is converted to index points with the 2016&ndash;2018 ratio between the two, when both still moved, and weighted at 2.8% of all items, a share inferred from the index's own history because it is not published. It starts in January 2025, the first month with a year-earlier EIA price, and it can come in below the official rate when electricity gets cheaper. It is our estimate, not an official figure.</p>
+      <p>Above zero, prices are higher than a year earlier.</p>
+      <p>The electricity-corrected line (top chart) is our estimate, not an official figure: it replaces the index's frozen electricity component with the monthly residential price measured by the US Energy Information Administration. <a href="#method">Method below.</a></p>
     </div>
     <div class="chart-container"><canvas id="chart-prices-corrected" role="img" aria-label="Line chart: all-items inflation, official and with electricity corrected (estimate), by month since 2024."></canvas></div>
     <div class="chart-container"><canvas id="chart-prices" role="img" aria-label="Line chart: year-over-year inflation for all items, all items with electricity corrected (estimate), food and beverages, housing, transportation and medical care, by month."></canvas></div>
@@ -827,45 +826,39 @@
 
   <span class="nav-anchor" id="consumer"></span>
   <div class="panel">
-    <h2>Consumer spending <span class="panel-note">New vehicle sales and retail sales after inflation</span></h2>
+    <h2>Consumer spending <span class="panel-note">Vehicles sold a month (left axis) &middot; retail sales after inflation, $ millions (right axis)</span></h2>
     <div class="explain">
-      <p>New cars and light trucks sold each month (left axis, with the 12-month average dashed) and total retail sales in today's dollars (right axis, $ millions). Retail reporting restarted on a new basis in July 2025 that runs higher than the old one, so the two are drawn as separate lines and not compared across the break.</p>
+      <p>Retail reporting restarted on a new basis in July 2025 that runs higher than the old one, so the two lines should not be compared across the break.</p>
     </div>
     <div class="chart-container"><canvas id="chart-consumer" role="img" aria-label="Line chart: monthly new vehicle sales with their 12-month average, and real retail sales in millions of dollars on the old and new reporting bases."></canvas></div>
   </div>
 
   <span class="nav-anchor" id="tourism"></span>
   <div class="panel">
-    <h2>Tourism <span class="panel-note">Airport passengers and hotel occupancy</span></h2>
-    <div class="explain">
-      <p>Passengers through Luis Mu&ntilde;oz Mar&iacute;n airport each month (left axis, millions) and the occupancy rate of hotels and paradores (right axis, %). Cruise ship calls are in the indicator table above.</p>
-    </div>
+    <h2>Tourism <span class="panel-note">San Juan airport (SJU) passengers, millions (left axis) &middot; hotel occupancy, % (right axis)</span></h2>
     <div class="chart-container"><canvas id="chart-tourism" role="img" aria-label="Line chart: monthly passengers at San Juan airport in millions and the hotel occupancy rate in percent."></canvas></div>
   </div>
 
   <span class="nav-anchor" id="construction"></span>
   <div class="panel">
     <h2>Construction <span class="panel-note">Cement sales &middot; thousand 94-pound bags a month</span></h2>
-    <div class="explain">
-      <p>Cement sold each month (left axis, thousands of 94-pound bags, 12-month average dashed) is a quick read on building activity.</p>
-    </div>
     <div class="chart-container"><canvas id="chart-construction" role="img" aria-label="Line chart: monthly cement sales with their 12-month average."></canvas></div>
   </div>
 
   <span class="nav-anchor" id="fiscal"></span>
   <div class="panel">
-    <h2>Government revenue <span class="panel-note">Last 12 months, after inflation &middot; $ millions</span></h2>
+    <h2>Government revenue <span class="panel-note">General Fund (left axis) and sales and use tax (right axis) &middot; 12-month totals, after inflation &middot; $ millions</span></h2>
     <div class="explain">
-      <p>General Fund net revenues and the sales and use tax (IVU, 11.5%) added up over the trailing 12 months, so each point is a full year of collections and the seasonal swings cancel out.</p>
+      <p>Each point is the total collected over the previous 12 months, so seasonal swings cancel out.</p>
     </div>
     <div class="chart-container"><canvas id="chart-fiscal" role="img" aria-label="Line chart: trailing 12-month General Fund net revenues and sales and use tax collections, in millions of inflation-adjusted dollars."></canvas></div>
   </div>
 
   <span class="nav-anchor" id="trade"></span>
   <div class="panel">
-    <h2>External trade <span class="panel-note">Last 12 months, after inflation &middot; $ billions</span></h2>
+    <h2>External trade <span class="panel-note">12-month totals, after inflation &middot; $ billions</span></h2>
     <div class="explain">
-      <p>Exports, imports and the difference between them, each summed over the trailing 12 months. Puerto Rico's exports are dominated by pharmaceuticals, so swings in a few plants move the total.</p>
+      <p>Pharmaceuticals dominate Puerto Rico's exports, so swings at a few plants move the total.</p>
     </div>
     <div class="chart-container"><canvas id="chart-trade" role="img" aria-label="Line chart: trailing 12-month exports, imports and trade balance in billions of inflation-adjusted dollars."></canvas></div>
   </div>
@@ -874,20 +867,23 @@
   <div class="panel">
     <h2>Electricity <span class="panel-note">Generation and consumption &middot; million kWh a month</span></h2>
     <div class="explain">
-      <p>Power generated and power sold to customers each month, with generation's 12-month average dashed. For the grid today, see <a href="/generation/">PR Generation Status</a>.</p>
+      <p>For the grid today, see <a href="/generation/">PR Generation Status</a>.</p>
     </div>
     <div class="chart-container"><canvas id="chart-energy" role="img" aria-label="Line chart: monthly electricity generation and consumption in million kilowatt-hours, with generation's 12-month average."></canvas></div>
   </div>
 
   <span class="nav-anchor" id="method"></span>
   <div class="panel">
-    <h2>How to read it <span class="panel-note">Method and known breaks</span></h2>
+    <details class="table-details" id="method-details">
+      <summary>How this is measured</summary>
     <div class="explain">
-      <p><b>One month per indicator.</b> Agencies publish on different schedules, so each indicator carries its own month. Series behind the freshest month are marked as lagging rather than shown as current.</p>
-      <p><b>Year-over-year first.</b> Most series are not seasonally adjusted, so each is compared with the same month a year earlier. Rates, such as hotel occupancy, change in percentage points.</p>
-      <p><b>Corrected inflation.</b> The bar and line marked &ldquo;electricity corrected&rdquo; are our estimate, explained under Prices. Dollar series below are still deflated with the official index.</p>
-      <p><b>After inflation.</b> Retail sales, government revenue and trade are deflated with Puerto Rico's all-items consumer price index. That index publishes later than some dollar series, so a real change can trail the nominal one by a month or two.</p>
+      <p><b>One month per indicator.</b> Indicators behind the freshest month are marked as lagging.</p>
+      <p><b>Year over year.</b> Most series are not seasonally adjusted, so each is compared with the same month a year earlier. Bars in different month groups describe different months. Rates, such as hotel occupancy, change in percentage points.</p>
+      <p><b>After inflation (real).</b> Retail sales, government revenue and trade are deflated with Puerto Rico's official all-items consumer price index. That index publishes later than some dollar series, so a real change can trail the nominal one by a month or two.</p>
+      <p><b>12-month lines.</b> Government revenue and trade are totals over the previous 12 months; dashed lines on the other charts are 12-month averages.</p>
+      <p><b>Corrected inflation (estimate).</b> The official index has held its electricity component at one value for years, so it misses every change in power rates. We replace that frozen value with the residential price the US Energy Information Administration measures each month (<a href="https://www.eia.gov/electricity/monthly/">Electric Power Monthly</a>, table 8.4), converted to index points with the 2016&ndash;2018 ratio between the two, when both still moved, and weighted at 2.8% of all items, a share inferred from the index's own history because it is not published. The series starts in January 2025, the first month with a year-earlier EIA price, and can come in below the official rate when electricity gets cheaper. Dollar series are still deflated with the official index.</p>
     </div>
+    </details>
   </div>
 
   <div class="source-note">
@@ -902,6 +898,20 @@
 <script>document.getElementById('copyright-year').textContent=new Date().getFullYear();</script>
 
 
+<script>
+  // A link to #method opens the collapsed "How this is measured" section,
+  // on click and when the page loads with that hash.
+  (function () {
+    var d = document.getElementById("method-details");
+    if (!d) return;
+    function openIfTarget() { if (location.hash === "#method") d.open = true; }
+    document.querySelectorAll('a[href="#method"]').forEach(function (a) {
+      a.addEventListener("click", function () { d.open = true; });
+    });
+    window.addEventListener("hashchange", openIfTarget);
+    openIfTarget();
+  })();
+</script>
 <script src="/assets/vendor/chart-4.5.1.umd.js"></script>
 <script>
   // Data: economy/data.json, the island-wide part of the Monthly Economy Monitor. It is written
@@ -1079,7 +1089,7 @@
           `<div class="pb-bar ${tone(r, c.v)}" style="left:${a}%;width:${Math.max(w, 0.4)}%"></div>` +
           `<span class="pb-val" style="${valPos}">${esc(c.text)}</span></div></div>`;
       }).join("");
-      return `<h3 class="pulse-month">${FULL[m - 1]} ${y} <span>vs ${FULL[m - 1]} ${y - 1} · ${rows.length} indicator${rows.length > 1 ? "s" : ""}</span></h3>` +
+      return `<h3 class="pulse-month">${FULL[m - 1]} ${y} <span>vs ${FULL[m - 1]} ${y - 1}</span></h3>` +
         `<div class="pb">${bars}${axis}</div>`;
     }).join("");
   }
@@ -1158,13 +1168,11 @@
     const live = P.filter(r => r.status === "LIVE").length, lag = P.filter(r => r.status === "LAGGING").length,
           stale = P.filter(r => r.status === "STALE").length;
     document.getElementById("status-reason").textContent =
-      live + " of " + P.length + " indicators have " + M.freshest_as_of + " data; " + lag +
-      " are one to three months behind, because agencies publish on different schedules. Each change below compares that indicator's own latest month with the same month a year earlier." +
+      "Agencies publish on different schedules, so each indicator shows its own latest month." +
       (stale ? " " + stale + " has stopped updating." : "");
     const chip = (n, label, color) => n ? `<span class="chip"><span class="dot" style="background:${color}"></span>${n} ${label}</span>` : "";
     document.getElementById("status-breakdown").innerHTML =
       chip(live, "current", "var(--ok)") + chip(lag, "lagging", "var(--warn)") + chip(stale, "stale", "var(--crit)");
-    document.getElementById("status-timestamp").textContent = "Oldest latest reading: " + M.oldest_as_of;
 
     const tiles = [
       ["cpi_all", "Inflation (CPI)"], ["retail_total", "Retail sales"],
