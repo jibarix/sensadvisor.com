@@ -505,6 +505,13 @@
   .tip b { font-weight: 600; }
   .tip small { display: block; color: var(--secondary-text); }
   .chart-note { margin-top: 12px; }
+  .method-details > summary { list-style: none; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    color: var(--secondary-text); padding: 6px 0; }
+  .method-details > summary::-webkit-details-marker { display: none; }
+  .method-details > summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--signal); }
+  .method-details[open] > summary::before { content: "\2212"; }
+  .method-details > summary:hover { color: var(--primary-text); }
+  .method-details[open] > summary { margin-bottom: 12px; }
   :root { --up: #007a39; --down: #c4c7cc; }
   :root[data-theme="dark"] { --up: #36e08a; --down: #4a4d52; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --up: #36e08a; --down: #4a4d52; } }
@@ -612,13 +619,13 @@
     <span class="header-kicker">Analytics / Labor</span>
     <h1>Puerto Rico<br>Labor Market</h1>
     <div class="subtitle">
-      Three monthly readings of Puerto Rico's labor market: the unemployment rate, the three-month change in
-      private payroll employment, and how many of 24 labor series are improving.
+      Three monthly readings of where Puerto Rico's labor market stands and which way it moved &mdash; not
+      forecasts.
     </div>
     <div class="meta">
       <span><strong>Data through</strong><br>October 2026</span>
-      <span><strong>Data retrieved</strong><br>December 6, 2026</span>
-      <span><strong>Page generated</strong><br>2026-12-06 20:30 UTC</span>
+      <span><strong>Data retrieved</strong><br>December 9, 2026</span>
+      <span><strong>Page generated</strong><br>2026-12-09 19:31 UTC</span>
     </div>
   </header>
 
@@ -629,21 +636,19 @@
         <span class="lbl">Unemployment rate</span>
         <strong class="val">6.1%</strong>
         <span class="l1">+0.1 points over three months; 5.7% a year earlier</span>
-        <span class="l2">Low since 2014: 5.4% (September 2024). 2014 average: 13.8%</span>
         <a href="#unemployment">Chart &darr;</a>
       </div>
       <div class="reading">
         <span class="lbl">Private payrolls, 3-month change</span>
         <strong class="val">+0.00%</strong>
         <span class="l1">+0.01% in September 2026; +0.33% a year earlier</span>
-        <span class="l2">Positive for 2 months; last negative in August 2026</span>
         <a href="#payrolls">Chart &darr;</a>
       </div>
       <div class="reading">
         <span class="lbl">Breadth, series improving</span>
         <strong class="val">50%</strong>
-        <span class="l1">10 of the 20 series reported so far improved over three months</span>
-        <span class="l2">Within the usual range (26%–71%). Higher than 40% of the 118 comparison months</span>
+        <span class="l1">10 of the 20 series reported so far</span>
+        <span class="l2">Within the usual range (26%–71%)</span>
         <a href="#improving">By group &darr;</a>
       </div>
     </div>
@@ -703,10 +708,8 @@
     </div>
     <p class="fineprint" style="margin-top:14px"><span class="key up">&#9650; improving</span>
     <span class="key down">&#9660; not improving</span> <span class="key na">&ndash; no reading this month</span>
-    &nbsp;The figure next to each series is its change over three months: the difference in percentage points
-    (pp) for rates and shares, in index points for the PMI, and the percent change for payrolls, hours and
-    earnings. Each is judged in the direction that
-    means a stronger labor market, so a fall in the unemployment rate counts as improving.</p>
+    &nbsp;Figures are changes over three months. &#9650; means the change points to a stronger labor market,
+    so a fall in the unemployment rate counts as improving; no change counts as not improving.</p>
     <p class="release-table-label" style="margin-top:36px">The last 12 months</p>
 <div class="table-wrap"><table class="hgrid">
       <thead><tr><th></th><th scope="col">Nov<br><small>25</small></th><th scope="col">Dec<br><small>&nbsp;</small></th><th scope="col">Jan<br><small>26</small></th><th scope="col">Feb<br><small>&nbsp;</small></th><th scope="col">Mar<br><small>&nbsp;</small></th><th scope="col">Apr<br><small>&nbsp;</small></th><th scope="col">May<br><small>&nbsp;</small></th><th scope="col">Jun<br><small>&nbsp;</small></th><th scope="col">Jul<br><small>&nbsp;</small></th><th scope="col">Aug<br><small>&nbsp;</small></th><th scope="col">Sep<br><small>&nbsp;</small></th><th scope="col">Oct<br><small>&nbsp;</small></th></tr></thead>
@@ -741,85 +744,68 @@
 <tr><th scope="row">Government</th><td class="down" title="Government, November 2025: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td><td class="up" title="Government, December 2025: improving"><span class="gl" aria-hidden="true">&#9650;</span><span class="sr">improving</span></td><td class="down" title="Government, January 2026: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td><td class="down" title="Government, February 2026: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td><td class="down" title="Government, March 2026: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td><td class="up" title="Government, April 2026: improving"><span class="gl" aria-hidden="true">&#9650;</span><span class="sr">improving</span></td><td class="down" title="Government, May 2026: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td><td class="up" title="Government, June 2026: improving"><span class="gl" aria-hidden="true">&#9650;</span><span class="sr">improving</span></td><td class="up" title="Government, July 2026: improving"><span class="gl" aria-hidden="true">&#9650;</span><span class="sr">improving</span></td><td class="up" title="Government, August 2026: improving"><span class="gl" aria-hidden="true">&#9650;</span><span class="sr">improving</span></td><td class="down" title="Government, September 2026: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td><td class="down" title="Government, October 2026: not improving"><span class="gl" aria-hidden="true">&#9660;</span><span class="sr">not improving</span></td></tr>
 <tr class="totrow"><th scope="row">Breadth, %</th><td class="tot">57</td><td class="tot">57</td><td class="tot">48</td><td class="tot">57</td><td class="tot">70</td><td class="tot">87</td><td class="tot">61</td><td class="tot">52</td><td class="tot">52</td><td class="tot">65</td><td class="tot">55</td><td class="tot">50</td></tr>
       </tbody></table></div>
-    <p class="fineprint" style="margin-top:12px">Each cell is one series in one month. An empty cell means the
-    series has no three-month change for that month, so breadth leaves it out. That happens when the month has
-    no reading or, for the ten series compared with their own level three months earlier, when the earlier
-    month has none: some series arrive later than others, and the job losers' share is often missing. The
-    unemployment exit-rate proxy also needs the following month's survey, so a month stays empty until the next month's data arrives.
-    Hover a cell for its name and month.</p>
+    <p class="fineprint" style="margin-top:12px">Empty cell: the series has no three-month change for that
+    month, so breadth leaves it out (see <a href="#method">How this is measured</a>). The job losers' share is often missing.</p>
   </div>
 
   <div class="panel" id="unemployment">
     <h2>Unemployment rate <span class="panel-note">Percent of the labor force, seasonally adjusted</span></h2>
     <div class="range" role="group" aria-label="Time range for the unemployment rate chart" data-chart="c-ur"><button type="button" data-from="2014-01" aria-pressed="true">Since 2014</button><button type="button" data-from="last5" aria-pressed="false">Last 5 years</button><button type="button" data-from="2000-01" aria-pressed="false">Since 2000</button><button type="button" data-from="1990-01" aria-pressed="false">Since 1990</button></div>
     <div class="chart" id="c-ur" data-label="Unemployment rate, percent"></div>
-    <p class="fineprint chart-note">Local Area Unemployment Statistics (BLS). Shaded: the year after Hurricane Maria
-    and the pandemic months, March 2020 to December 2021. Breaks in the line are four months this page treats
-    as missing for household-survey data: September 2017, March and April 2020, and September 2022.</p>
+    <p class="fineprint chart-note">Breaks in the line are four months this page treats as missing for
+    household-survey data: September 2017, March and April 2020, and September 2022.</p>
   </div>
 
   <div class="panel" id="payrolls">
     <h2>Private payrolls <span class="panel-note">Percent change over three months, seasonally adjusted</span></h2>
     <div class="range" role="group" aria-label="Time range for the payrolls chart" data-chart="c-pay"><button type="button" data-from="2014-01" aria-pressed="true">Since 2014</button><button type="button" data-from="last5" aria-pressed="false">Last 5 years</button><button type="button" data-from="2000-01" aria-pressed="false">Since 2000</button><button type="button" data-from="1990-01" aria-pressed="false">Since 1990</button></div>
     <div class="chart" id="c-pay" data-label="Three-month percent change in private payroll employment"></div>
-    <p class="fineprint chart-note">Current Employment Statistics, private employment (BLS). The scale is set by the
-    months outside the shaded periods; shaded months beyond it are cut off at the edge, the largest is labeled,
-    and hovering shows every value.</p>
+    <p class="fineprint chart-note">Shaded months that go beyond the scale are cut off at the edge and the
+    largest is labeled; hover for each value.</p>
   </div>
 
   <div class="panel" id="breadth">
     <h2>Breadth <span class="panel-note">Share of the reported series, out of 24, improving over three months</span></h2>
     <div class="range" role="group" aria-label="Time range for the breadth chart" data-chart="c-br"><button type="button" data-from="2014-01" aria-pressed="true">Since 2014</button><button type="button" data-from="last5" aria-pressed="false">Last 5 years</button></div>
     <div class="chart" id="c-br" data-label="Percent of series improving over three months, with a horizontal band for the usual range, 26% to 71%"></div>
-    <p class="fineprint chart-note">Above 50% means more of the series improved than did not. The usual-range band
-    is the 10th&ndash;90th percentile of breadth in 118 comparison months from January 2014 through August 2026,
-    excluding the shaded Hurricane Maria and pandemic periods, as estimated in October 2026 and not
-    recomputed since; it is a historical comparison, not a forecast, and
-    the number of reported series varies by month. No value when fewer than 12 of the 24 are reported. Hover a
-    month to see how many series it covers.</p>
+    <p class="fineprint chart-note">Above 50% means more series improved than did not. The usual range is a
+    historical comparison (outside shaded periods), not a forecast.</p>
   </div>
 
   <div class="panel" id="method">
-    <h2>Method <span class="panel-note">Why three readings and no index</span></h2>
+    <h2>Method <span class="panel-note">Definitions, sources and limits</span></h2>
+    <details class="method-details">
+    <summary>How this is measured</summary>
     <div class="explain">
-      <p><strong>No composite index.</strong> Earlier versions of this page combined many series into a single
-      index. In the fixed January 2014–August 2026 evaluation, no composite passed all the checks. The level
-      composite was unstable: re-estimated each month with only the data available up to that month, its recent
-      readings typically shifted (root mean square) by 2.57 times the index's own standard deviation, against a limit of 0.50. The momentum
-      composite was stable but moved almost in step with the three-month change in private payrolls (correlation
-      0.963, above a 0.95 cutoff), so it added little to it. The page now shows the unemployment rate and payroll
-      change directly, plus a count of how widespread improvement is.</p>
-      <p><strong>Unemployment rate.</strong> The seasonally adjusted Local Area Unemployment Statistics estimate,
-      in percent, as published.</p>
-      <p><strong>Private payrolls.</strong> The percent change over three months in seasonally adjusted private
-      employment from the Current Employment Statistics survey.</p>
       <p><strong>Breadth.</strong> Of the 24 series, the share of those with a reading whose three-month change
-      points to a stronger labor market. Ten describe the level of the market (the unemployment rate,
-      participation, the employment-population ratio, a proxy for how many of the unemployed leave unemployment
-      within a month, three
-      household-survey shares, two unemployment insurance claims rates and the manufacturing PMI's employment index);
-      for these the change is the difference from three months earlier. Fourteen are already three-month changes
-      (payrolls in the 10 industry supersectors, private payrolls, administrative and support services, hourly
-      earnings, aggregate weekly hours). Each is signed so that higher means stronger. An unchanged series counts
-      as not improving. Because series arrive on different dates, the latest month can rest on fewer series than
-      earlier ones.</p>
+      points to a stronger labor market. An unchanged series counts as not improving. For the ten rates, shares
+      and the PMI employment index (shown in pp or index points) the change is the difference from three months
+      earlier; the fourteen payroll, hours and earnings series (shown in %) are percent changes over three
+      months. No value when fewer than 12 of the 24 are reported.</p>
+      <p><strong>Missing readings.</strong> Breadth leaves a series out in a month where it has no three-month
+      change: the month has no reading or, for the ten series compared with their own level three months
+      earlier, the earlier month has none. Series arrive on different dates, so the latest month can rest on
+      fewer series than earlier ones. The unemployment exit-rate proxy (a proxy for how many of the unemployed leave
+      unemployment within a month) also needs the following month's survey, so a month stays empty until the
+      next month's data arrives.</p>
       <p><strong>Job losers' share.</strong> This household-survey share counts people on temporary layoff,
       permanent job losers and people whose temporary job ended. When the survey has too few people on temporary
-      layoff for a reliable estimate, the monthly release leaves that count blank, and the share has no reading
-      for the month. This has become common: the share has a reading in 1 of the 12 months to October 2026.
-      Breadth uses the change from three months earlier, which needs a reading in both months, so the share counts
-      toward breadth, and has a filled cell in the grid above, in 0 of those 12 months.
-      In the other months, breadth rests on the remaining series.</p>
-      <p><strong>What these readings are not.</strong> They describe where the market is and which way it moved.
-      They are not forecasts. Over the 53 months from January 2022 to July 2026 with data, equations predicting
-      next month's change in the unemployment rate from the unemployment rate, the payroll change or both had
-      root mean square errors 1.009, 1.012 and 1.017 times those of assuming no change; none was significantly
-      more accurate.</p>
-      <p><strong>Sources.</strong> U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics; Current
-      Employment Statistics); <a href="https://www.mercadolaboral.pr.gov" style="color: var(--primary-text);">PR
+      layoff for a reliable estimate, the monthly release leaves that count blank and the share has no reading.
+      It has a reading in 1 of the 12 months to October 2026 and counts toward breadth in 0 of them.</p>
+      <p><strong>Usual range and shaded periods.</strong> The usual range is the 10th&ndash;90th percentile of
+      breadth in 118 comparison months from January 2014 through August 2026, excluding the shaded periods, as
+      estimated in October 2026 and not recomputed since. Shaded periods: Hurricane Maria, September 2017 to August 2018; Pandemic, March 2020 to December 2021.</p>
+      <p><strong>Not forecasts.</strong> Over the 53 months from January 2022 to July 2026 with data, equations
+      predicting next month's change in the unemployment rate from the unemployment rate, the payroll change or
+      both had root mean square errors 1.009, 1.012 and 1.017 times those of assuming no change; none was
+      significantly more accurate.</p>
+      <p><strong>Sources.</strong> U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics, for the
+      unemployment rate as published; Current Employment Statistics, for private payroll employment);
+      <a href="https://www.mercadolaboral.pr.gov" style="color: var(--primary-text);">PR
       Department of Labor and Human Resources</a> household survey; U.S. Department of Labor, ETA 539 weekly
       claims; Instituto de Estad&iacute;sticas de Puerto Rico manufacturing PMI.</p>
     </div>
+    </details>
   </div>
 
   <div class="panel" id="data">
@@ -1022,6 +1008,14 @@
       });
     });
   });
+  // a link to #method, or loading the page at #method, opens the collapsed "How this is measured"
+  var md = document.querySelector('#method details');
+  function openMethod() { if (md && location.hash === '#method') md.open = true; }
+  document.querySelectorAll('a[href="#method"]').forEach(function (a) {
+    a.addEventListener('click', function () { if (md) md.open = true; });
+  });
+  window.addEventListener('hashchange', openMethod);
+  openMethod();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
   drawAll();
 })();
