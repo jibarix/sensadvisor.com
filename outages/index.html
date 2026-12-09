@@ -254,6 +254,24 @@
 
   .explain p { font-size: 0.8rem; color: var(--secondary-text); margin-bottom: 12px; }
 
+  /* Collapsed blocks: the method section and the table behind the reserve chart. */
+  .table-details > summary, .method-details > summary { list-style: none; cursor: pointer; }
+  .table-details > summary::-webkit-details-marker, .method-details > summary::-webkit-details-marker { display: none; }
+  .table-details > summary::before, .method-details > summary::before {
+    content: "+"; display: inline-block; width: 1.1em; color: var(--signal);
+  }
+  .table-details[open] > summary::before, .method-details[open] > summary::before { content: "\2212"; }
+  .table-details > summary {
+    font-size: 0.82rem; font-weight: 600; color: var(--secondary-text); padding: 6px 0; margin-top: 4px;
+  }
+  .table-details > summary:hover { color: var(--primary-text); }
+  .table-details[open] > summary { margin-bottom: 8px; }
+  .method-details { border-top: 1px solid var(--border-primary); }
+  .method-details > summary {
+    padding: 28px 0; font-size: clamp(1.35rem, 2vw, 2.05rem); font-weight: 600;
+    line-height: 1.08; letter-spacing: -.035em;
+  }
+
   .chart-container { position: relative; width: 100%; height: 350px; }
 
   .nav-anchor { display: block; position: relative; top: 0; visibility: hidden; }
@@ -533,6 +551,7 @@
     margin-top: 12px; line-height: 1.45;
   }
   .panel > :not(h2) { grid-column: 2; min-width: 0; }
+  .method-details > .panel { border-top: 0; padding-top: 0; }
   .panel .chart-container {
     min-height: 320px; border-top: 1px solid var(--accent-light); padding-top: 18px;
   }
@@ -618,8 +637,6 @@
     <h1>Puerto Rico Power Outages</h1>
     <p class="page-sub">A live view of service interruptions, affected clients, regional concentration, and grid availability.</p>
     <div class="monitor-meta">
-      <span><strong>Monitor</strong><br>Live public feed</span>
-      <span><strong>Refresh</strong><br>Automatic</span>
       <span><strong>Sources</strong><br>LUMA Energy &middot; Genera PR</span>
     </div>
   </header>
@@ -694,7 +711,7 @@
 
   <span class="nav-anchor" id="grid-risk"></span>
   <div class="panel grid-risk">
-    <h2>Grid Supply Adequacy <span class="panel-note">live &middot; N&minus;1 criterion &middot; a described position, not a forecast</span></h2>
+    <h2>Grid Supply Adequacy <span class="panel-note">live &middot; can the grid cover the loss of its largest unit? &middot; not a forecast or probability</span></h2>
     <div class="gr-grid">
       <div>
         <span class="gr-pill" id="ga-pill">&mdash;</span>
@@ -714,7 +731,6 @@
         </div>
       </div>
     </div>
-    <div class="panel-note" style="margin-top:14px" id="ga-method">&nbsp;</div>
 
     <!-- ── 2 ─────────────────────────────────────────────────────────────────── -->
     <div class="gr-sec gr-sec-major">Historical co-occurrence: reserves and large outages <span class="panel-note" id="gr-window">&nbsp;</span></div>
@@ -723,13 +739,16 @@
     <div class="gr-sec">Share of days that saw a 50,000+ client unplanned outage <span class="panel-note">whiskers = 95% CI</span></div>
     <svg id="gr-bars" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Share of days that saw a 50,000-plus client unplanned outage, by the day's lowest hourly-average reserve share, with 95 percent confidence intervals"></svg>
 
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Lowest hourly-average reserve share</th><th>Days</th><th>Days w/ 50k+</th><th>Share (95% CI)</th></tr></thead>
-        <tbody id="gr-tbody"></tbody>
-      </table>
-    </div>
     <div class="panel-note" style="margin-top:12px" id="gr-method">&nbsp;</div>
+    <details class="table-details">
+      <summary>Numbers behind the chart</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lowest hourly-average reserve share</th><th>Days</th><th>Days w/ 50k+</th><th>Share (95% CI)</th></tr></thead>
+          <tbody id="gr-tbody"></tbody>
+        </table>
+      </div>
+    </details>
 
     <!-- ── 3 ─────────────────────────────────────────────────────────────────── -->
     <div class="gr-sec gr-sec-major">Outage early-warning research <span class="panel-note">open question &middot; nothing here is issued as a forecast</span></div>
@@ -790,10 +809,11 @@
       });
     }
     function drawBars(){
-      if(!TIERS) return;
       var NS="http://www.w3.org/2000/svg";
       function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
       var svg=document.getElementById('gr-bars'); while(svg.firstChild) svg.removeChild(svg.firstChild);
+      // The table that says so is collapsed now, so the failure is stated on the chart itself.
+      if(!TIERS){ var na=el('text',{x:450,y:130,'text-anchor':'middle',fill:MUT,'font-size':14}); na.textContent='Historical breakdown unavailable.'; svg.appendChild(na); return; }
       var W=900,H=260,L=52,R=20,T=16,B=52,iw=W-L-R,ih=H-T-B;
       function y(v){return T+ih*(1-v/100);}
       [0,25,50,75,100].forEach(function(v){svg.appendChild(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:GRID,'stroke-width':1}));
@@ -827,79 +847,40 @@
       var na=+m.norm_atrisk, no=+m.norm_onset;
       if(!(la>0&&na>0)) return 'Not enough matched hours yet to compare onset rates by reserve level.';
       var lr=lo/la, nr=no/na, pc=function(x){return (100*x).toFixed(2)+'%';};
-      return 'Reserve appears to <b>lead</b> onset, not merely accompany it. Pairing the reserve share '+
-        'at hour <i>t</i> with a 50,000+ client unplanned outage beginning at <i>t</i>+1 &mdash; over '+
-        esc(m.lag_hours)+' hours across '+esc(m.lag_days)+' days, excluding hours already in such an outage: '+
-        '<b>'+lo+' of '+la+'</b> hours below 10% reserve ('+pc(lr)+') were followed by an onset, '+
-        'against <b>'+no+' of '+na+'</b> at or above 10% ('+pc(nr)+')'+
-        (no>0? ' &mdash; about '+Math.round(lr/nr)+'&times; higher.' : '.')+
-        ' That is enough to say the signal is there and <b>not</b> enough to publish a probability: '+
-        (lo+no)+' onsets in total, and hours within a day are not independent of each other.';
+      return 'In hours not already in a 50,000+ client unplanned outage, one began in the next hour '+
+        '<b>'+lo+' of '+la+'</b> times ('+pc(lr)+') when reserves were below 10%, against '+
+        '<b>'+no+' of '+na+'</b> ('+pc(nr)+') at or above 10%'+
+        (no>0? ' &mdash; about '+Math.round(lr/nr)+'&times; as often.' : '.')+
+        ' With only '+(lo+no)+' such onsets in total, and hours within a day not independent of '+
+        'each other, that is too few to publish a probability or a forecast.';
     }
     function applyMeta(m){
-      document.getElementById('gr-window').textContent=
-        m.total_days+' qualifying days · '+fmtDate(m.window_start)+'–'+fmtDate(m.window_end);
-
-      // Section 2 lede. Every noun here names the statistic it actually is: a share of DAYS,
-      // classified by a daily MINIMUM of HOURLY AVERAGES. It says nothing about right now,
-      // because nothing in this table is about right now.
-      document.getElementById('gr-cooc').innerHTML=
-        'Each Puerto&nbsp;Rico&nbsp;local day is placed in one band by its <b>lowest hourly-average '+
-        'operating-reserve share of available capacity</b>, and counted as a 50k+ day if its '+
-        '<b>highest hourly-average unplanned clients without service</b> reached 50,000. Both are '+
-        'properties of the whole day. Neither is a reading of the current hour, and the two are '+
-        'not ordered in time &mdash; a day can reach its worst outage before its tightest reserve. '+
-        'Read this as co-occurrence over '+esc(m.total_days)+' days, not as a rate that applies to now.';
-
       var thin=+m.days_excluded_thin;
-      // The 0% caveat only applies while some band actually shows 0%, and it quotes that
-      // band's own day count rather than a number frozen when this was written.
+      document.getElementById('gr-window').textContent=
+        m.total_days+' qualifying days · '+fmtDate(m.window_start)+'–'+fmtDate(m.window_end)+
+        (thin>0? ' · '+thin+' short day'+(thin===1?'':'s')+' excluded' : '');
+
+      // Section 2 lede. It says nothing about right now, because nothing in this chart is
+      // about right now. The exact definitions are in "How this is measured".
+      document.getElementById('gr-cooc').innerHTML=
+        'Days are grouped by their lowest hourly-average reserve share. Same day, in no set order: '+
+        'an association, not a cause, and not a rate that applies to right now.';
+
+      // The 0% caveat only applies while some band actually shows 0%.
       var zeroBands=(TIERS||[]).filter(function(t){return t.days>0 && t.k===0;});
-      var zeroNote= zeroBands.length
-        ? ', so a band showing 0% means no such day has turned up yet in the '+
-          (zeroBands.length===1? esc(zeroBands[0].days)+' day'+(zeroBands[0].days===1?'':'s')+' that band holds'
-                               : 'days that band holds')+
-          ', not that one cannot happen; read its interval. '
-        : '; read each interval alongside its point estimate. ';
-      document.getElementById('gr-method').innerHTML=
-        'Sources: LUMA&rsquo;s public outage feed and the Genera generation feed, both polled every '+
-        '10&nbsp;min and averaged into local clock hours before anything is compared, so an hour '+
-        'polled more often does not weigh more. A day is classified only if at least '+
-        esc(m.min_hours_required)+' of its hours have <i>both</i> feeds'+
-        (thin>0? ' &mdash; '+thin+' observed day'+(thin===1?' was':'s were')+' too short to '+
-                 'classify and '+(thin===1?'is':'are')+' excluded, since a day cannot show its '+
-                 'own minimum in a few hours.' : '.')+
-        ' The independent unit is the <b>day</b>: 10-minute samples inside one outage are the same '+
-        'event counted repeatedly, which is why the Wilson 95% intervals are wide &mdash; only '+
-        esc(m.days_any_50k)+' of '+esc(m.total_days)+' days had any 50k+ outage at all'+zeroNote+
-        '&ldquo;50,000+ clients&rdquo; is a deliberately lower bar than this page&rsquo;s &ldquo;major&rdquo; '+
-        'grid status (&ge;10% of clients, &asymp;147k), and counts unplanned clients only &mdash; planned '+
-        'work is scheduled, not a failure.';
+      document.getElementById('gr-method').innerHTML=!TIERS? '' :
+        'The whiskers are wide because only '+esc(m.days_any_50k)+' of '+esc(m.total_days)+
+        ' days had a 50,000+ outage.'+
+        (zeroBands.length? ' A band at 0% means no such day has turned up yet in the days it '+
+                           'holds, not that one cannot happen.' : '');
 
-      document.getElementById('gr-lead').innerHTML=leadSentence(m)+researchPara();
-    }
+      // The window of the lagged check goes to its paragraph in "How this is measured".
+      var mh=document.getElementById('gr-minhours');
+      if(mh && m.min_hours_required!=null) mh.textContent=m.min_hours_required;
+      var lw=document.getElementById('gr-lead-window');
+      if(lw) lw.textContent=' It currently covers '+m.lag_hours+' hours across '+m.lag_days+' days.';
 
-    // Standing summary of the offline feasibility check. Hardcoded on purpose: it is a
-    // conclusion about a frozen analysis, not a live statistic, and dressing it as a live
-    // number would be the same category error this panel is being cleaned up for.
-    // Because it is frozen, it carries its as-of date (the day it was written, 2026-08-03)
-    // and every count in it is in the past tense: the live sentence above keeps counting,
-    // this paragraph does not.
-    function researchPara(){
-      return '<br><br>A separate offline check, run once and frozen as of August&nbsp;3,&nbsp;2026, went '+
-        'further: 18,565 outage snapshots over the 130 days to that date, '+
-        'scored at 30, 60 and 120&nbsp;minutes ahead, with every predictor compared <i>only against '+
-        'other moments sharing its hour of day</i>. That control matters because everything on this '+
-        'grid follows one daily cycle &mdash; a plain hour-of-day lookup, which knows nothing about '+
-        'the grid, scores 0.85 without it and exactly 0.50 with it. Reserve margin survives the '+
-        'control and gets <i>stronger</i> under it; outage trend and acceleration are worthless at '+
-        'every horizon. But at a budget of one alert per day the best predictor caught 3 or 4 of 15 '+
-        'onsets, and at that date the island had produced 15 independent onsets against the 25 this '+
-        'project requires before publishing even an experimental score. So: a real signal, deliberately '+
-        'not shipped. The figures in this paragraph are that August snapshot and do not update; the '+
-        'counts in the sentence above are live and use a different, hour-level definition, so the two '+
-        'need not match. The check has not been re-run; it will be once 25 independent onsets are on '+
-        'record.';
+      document.getElementById('gr-lead').innerHTML=leadSentence(m);
     }
 
     // ── The N−1 ladder ────────────────────────────────────────────────────────────────
@@ -1039,16 +1020,6 @@
       showAdequacy(adequacy(LIVE.load, LIVE.cap, +M.operatingReserveMw, +M.spinningReserveMw,
                             LIVE.unitMw, LIVE.nextMw),
                    u.plant+' · '+u.unit, out);
-      document.getElementById('ga-method').innerHTML=
-        'The N&minus;1 criterion: can the system absorb the loss of its single largest online unit? '+
-        'Every value above is published by the operator (Genera, polled every 10&nbsp;min) and every '+
-        'comparison is a subtraction, so this state is a description of the position right now &mdash; '+
-        'not a probability, not a forecast, and not fitted to outage outcomes. '+
-        (LIVE.nextMw==null? 'The next-hour ramp term is unavailable in this snapshot, so only the '+
-                            'instantaneous rungs were evaluated. '
-                          : 'The ramp term uses the operator&rsquo;s own published next-hour load forecast. ')+
-        'The archived version of this state, kept for scoring, uses our frozen next-hour shape model '+
-        'instead, so the two can differ on the DETERIORATING rung; the rungs above it are identical.';
     }).catch(function(e){
       document.getElementById('gr-ts').textContent='';
       showUnavailable('Live feed unavailable ('+(e&&e.message?e.message:'network error')+').');
@@ -1096,6 +1067,7 @@
         <button class="toggle-btn active" id="toggle-view-total" aria-pressed="true">Total</button><button class="toggle-btn" id="toggle-view-region" aria-pressed="false">Region</button>
       </span>
     </h2>
+    <div class="panel-note" style="margin-bottom:12px">Number of clients without power, stacked &middot; times in AST</div>
     <div class="controls" role="group" aria-label="Time range">
       <button data-days="1" class="active" aria-pressed="true">24h</button>
       <button data-days="7" aria-pressed="false">7d</button>
@@ -1112,7 +1084,7 @@
         <button class="toggle-btn active" id="toggle-uptime-total" aria-pressed="true">Total</button><button class="toggle-btn" id="toggle-uptime-region" aria-pressed="false">Region</button>
       </span>
     </h2>
-    <div class="panel-note" style="margin-bottom:12px">Share of clients with power at each snapshot (100% &minus; unplanned outage %). Unweighted — the 90-day figures in Grid Status History are time-weighted by severity. The vertical axis is zoomed to the observed range and does not start at 0%, so dips look larger than their share of clients.</div>
+    <div class="panel-note" style="margin-bottom:12px">Share of clients with power at each reading (100% &minus; unplanned outage %). The axis does not start at 0%, so dips look larger than their share of clients.</div>
     <div class="chart-container"><canvas id="chart-uptime" role="img" aria-label="Line chart of the share of clients with power over the selected time range, island-wide or by region. The vertical axis does not start at zero."></canvas></div>
   </div>
 
@@ -1139,8 +1111,9 @@
   </div>
 
   <span class="nav-anchor" id="methodology"></span>
+  <details class="method-details" id="method-details">
+  <summary>How this is measured</summary>
   <div class="panel explain">
-    <h2>Methodology</h2>
     <p><b>Unplanned outages</b> — Calculated as total clients without service minus clients affected by planned outages. Only unplanned outages factor into status classification.</p>
     <p><b>Status levels</b> — Based on the percentage of clients affected by unplanned outages:</p>
     <table style="max-width:520px;margin:0 0 12px">
@@ -1153,15 +1126,15 @@
       </tbody>
     </table>
     <p><b>90-day grid history</b> — Each day is colored by weighted downtime: minutes spent at each severity level are weighted (Major &times; 1.0, Partial &times; 0.5, Degraded &times; 0.1) and mapped to a color gradient from green to red. Days with no recorded snapshots appear gray.</p>
-    <p><b>Uptime % (Grid Status History)</b> — Each row's 90-day figure is the simple average of the daily uptime percentages across days with data. A day's uptime is 100% minus its weighted downtime as a share of that day's monitored time, and every day with data counts equally however many minutes of it were monitored. Days with no recorded snapshots are excluded from the average, so each row also shows how many of the 90 days had data (e.g. <i>84/90 days</i>) — a high percentage built on few days is not the same as one built on ninety.</p>
-    <p><b>Service Availability</b> — A separate, simpler chart: at each snapshot it plots the share of clients with power — 100% minus the unplanned-outage share — <i>unweighted</i>. It answers "how many clients are served right now," whereas the 90-day uptime above answers "how did the grid do over the day, weighted by severity."</p>
-    <p><b>Recent notable outages</b> — The worst days of the last 90, ranked by weighted downtime (the same Major&nbsp;&times;&nbsp;1.0 / Partial&nbsp;&times;&nbsp;0.5 / Degraded&nbsp;&times;&nbsp;0.1 minutes used to color the grid history). <i>Peak</i> and <i>Avg unplanned</i> are the highest and mean share of clients out over that day; the Major / Partial / Degraded columns are minutes spent at each severity. Quiet days (under a minute of weighted downtime) are omitted.</p>
+    <p><b>Uptime % (Grid Status History)</b> — Each row's 90-day figure is the simple average of daily uptime, where a day's uptime is 100% minus its weighted downtime as a share of that day's monitored time. Every day with data counts equally. Days with no snapshots are left out, so each row shows how many of the 90 days had data (e.g. <i>84/90 days</i>).</p>
+    <p><b>Service Availability</b> — At each reading, the share of clients with power (100% minus the unplanned-outage share), <i>unweighted</i>. It will not match the 90-day uptime above, which is weighted by severity over the day.</p>
+    <p><b>Recent notable outages</b> — The worst days of the last 90, ranked by weighted downtime (same weights as above). <i>Peak</i> and <i>Avg unplanned</i> are the highest and mean share of clients out that day; Major / Partial / Degraded are minutes at each level. Days with under a minute of weighted downtime are omitted.</p>
     <p><b>% Distribution</b> — Shows each region's share of the total clients without power, indicating where outages are concentrated.</p>
-    <p><b>Time zone &amp; freshness</b> — All days and timestamps use Atlantic Standard Time (AST, UTC&minus;4), Puerto Rico's local time. The page refreshes automatically every few minutes; if the newest snapshot is more than 30 minutes old a stale-data notice appears, since the upstream monitor may be paused.</p>
+    <p><b>Time zone &amp; freshness</b> — All days and times are Atlantic Standard Time (AST, UTC&minus;4). The page refreshes automatically every few minutes; a notice appears if the newest snapshot is more than 30 minutes old, since the upstream monitor may be paused.</p>
 
     <h3 style="margin:28px 0 10px">Grid supply adequacy and the reserve&ndash;outage analysis</h3>
 
-    <p><b>Two feeds, never merged</b> — Outage figures come from <a href="https://miluma.lumapr.com/">LUMA</a>'s public feed; generation, capacity and reserve figures come from the <a href="https://genera-pr.com/">Genera</a> generation feed. Both are polled about every 10&nbsp;minutes on independent schedules, so the two are timestamped separately everywhere they appear together and the page says how far apart they are. No displayed number is computed by multiplying one feed against the other at a single instant.</p>
+    <p><b>Two feeds, never merged</b> — Outages come from <a href="https://miluma.lumapr.com/">LUMA</a>'s public feed; generation, capacity and reserves from <a href="https://genera-pr.com/">Genera</a>'s. Each is polled about every 10&nbsp;minutes on its own schedule and timestamped separately, and the page says how far apart they are. No displayed number multiplies one feed by the other.</p>
 
     <p><b>Supply adequacy (the live state)</b> — The N&minus;1 criterion: can the system absorb the loss of its single largest online unit? Four states, first match wins, evaluated purely from the operator's own published values:</p>
     <table style="max-width:640px;margin:0 0 12px">
@@ -1173,20 +1146,32 @@
         <tr><td>Adequate</td><td>none of the above</td></tr>
       </tbody>
     </table>
-    <p>Severity nests automatically because spinning reserve is a subset of operating reserve. The distinction matters on this grid: the reported operating reserve tracks available capacity minus generation almost exactly and sits near a third of load, which no real system carries as responsive reserve — it answers <i>could we cover N&minus;1 at all</i>, while spinning reserve answers <i>could we cover it this instant</i>. The state is deterministic and instantaneous: a pure function of the current snapshot, with no smoothing and no memory of earlier polls. It is deliberately <b>not</b> tuned against outage outcomes — fitting these thresholds to observed outages would turn a described reserve position into an unvalidated predictor wearing the word "deterministic".</p>
+    <p>Spinning reserve is part of operating reserve, so the states nest. On this grid the reported operating reserve tracks available capacity minus generation almost exactly, near a third of load: it answers <i>could we cover N&minus;1 at all</i>, while spinning reserve answers <i>could we cover it this instant</i>. The state is computed from the current snapshot alone, with no smoothing or memory, and is deliberately <b>not</b> tuned against outage outcomes: it describes a reserve position and predicts nothing. The ramp check uses the operator's published next-hour load forecast; when that is missing, only the instantaneous checks run.</p>
 
-    <p><b>Reserve&ndash;outage co-occurrence (the historical table)</b> — Both feeds are averaged into AST clock hours before anything is compared, so an hour that happened to be polled more often does not weigh more. An hour enters the analysis only when both feeds reported in it. Each day is then summarized twice: by its <b>lowest hourly-average operating-reserve share of available capacity</b>, which places it in one of three bands, and by its <b>highest hourly-average unplanned clients without service</b>, which marks it as a 50,000+ day or not. A day is classified only if at least 20 of its hours have both feeds — a day cannot exhibit its own minimum in a handful of hours, and short days bias toward the safe end of the scale. Excluded days are counted on the panel rather than dropped silently.</p>
+    <p><b>Reserve&ndash;outage co-occurrence</b> — Both feeds are averaged into AST clock hours first, so an hour polled more often does not weigh more; an hour counts only when both feeds reported. Each day is then placed in one of three bands by its <b>lowest hourly-average operating-reserve share of available capacity</b>, and marked a 50,000+ day if its <b>highest hourly-average unplanned clients without service</b> reached 50,000. A day is classified only if at least <span id="gr-minhours">20</span> of its hours have both feeds, because a few hours cannot show a day's minimum; shorter days are excluded and counted on the panel.</p>
 
-    <p><b>Why the intervals are wide</b> — The independent unit is the <b>day</b>, not the 10-minute sample: samples taken during one outage are the same event recorded repeatedly, and treating them as independent observations would shrink the intervals by roughly the square root of the number of samples per event. Shares therefore carry Wilson 95% intervals on day-level counts. When a band holds only a handful of days, a 0% share means "not seen yet in the days that band holds" (the table lists that count), not "impossible" — its interval reaches well above zero and should be read alongside the point estimate.</p>
+    <p><b>Why the intervals are wide</b> — The independent unit is the <b>day</b>, not the 10-minute sample: samples taken during one outage are the same event recorded repeatedly. Shares carry Wilson 95% intervals on day counts. A 0% share in a band means "not seen yet in the days that band holds", not "impossible"; read the interval alongside the point estimate.</p>
 
-    <p><b>Association, not causation, and not a forecast</b> — A day's reserve minimum and its worst outage are not ordered in time; a day can hit its worst outage hours before its tightest reserve. Both can also follow a common cause — a storm raises outages and removes generation at once. The table therefore supports "these occur together" and nothing stronger. Separately, a lagged check does impose an order, pairing the reserve share in one hour against a 50,000+ outage beginning in the next and excluding hours already in one; that check finds onsets far more frequent below 10% reserve than at or above it. It is reported with both its numerators and its denominators because the rate contrast, not either count alone, is the finding — and with its total event count, because that count is what keeps it short of a publishable probability.</p>
+    <p><b>Association, not causation, and not a forecast</b> — A day's lowest reserve and its worst outage are not ordered in time, and both can follow a common cause: a storm raises outages and removes generation at once. The chart supports "these occur together" and nothing stronger. A separate lagged check does impose an order: it pairs the reserve share in one hour with a 50,000+ outage beginning in the next, excluding hours already in one.<span id="gr-lead-window"></span> It is reported with its numerators, its denominators and its total event count, because that count is what keeps it short of a publishable probability.</p>
 
     <p><b>Threshold</b> — "50,000+ clients" is a deliberately lower bar than this page's <i>Major Outage</i> status (&ge;10% of clients, &asymp;147k). It counts unplanned clients only: planned work is scheduled crew activity, not a grid failure.</p>
   </div>
+  </details>
+  <script>
+  // A link to #methodology opens the collapsed section, on click and on load with that hash.
+  (function(){
+    var d=document.getElementById('method-details'); if(!d) return;
+    function openIfTarget(){ if(location.hash==='#methodology'){ d.open=true;
+      var a=document.getElementById('methodology'); if(a&&a.scrollIntoView) a.scrollIntoView(); } }
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#methodology"]'), function(a){
+      a.addEventListener('click', function(){ d.open=true; }); });
+    window.addEventListener('hashchange', openIfTarget);
+    openIfTarget();
+  })();
+  </script>
 
   <div class="source-note">
-    <p><b>Data sources:</b> <a href="https://miluma.lumapr.com/">LUMA Energy</a> (outages) and <a href="https://genera-pr.com/">Genera PR</a> (generation, capacity and reserves, used in Grid Supply Adequacy)</p>
-    <p>This is an independent public-interest monitor and is <b>not affiliated with, endorsed by, or operated by LUMA Energy or Genera PR</b>. Figures are derived from LUMA's public outage data and Genera's public generation data and may differ from official reports.</p>
+    <p><b>Data:</b> <a href="https://miluma.lumapr.com/">LUMA Energy</a> (outages) and <a href="https://genera-pr.com/">Genera PR</a> (generation, capacity and reserves). This is an independent public-interest monitor, <b>not affiliated with, endorsed by, or operated by LUMA Energy or Genera PR</b>. Figures are derived from their public data and may differ from official reports.</p>
   </div>
 
   <footer class="footer">
@@ -1655,7 +1640,7 @@
         return d.total.total > 0 ? 100 - (unplanned / d.total.total * 100) : 100;
       });
       uptimeDatasets = [{
-        label: "Uptime %",
+        label: "Clients served %",
         data: uptimeData,
         borderColor: "#e63946",
         backgroundColor: "#e63946",

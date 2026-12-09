@@ -548,6 +548,16 @@
   .panel .table-wrap { min-width: 0; }
   #unit-table { min-width: 920px; }
   .explain p { font-size: clamp(0.82rem, 0.95vw, 0.92rem); }
+  /* Collapsed method section. */
+  .method-details { border-top: 1px solid var(--border-primary); }
+  .method-details > summary {
+    list-style: none; cursor: pointer; padding: 28px 0;
+    font-size: clamp(1.35rem, 2vw, 2.05rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em;
+  }
+  .method-details > summary::-webkit-details-marker { display: none; }
+  .method-details > summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--signal); }
+  .method-details[open] > summary::before { content: "\2212"; }
+  .method-details > .panel { border-top: 0; padding-top: 0; }
   .source-note { margin: 0; padding: 22px 0 54px; }
   .footer {
     padding: 30px 0 6px;
@@ -721,12 +731,7 @@
   <header class="header">
     <span class="header-kicker">Analytics / Grid</span>
     <h1>Puerto Rico Generation</h1>
-    <p class="page-sub">A live view of supply adequacy, operating reserves, available capacity, generation mix, and unit availability.</p>
-    <div class="monitor-meta">
-      <span><strong>Monitor</strong><br>Live operational feed</span>
-      <span><strong>Refresh</strong><br>Approximately 10 minutes</span>
-      <span><strong>Source</strong><br>Genera PR / PREPA</span>
-    </div>
+    <p class="page-sub">Live supply adequacy, reserves, generation mix, and unit status. Times in AST.</p>
   </header>
 
   <span class="nav-anchor" id="now"></span>
@@ -746,10 +751,9 @@
   <span class="nav-anchor" id="outlook"></span>
   <div class="panel" id="outlook-panel" style="display:none">
     <h2>7-Day Outlook
-      <span class="panel-note">Sensadvisor model<br>demand shape + weather context</span>
+      <span class="panel-note">Sensadvisor model estimate<br>projected demand, MW</span>
     </h2>
     <div class="explain"><p id="outlook-note" style="margin-bottom:14px"></p></div>
-    <div class="oc-estimate">Sensadvisor model · not an official forecast</div>
     <div class="outlook-cards" id="outlook-cards"></div>
     <div class="chart-container" style="height:300px;margin-top:22px"><canvas id="chart-outlook" role="img" aria-label="Line chart of recent actual demand and the Sensadvisor 7-day demand projection in megawatts, with apparent temperature for context. Daily peaks are listed in the cards above."></canvas></div>
   </div>
@@ -769,7 +773,7 @@
   <div class="panel">
     <h2>Hourly profile
       <span class="panel-note">
-        Today vs. typical<br>
+        Today vs. typical<span id="hourly-days"></span> &middot; MW by hour (AST)<br>
         <button class="toggle-btn active" data-hmode="gen" aria-pressed="true">Generation</button><button class="toggle-btn" data-hmode="reserve" aria-pressed="false">Reserve</button>
       </span>
     </h2>
@@ -806,7 +810,7 @@
 
   <span class="nav-anchor" id="cost"></span>
   <div class="panel" id="cost-panel" style="display:none">
-    <h2>Blended Energy Cost <span class="panel-note">MW-weighted $/MWh over time</span></h2>
+    <h2>Blended Energy Cost <span class="panel-note">$/MWh over time</span></h2>
     <div class="explain"><p id="cost-note" style="margin-bottom:12px"></p></div>
     <div class="controls" role="group" aria-label="Time range">
       <button data-costdays="1" class="active" aria-pressed="true">24h</button>
@@ -825,6 +829,8 @@
       </span>
     </h2>
     <div class="units-summary" id="units-summary"></div>
+    <div class="panel-note" style="margin-bottom:10px">Offline means under 1 MW right now; the feed does not say why (planned outage, forced outage, or solar at night).</div>
+    <div class="panel-note" id="crit-fallback-note" style="margin-bottom:10px" hidden>The Critical list is a fixed one from July&nbsp;19,&nbsp;2026: the live figures it is normally worked out from could not be loaded.</div>
     <div class="panel-note" style="margin-bottom:14px">
       <select id="type-filter" aria-label="Filter units by plant type" style="font-family:inherit;font-size:0.8rem;padding:2px 6px;border:2px solid var(--border-primary);border-radius:4px;background:var(--primary-bg);color:var(--primary-text)">
         <option value="">All types</option>
@@ -851,23 +857,36 @@
   </div>
 
   <span class="nav-anchor" id="methodology"></span>
+  <details class="method-details" id="method-details">
+  <summary>How this is measured</summary>
   <div class="panel explain">
-    <h2>Methodology</h2>
     <p><b>Source</b> — PREPA's operational generation feed (operated by Genera PR), the data behind <a href="https://genera-pr.com/data-generacion">genera-pr.com/data-generacion</a>. A snapshot is captured about every 10 minutes and stored, and this page reloads its figures on the same cadence. "Now" figures read the most recent snapshot; history and hourly baselines read the stored snapshots.</p>
     <p><b>Grid adequacy indicator</b> — A supply-adequacy indicator computed from the feed, <i>not</i> an official PREPA/Genera declaration. It combines two tests: (1) <b>Forecast balance</b> — the feed's next-hour demand forecast vs. available capacity; a projected shortfall means load-shedding (<b>relevos de carga</b>) may be needed. (2) <b>N-1 reserve</b> — whether operating reserve covers the single largest online unit (the N-1 reserve benchmark). This is a reserve comparison, not a full contingency simulation. <b>Critical</b> = projected shortfall or near-zero operating reserve (under 50 MW); <b>Tight</b> = operating reserve, <i>or</i> next-hour forecast headroom (available capacity minus the next-hour forecast), below the largest online unit; <b>Adequate</b> = both cover it. If the latest reading is more than an hour old or the core figures are missing, no level is shown.</p>
-    <p><b>7-day outlook</b> — Sensadvisor's own projection of grid-supplied demand, since the feed itself forecasts only the next hour. A statistical model learns the typical daily <b>load shape</b> — a Fourier fit over hour-of-day plus a weekday/weekend term — from roughly the last few weeks of stored snapshots, and projects that shape forward to give a demand curve, a daily peak (the highest projected hour, which falls in the evening after rooftop solar fades), and projected daily energy. <b>Weather is shown as context, not yet as a model input.</b> The measured series is <i>net</i> of behind-the-meter rooftop solar, so over this short window apparent temperature correlates with solar output rather than clean demand and fits with the "wrong" (negative) sign; a calibrated weather sensitivity is being developed from the long monthly history and an explicit rooftop-solar adjustment before it drives the numbers. The apparent-temperature line and each day's high are therefore contextual. This is a model estimate, not an official forecast, and it sharpens as more history accumulates.</p>
-    <p><b>Hourly generation profile</b> — For each hour of the day (AST), the shaded band is the 10th–90th percentile of generation across stored days and the solid line is the median; today's actual is overlaid. This shows whether the system is running above or below its usual level for the time of day, and — in the <b>Reserve</b> view — <i>when</i> reserves are typically thinnest (usually the evening peak, as solar fades and demand rises). The baseline is a rolling window of the most recent 45 days of stored snapshots (the note above the chart states how many days it actually holds); today is excluded from the "typical" band.</p>
+    <p><b>7-day outlook</b> — Sensadvisor's own projection of grid-supplied demand, since the feed itself forecasts only the next hour. A statistical model learns the typical daily <b>load shape</b> — a Fourier fit over hour-of-day plus a weekday/weekend term — from roughly the last few weeks of stored snapshots, and projects that shape forward to give a demand curve, a daily peak (the highest projected hour, which falls in the evening after rooftop solar fades), and projected daily energy. <b>Weather is shown as context, not yet as a model input.</b> The measured series is <i>net</i> of behind-the-meter rooftop solar, so over this short window apparent temperature correlates with solar output rather than clean demand and fits with the "wrong" (negative) sign. This is a model estimate, not an official forecast. Its multi-day accuracy has not been measured, and the days of history it is fit on say nothing about that: a long fit window is not evidence the forecast was right.</p>
+    <p><b>Forecast accuracy</b> — About every 10 minutes Genera publishes one forward-looking number, its next-hour demand forecast. In a rolling-origin backtest we reconstruct what our model would have called for that same hour: the reading at the moment of the forecast, plus the change the typical daily load shape expects over the next hour, with that shape fit only on days before the one being forecast. Both are scored against what actually happened. This is a causal backtest, not a prospective record: it rules out look-ahead but is not the same as having archived each call when it was issued. It rests on <span id="sb-method-pairs">matched forecasts</span> (one per snapshot, about every 10 minutes), but those overlap heavily, so days, not the raw pair count, are the unit of evidence. The comparison is 1-hour-ahead only: Genera publishes no longer-range forecast, so the 7-day outlook has no utility number to compare against.</p>
+    <p><b>Hourly profile</b> — The typical band (10th–90th percentile) and median for each hour of the day come from a rolling window of the most recent 45 days of stored snapshots (the panel's subtitle states how many days it actually holds); today is excluded from the "typical" band.</p>
     <p><b>Reserves</b> — <b>Spinning reserve</b> is synchronized capacity ready immediately; <b>operating reserve</b> is total reserve available. Both are the cushion between what is generating and what could be called on.</p>
-    <p><b>Units online vs. offline</b> — The feed lists every generating unit each snapshot with its output. A unit is counted <b>online</b> when it is producing at least 1 MW and <b>offline</b> otherwise (idle, down, or — for solar — simply nighttime). The feed reports output, not the <i>reason</i> a unit is at zero, so "offline" does not distinguish a planned outage from a forced one from normal diurnal cycling.</p>
-    <p><b>◆ Critical units</b> — Units that carry meaningful, dispatchable load — so their being offline is a real loss of dispatchable output, not a normal daily cycle. Intermittent solar and wind are deliberately excluded (a zero at night is expected, not a loss), as are the other renewable and hydroelectric units; the feed marks these by plant type (<i>Renovable</i>, <i>Hidroelectricas</i>). When a Critical unit is currently offline, its row is highlighted and the summary tallies the typical MW absent. <span id="crit-method-live">A unit is flagged Critical when, in <b>any 30-day block of the last 90 days</b> (days 0–30, 30–60 or 60–90 back), it averaged at least 20&nbsp;MW while running and was running in at least half of the stored snapshots. The list is worked out again every time the data is published (about every 10 minutes), so it follows the fleet: a newly commissioned unit joins once it meets the rule in the latest block, and a unit on a long outage stays on the list — and in the "critical units offline" tally — for up to 90 days before it drops off.</span><span id="crit-method-fallback" hidden><b>The 30-day figures this list is normally worked out from could not be loaded, so the page is showing a fixed list as of July&nbsp;19,&nbsp;2026</b>: units that were non-renewable, averaged at least 20&nbsp;MW when running, and ran at least half the time over the 13 days of stored snapshots ending on that date. A unit whose role has changed since then (retired, newly commissioned, or now running much more or less often) can be flagged or left out wrongly.</span></p>
-    <p><b>Plant &amp; unit dispatch</b> — Per unit: <b>MW now</b> (real power), <b>MVar</b> (reactive power; can be negative when a unit absorbs reactive power), and <b>Cost</b> ($/MWh). Where a running unit reports no price, the cost is shown in grey italics with a <b>~</b> prefix — imputed from the MW-weighted average of priced running units of the same plant type (the same method as the blended cost below). A unit whose type has no priced peer shows a dash.</p>
-    <p><b>Typical MW &amp; last online</b> — For each Critical unit the table shows its <b>Typical MW</b> beside its live output, and <b>Last online</b> — how long since it last produced at least 1 MW. A unit that is down then reads as a concrete loss against what it normally contributes, and the summary compares the typical output online now against the total the Critical fleet provides when fully in service. <span id="typical-method-live">Typical MW is the unit's average output while running in the most recent 30-day block it ran in, from the same stored per-unit figures as the Critical rule.</span><span id="typical-method-fallback" hidden>With the 30-day figures unavailable, Typical MW is the unit's average output while running over all stored history, or its July&nbsp;19,&nbsp;2026 figure if no per-unit history could be read at all, in which case Last online shows a dash.</span></p>
-    <p><b>Blended energy cost</b> — The MW-weighted average price of everything generating at each snapshot: each unit's $/MWh weighted by its megawatts. A running unit that reports no price is imputed at the MW-weighted average price of other running units of the same plant type — so an unpriced gas turbine is valued like the gas turbines that do report a price, rather than being dropped and understating the figure. The small amount of fuel-free generation with no priced peer of its type is excluded. It rises when cheaper baseload is offline and pricier peaking units backfill, so it tracks the cost consequence of the same outages the units table shows.</p>
-    <p><b>Times</b> shown in Atlantic Standard Time (AST, UTC−4).</p>
+    <p><b>◆ Critical units</b> — Units that carry meaningful dispatchable load, so one being offline is a real loss of output. Solar, wind, other renewable and hydroelectric units are excluded (a zero at night is expected); the feed marks these by plant type (<i>Renovable</i>, <i>Hidroelectricas</i>). When a Critical unit is offline, its row is highlighted and the summary tallies the typical MW absent. <span id="crit-method-live">A unit is flagged Critical when, in <b>any 30-day block of the last 90 days</b> (days 0–30, 30–60 or 60–90 back), it averaged at least 20&nbsp;MW while running and was running in at least half of the stored snapshots. The list is worked out again every time the data is published (about every 10 minutes), so it follows the fleet: a newly commissioned unit joins once it meets the rule in the latest block, and a unit on a long outage stays on the list — and in the "critical units offline" tally — for up to 90 days before it drops off.</span><span id="crit-method-fallback" hidden><b>The 30-day figures this list is normally worked out from could not be loaded, so the page is showing a fixed list as of July&nbsp;19,&nbsp;2026</b>: units that were non-renewable, averaged at least 20&nbsp;MW when running, and ran at least half the time over the 13 days of stored snapshots ending on that date. A unit whose role has changed since then (retired, newly commissioned, or now running much more or less often) can be flagged or left out wrongly.</span></p>
+    <p><b>Plant &amp; unit dispatch</b> — Per unit: <b>MW now</b> (real power), <b>MVar</b> (reactive power; negative when a unit absorbs it), and <b>Cost</b> ($/MWh). A running unit that reports no price is shown in grey italics with a <b>~</b> prefix, imputed as described under Blended energy cost. A unit whose type has no priced peer shows a dash.</p>
+    <p><b>Typical MW &amp; last online</b> — For each Critical unit the table shows its <b>Typical MW</b> beside its live output, and <b>Last online</b> — how long since it last produced at least 1 MW. The summary compares the typical output online now against the total the Critical fleet provides when fully in service. <span id="typical-method-live">Typical MW is the unit's average output while running in the most recent 30-day block it ran in, from the same stored per-unit figures as the Critical rule.</span><span id="typical-method-fallback" hidden>With the 30-day figures unavailable, Typical MW is the unit's average output while running over all stored history, or its July&nbsp;19,&nbsp;2026 figure if no per-unit history could be read at all, in which case Last online shows a dash.</span></p>
+    <p><b>Blended energy cost</b> — The MW-weighted average price of everything generating at each snapshot: each unit's $/MWh weighted by its megawatts. A running unit that reports no price is imputed at the MW-weighted average price of other running units of the same plant type, rather than being dropped, which would understate the figure. The small amount of fuel-free generation with no priced peer of its type is excluded. The figure rises when cheaper baseload is offline and pricier peaking units backfill.</p>
   </div>
+  </details>
+  <script>
+  // A link to #methodology opens the collapsed section, on click and on load with that hash.
+  (function(){
+    var d=document.getElementById('method-details'); if(!d) return;
+    function openIfTarget(){ if(location.hash==='#methodology'){ d.open=true;
+      var a=document.getElementById('methodology'); if(a&&a.scrollIntoView) a.scrollIntoView(); } }
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#methodology"]'), function(a){
+      a.addEventListener('click', function(){ d.open=true; }); });
+    window.addEventListener('hashchange', openIfTarget);
+    openIfTarget();
+  })();
+  </script>
 
   <div class="source-note">
-    <p><b>Data source:</b> <a href="https://genera-pr.com/data-generacion">Genera PR / PREPA operational feed</a>. This page is not affiliated with Genera PR or PREPA. The adequacy status is an independent indicator, not an official grid alert.</p>
+    <p><b>Data:</b> <a href="https://genera-pr.com/data-generacion">Genera PR / PREPA operational feed</a>. The adequacy status is an independent indicator, not an official grid alert. Not affiliated with Genera PR or PREPA.</p>
   </div>
 
   <footer class="footer">
@@ -1358,17 +1377,11 @@
       </div>`;
     }).join("");
 
-    // Headline.
-    const top = o.days.reduce((a, g) => g.peak > a.peak ? g : a, o.days[0]);
-    const topDay = new Date(top.date + "T16:00:00Z").toLocaleDateString("en-US", { timeZone: AST_TZ, weekday: "long" });
+    // Note. The peak and its weekday are on the "week high" card.
     document.getElementById("outlook-note").innerHTML =
-      `Sensadvisor's own projection of grid-supplied demand for the next ${o.days.length} days — Genera forecasts only the next hour. `
-      + `It projects forward the typical daily load shape (by hour and weekday) learned over the last ${Math.round(o.nTrain / 144)} days; peaks land in the evening, after rooftop solar fades. `
-      + `Highest projected peak: <b>${fmt(top.peak)} MW</b> on ${topDay}. `
-      + `<span style="color:var(--secondary-text)">Apparent temperature (below) is shown for context, not yet as a forecast input: on this short window it correlates with rooftop-solar output rather than clean demand, so the calibrated weather sensitivity is still being built. `
-      + `Only a handful of these multi-day forecasts have been issued and then run out far enough to score, and none has yet had a full 7-day lead come due, so their accuracy is genuinely unmeasured — treat them as directional. `
-      + `(Days of training history, quoted above, say nothing about that: a long fit window is not evidence the forecast was right.) `
-      + `This is a model estimate, not an official forecast.</span>`;
+      `A model estimate from the typical daily pattern of the past ${OUTLOOK.fitDays} days, not an official forecast; `
+      + `its multi-day accuracy has not been measured, so read it as a direction. `
+      + `Temperature is shown for context only; the model does not use it.`;
 
     // Chart: recent actual -> shape forecast, with apparent temp as context on a 2nd axis.
     const datasets = [
@@ -1460,13 +1473,11 @@
       card("Genera", "Utility forecast", g, "var(--chart-muted)", false) +
       (p ? card("Persistence", "Naïve baseline", p, "var(--chart-muted)", false) : "");
 
-    const better = g.mape_pct > 0 ? Math.round((1 - s.mape_pct / g.mape_pct) * 100) : 0;
-    document.getElementById("sb-lead").innerHTML =
-      `About every 10 minutes Genera publishes one forward-looking number — its <b>next-hour</b> demand forecast. `
-      + `In a rolling-origin backtest we reconstruct what our model would have called for that same hour: `
-      + `the reading at the moment of the forecast, plus the change the typical daily load shape expects over the next hour, `
-      + `with that shape fit only on days before the one being forecast. Both are scored against what actually happened. `
-      + `Head to head, Sensadvisor's error is <b>${better}% lower</b>.`;
+    // A ratio needs a positive Genera score; otherwise state both scores as they are.
+    const better = g.mape_pct > 0 ? Math.round((1 - s.mape_pct / g.mape_pct) * 100) : null;
+    document.getElementById("sb-lead").innerHTML = better === null
+      ? `In next-hour forecasts scored so far, average error was <b>${fmt(s.mape_pct, 2)}%</b> for our model and <b>${fmt(g.mape_pct, 2)}%</b> for Genera's own forecast.`
+      : `In next-hour forecasts scored so far, our model's average error was <b>${Math.abs(better)}% ${better >= 0 ? "lower" : "higher"}</b> than Genera's own forecast.`;
 
     // Days, not pairs. Pairs arrive about every 10 minutes and overlap almost entirely, so a
     // percentage-of-pairs headline implies far more independent evidence than exists.
@@ -1475,8 +1486,7 @@
     const won = days.sensadvisor_lower_days;
     document.getElementById("sb-win").innerHTML = (nd && won != null)
       ? `<span class="sb-win-num">${won} of ${nd}</span>`
-        + `<span class="sb-win-txt">scored days, our next-hour call had the lower daily error. `
-        + `(Across individual matched forecasts, ${fmt(s.beats_genera_pct, 1)}% land closer than Genera's.)</span>`
+        + `<span class="sb-win-txt">scored days, our next-hour call had the lower daily error.</span>`
       : `<span class="sb-win-num">${fmt(s.beats_genera_pct, 1)}%</span>`
         + `<span class="sb-win-txt">of matched forecasts, our next-hour call lands closer than Genera's own.</span>`;
 
@@ -1496,15 +1506,13 @@
       : "";
     document.getElementById("sb-foot").innerHTML =
       stale
-      + `${nd ? `<b>${nd}</b> scored days` : ""}${span ? `, ${span}` : ""}. `
-      + `This is a causal backtest, not a prospective record: forecasts are reconstructed after the fact from `
-      + `the reading at issue time and shape coefficients fit only on prior dates, which rules out look-ahead but is not the same as having archived `
-      + `each call when it was issued. `
-      + `It rests on <b>${fmt(d.n_pairs, 0)}</b> matched forecasts (one per snapshot, about every 10 minutes), `
-      + `but those overlap heavily, so days — not the raw pair count — are the unit of evidence. `
+      + `Backtest${nd && won == null ? ` over ${nd} scored days` : ""}${span ? `, ${span}` : ""}: our forecasts were reconstructed afterwards from earlier data only, not published in advance. `
+      + `Next hour only; it says nothing about the 7-day outlook. `
       + vintage
-      + `Comparison is 1-hour-ahead only — Genera publishes no longer-range forecast, so the 7-day outlook above has no utility number to compare against. `
-      + `Independent Sensadvisor analysis; not affiliated with or endorsed by Genera PR.`;
+      + `Independent analysis, not affiliated with or endorsed by Genera PR.`;
+    // The matched-forecast count goes to its paragraph in "How this is measured".
+    const pairsEl = document.getElementById("sb-method-pairs");
+    if (pairsEl && d.n_pairs != null) pairsEl.textContent = `${fmt(d.n_pairs, 0)} matched forecasts`;
   }
 
   // Fetch the published numbers; the embedded snapshot (with its "could not be loaded"
@@ -1566,6 +1574,7 @@
     const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
     show("crit-method-live", live);
     show("crit-method-fallback", !live);
+    show("crit-fallback-note", !live);
     show("typical-method-live", live);
     show("typical-method-fallback", !live);
   }
@@ -1803,9 +1812,13 @@
   function renderHourly() {
     if (chartHourly) chartHourly.destroy();
     const h = hourly;
-    document.getElementById("hourly-note").textContent = hourMode === "gen"
-      ? `For each hour of the day, the shaded band is the usual range of generation (10th–90th percentile) and the line its median, drawn from ${h.days} day(s) of snapshots. Today's actual is overlaid, with the typical available-capacity line for context.`
-      : `Typical operating reserve by hour of day (median over ${h.days} day(s)), with today's actual. The dashed line marks the largest online unit — hours where reserve dips below it fail the N-1 test and are when relevos de carga are most likely.`;
+    // The day count sits in the subtitle; the legend names the band, the median and Today.
+    document.getElementById("hourly-days").textContent = ` (${h.days} dates with readings)`;
+    const hourlyNote = document.getElementById("hourly-note");
+    hourlyNote.textContent = hourMode === "gen"
+      ? ""
+      : "Below the dashed line, reserve would not cover the loss of the largest online unit.";
+    hourlyNote.style.display = hourlyNote.textContent ? "" : "none";
 
     let datasets;
     if (hourMode === "gen") {
@@ -1927,7 +1940,7 @@
     const rows = costHistory.filter(r => new Date(r.observed_at).getTime() >= since);
     const latestWaec = num(costHistory[costHistory.length - 1].waec_per_mwh);
     document.getElementById("cost-note").innerHTML =
-      "The MW-weighted average price of everything generating — each unit's $/MWh weighted by its output. A running unit that reports no price inherits the average price of other running units of the same type (an unpriced gas turbine is valued like the priced ones); the little fuel-free generation with no priced peer is left out. It rises when cheaper baseload is offline and pricier peaking units fill in." +
+      "Average price of the power being generated, weighted by each unit's output." +
       (latestWaec != null ? ` Latest: <b>$${fmt(latestWaec, 2)}/MWh</b>.` : "");
     if (!rows.length) return;
     const ptR = rows.length > 100 ? 0 : 2;
