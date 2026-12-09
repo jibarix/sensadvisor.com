@@ -602,6 +602,28 @@
        It held two panels until the QA table and the artifact list came out of
        it; the canvas rule that sat here went with them. */
     #appendix .disclaimer-copy { margin-top: 26px; }
+    /* The method text is collapsed by default; "Data sources" stays outside it. */
+    .method-details > summary {
+      cursor: pointer; list-style: none; padding: 6px 0;
+      color: var(--secondary-text); font-size: 0.82rem; font-weight: 600;
+    }
+    .method-details > summary::-webkit-details-marker { display: none; }
+    .method-details > summary::before {
+      content: "+"; display: inline-block; width: 1.1em;
+      font-family: 'Source Code Pro', monospace; color: var(--signal);
+    }
+    .method-details[open] > summary::before { content: "\2212"; }
+    .method-details > summary:hover { color: var(--primary-text); }
+    #appendix .method-sources { columns: 1; max-width: 78ch; }
+    /* Building comparables: rows beyond the largest premiums and discounts. */
+    #bldTable tr[hidden] { display: none; }
+    .table-toggle { margin-top: 14px; font-size: 0.74rem; }
+    .table-toggle button {
+      margin-right: 12px; padding: 6px 12px; cursor: pointer;
+      border: 1px solid var(--border-primary); background: transparent;
+      color: var(--primary-text); font: inherit; font-weight: 600;
+    }
+    .table-toggle button:hover { background: var(--surface-muted); }
 
     /* ── Header ticker ──────────────────────────────────────────────────
        .data-meta is repeat(3, 1fr) and the header carries four facts, so
@@ -713,9 +735,8 @@
       <span class="header-kicker">Analytics / Housing</span>
       <h1>San Juan Rental Market</h1>
       <div class="subtitle">
-        What apartments are asking, which neighborhoods cost what, and how quickly listings
-        disappear &mdash; across Condado &amp; Miramar, Hato Rey, Santurce and Old San Juan.
-        Rebuilt from the ads themselves rather than from a portal&rsquo;s own summary.
+        What apartments are asking in four San Juan districts, and how quickly listings disappear.
+        Asking prices from ads, not signed leases.
       </div>
       <div class="data-meta" aria-label="Dataset coverage">
         <div class="data-meta-item">
@@ -757,10 +778,8 @@
         <h2>What renting in San Juan costs right now.</h2>
       </div>
       <p id="overviewCopy">
-        The headline number is the median asking rent on everything currently listed. The number
-        under it &mdash; the median on listings posted in the last four weeks &mdash; is usually
-        lower, and it is the more useful one: whatever is still sitting on the market after months
-        is still sitting there for a reason.
+        The second card, the median on listings posted in the last four weeks, is the more useful
+        read of today&rsquo;s market.
         <a href="#appendix">How this is measured.</a>
       </p>
     </section>
@@ -776,11 +795,6 @@
           <span class="section-kicker">01 / Where</span>
           <h2>The four San Juan rental markets</h2>
         </div>
-        <p>
-          People do not shop &ldquo;San Juan&rdquo; &mdash; they shop Santurce, or Condado, or Hato Rey,
-          and the gap between them is larger than any month-to-month move. Each district is priced,
-          supplied and cleared separately below, then broken down into the named neighborhoods inside it.
-        </p>
       </div>
 
       <div id="subError"></div>
@@ -841,13 +855,6 @@
           <span class="section-kicker">02 / What it costs</span>
           <h2>Rent by size, and what the extras add</h2>
         </div>
-        <p>
-          Size explains more of the price than anything except location: in the pricing model,
-          taking out district and neighbourhood costs the most accuracy, bedrooms and bathrooms come
-          next, and the advertised extras add less once those two are known. Studios are counted
-          as studios where the ad text says so, because the source site&rsquo;s efficiency option
-          is optional and many studios are filed as one-bedrooms instead.
-        </p>
       </div>
 
       <div class="grid">
@@ -870,17 +877,6 @@
         <div id="effectError"></div>
         <div class="chart-tall chart-xtall"><canvas id="effectChart" role="img" aria-label="Chart of the rent gap associated with each advertised feature, with a 95% confidence range"></canvas></div>
         <p class="panel-caption" id="effectCaption"></p>
-        <p class="panel-caption">
-          Read the bar, not the dot. The dot is the measured gap; the bar is the range the gap could
-          plausibly be given how many listings it rests on. A bar that crosses the zero line means the
-          difference is within what splitting this many apartments would produce by chance, whatever
-          the dot says. The darker bar compares like for like &mdash; same district, same bedroom
-          count &mdash; because buildings with a pool are also the buildings with three-bedroom units
-          and they are in Condado rather than Hato Rey, so without that adjustment the pool
-          is charging for the extra bedroom and the postcode. Hover a row to see which comparison it
-          got. Neither bar makes this a price tag: it is what listings with the feature ask, not what
-          the feature is worth.
-        </p>
       </div>
 
       <div class="panel">
@@ -898,9 +894,8 @@
           </table>
         </div>
         <p class="panel-caption">
-          Three answers, not two. Most ads simply never mention parking, and counting that silence as
-          a &ldquo;no&rdquo; would be inventing data &mdash; so the last two columns give both readings:
-          the share among ads that addressed it, and the share of the whole market.
+          &ldquo;Does not say&rdquo; is not counted as a no. The last two columns give the share
+          among ads that address the feature, and the share of all listings.
         </p>
       </div>
     </section>
@@ -913,10 +908,9 @@
           <h2>How long a listing lasts</h2>
         </div>
         <p>
-          A listing can leave the market two ways, and they mean opposite things. Somebody can take it
-          down &mdash; which usually means it rented &mdash; or it can hit the source site&rsquo;s
-          27-day expiry clock and vanish on its own. Both are tracked here separately, because a
-          market where ads expire is not a market where apartments rent.
+          A listing leaves the market two ways: someone takes it down, which usually means it
+          rented, or it hits the source site&rsquo;s 27-day expiry clock and vanishes. The two are
+          tracked separately.
         </p>
       </div>
 
@@ -930,18 +924,8 @@
       <div class="panel panel-featured">
         <h2>What actually rents <span class="panel-note">Gap to the rest of its own group, with 95% range</span></h2>
         <div id="clearError"></div>
-        <div class="chart-tall"><canvas id="clearChart" role="img" aria-label="Chart of how much faster or slower each segment is taken down than the rest of its group, with a 95% range"></canvas></div>
+        <div class="chart-tall"><canvas id="clearChart" role="img" aria-label="Difference from the rest of each group in the share taken down by day 30, with a 95% range"></canvas></div>
         <p class="panel-caption" id="clearCaption"></p>
-        <p class="panel-caption">
-          Zero is the rest of the segment&rsquo;s own group: two-bedrooms against the other sizes,
-          Santurce against the other districts. A segment to the right gets taken down faster than
-          those, to the left slower, and the bar is the range for that gap &mdash; so only a bar
-          clear of the zero line is a difference worth acting on. Price bands are set by the
-          listing&rsquo;s opening ask, so a listing that cut its way into a cheaper band is not
-          counted as a cheap listing that rented. &ldquo;Taken down&rdquo; excludes listings that
-          simply hit the site&rsquo;s expiry clock, which is why a segment full of ads nobody
-          touched cannot show up here as a segment that cleared.
-        </p>
       </div>
 
       <div class="panel">
@@ -977,13 +961,8 @@
           <h2>How much room there is to negotiate</h2>
         </div>
         <p>
-          Every price change is recorded, so this is not a survey of what landlords say they would
-          accept &mdash; it is what they have already done, in public, on their own listing. Two
-          numbers matter and they behave differently: how often an asking price gets cut, which
-          varies a lot by segment, and how deep the cut goes when it happens, which varies much less.
-          The section closes inside single buildings, which are the only comparables
-          that really compare: same lobby, same view, same commute, so the difference left over is
-          the price.
+          Every price change on a listing is recorded. How often an asking price gets cut varies a
+          lot by segment; how deep the cut goes varies much less.
         </p>
       </div>
 
@@ -1004,14 +983,6 @@
           </table>
         </div>
         <p class="panel-caption" id="negGridCaption"></p>
-        <p class="panel-caption">
-          Find the column for what you are looking at and read down to how long it has been listed.
-          Every listing in a cell had been up at least that long &mdash; not exactly that long &mdash;
-          because grouping by final lifespan would count only the listings that came down inside the
-          window, and load every cell with the ones that ended there. The second figure is the cut
-          rate multiplied by the typical depth: what an offer at asking is worth giving up on average,
-          across everyone in that cell, including the majority who never moved a dollar.
-        </p>
       </div>
 
       <div class="panel">
@@ -1060,8 +1031,11 @@
             <tbody></tbody>
           </table>
         </div>
+        <p class="table-toggle">
+          <button type="button" id="bldToggle" aria-controls="bldTable" hidden></button>
+          <span class="muted" id="bldShown"></span>
+        </p>
         <p class="panel-caption" id="bldCaption"></p>
-        <p class="panel-caption" id="bldSampleCaption"></p>
       </div>
     </section>
 
@@ -1073,10 +1047,8 @@
           <h2>Where prices are heading</h2>
         </div>
         <p>
-          Measured on newly posted listings only. Tracking the price of everything currently listed
-          sounds more complete but is not: expensive apartments sit longer, so they pile up in the
-          standing inventory and drag its median around for reasons that have nothing to do with the
-          market. New listings are a clean weekly sample of what landlords are asking today.
+          Measured on newly posted listings only: expensive apartments sit longer and pile up in
+          the standing inventory, so its median moves for reasons that are not the market.
         </p>
       </div>
 
@@ -1125,11 +1097,8 @@
           <h2>What should this apartment ask?</h2>
         </div>
         <p>
-          A price estimate built from the same listings as the rest of the page. Pick a district, a
-          size and what the ad would advertise, and it returns the opening ask a listing like that
-          typically carries, with the range that eight in ten such listings fall inside. It estimates
-          the asking price on the first day of the ad, not the rent finally agreed; section 04 shows
-          how far those two tend to drift apart.
+          Estimates the asking price on the first day of an ad, with the range that eight in ten
+          such listings fall inside. It is not the rent finally agreed.
         </p>
       </div>
 
@@ -1183,10 +1152,6 @@
           <span class="section-kicker">Appendix</span>
           <h2>How this is measured</h2>
         </div>
-        <p>
-          Everything above rests on choices about what to count and what to throw away. They are stated
-          here in full, including the ones that cost us data.
-        </p>
       </div>
 
       <!-- A "Field coverage" table (field / missing / share) and a "Collection
@@ -1202,63 +1167,63 @@
            next to the argument they qualify. data_quality.json is still
            exported in full; it is just no longer the first thing in the
            appendix. -->
+      <details class="method-details" id="methodDetails">
+        <summary>Method, definitions and caveats</summary>
       <div class="disclaimer-copy">
         <h3>One apartment, not three ads</h3>
         <p>
           Source ads expire after about 27 days whether or not the apartment rented, so landlords
-          repost. Ads sharing a phone number, price, bedroom count and district &mdash; or an identical
-          description &mdash; that never overlap in time and reappear within 21 days are treated as one
-          apartment relisted. Ads that <em>do</em> overlap are kept apart: that is a landlord marketing
-          several similar apartments at once, not one apartment posted twice. Every count on this page
-          is a count of apartments.
+          repost. Ads with the same phone number, price, bedroom count and district (or an identical
+          description) that never overlap in time and reappear within 21 days count as one
+          apartment. Ads that <em>do</em> overlap are kept apart. Every count on this page is a
+          count of apartments.
         </p>
 
         <h3>Delisted is not the same as rented</h3>
         <p>
-          When a listing disappears, the ad&rsquo;s own page is re-fetched to find out why. A page that
-          redirects away has been taken down deliberately; a page showing an expiry notice timed out on
-          its own. That distinction is measured for <span id="outcomeCoverage">a growing share of</span>
-          closed listings and inferred from
-          the timing of the 27-day cliff for the rest. Because expiry removes a listing from the site
-          entirely, it cannot be treated as a listing we merely stopped watching &mdash; the two
-          outcomes are estimated together, which is why section 03 reports shares by day rather than a
-          single &ldquo;average days to rent&rdquo;.
+          When a listing disappears, its page is re-fetched. A page that redirects away was taken
+          down deliberately; one showing an expiry notice timed out. That is measured for
+          <span id="outcomeCoverage">a growing share of</span> closed listings and inferred from
+          the timing of the 27-day cliff for the rest. The two outcomes are estimated together, so
+          section 03 reports shares by day, not one &ldquo;average days to rent&rdquo;.
+          <span id="cifMethod"></span>
         </p>
 
-        <h3>One collection window, not two</h3>
-        <p id="windowCopy">
-          The price band being collected widened partway through, and rents before that change are
-          medians of a narrower slice of the market by construction. Comparing across that date would
-          show a jump that never happened, so everything here starts at the change instead.
+        <h3>Takedown comparisons</h3>
+        <p>
+          In &ldquo;What actually rents&rdquo; each segment is compared with the rest of its own
+          group, not with the market total, which contains it. Price bands are the listing&rsquo;s
+          opening ask, so a listing that cut its way into a cheaper band is not counted as a cheap
+          one. &ldquo;Taken down&rdquo; excludes listings that expired. Agencies repost an ad
+          before the expiry clock runs out and owners let it lapse, so the two channels&rsquo;
+          takedown rates are not like for like. <span id="clearMethod"></span>
         </p>
 
         <h3>Why the trend uses new listings only</h3>
         <p>
-          A panel that starts empty fills up over one full time-on-market cycle, and expensive units
-          linger while cheap ones turn over, so the standing inventory takes months to settle, and
-          a trend read off it in those months mostly measures the sample filling in. New listings are
-          a fresh sample every week, so the page draws those. They have a weakness of their own: their
-          median moves whenever the mix of what gets listed moves &mdash; a month with fewer Condado
-          apartments reads as a cheaper month. The mix-adjusted index in section 05 prices every
-          month's listings with the same model, holding district, neighbourhood, size and amenities
-          fixed, and is the figure to read for whether like-for-like asks have changed.
+          A tracker that starts empty takes one full time-on-market cycle to fill, and expensive
+          units linger, so a trend read off the standing inventory in its first months mostly
+          measures the sample filling in. New listings are a fresh sample every week, but their
+          median moves when the mix of what gets listed moves. The mix-adjusted index in section 05
+          prices every month&rsquo;s listings with the same model, holding district, neighbourhood,
+          size and advertised amenities fixed; the month in progress is left out of it until it is
+          complete. <span id="trendMethod"></span>
         </p>
 
         <h3>Studios are read from the ad text, and blank bedroom counts mostly stay blank</h3>
         <p>
-          Where the ad describes a studio or efficiency, it is counted as a studio whether the site
-          filed it as an efficiency, as a one-bedroom, or with no bedroom count at all. Where the
-          bedroom field is blank and the description states a count in Spanish or English, the count
-          is read from the text; where it does not, the count stays unknown. Rent-per-bedroom treats a studio
-          as one sleeping space rather than zero, since dividing by zero would drop the cheapest segment
-          off the chart entirely. <span id="bedRecovery"></span>
+          An ad that describes a studio or efficiency counts as a studio however the site filed it:
+          the site&rsquo;s efficiency option is optional and many studios are filed as one-bedrooms.
+          A blank bedroom field is filled from the description where it states a count, and stays
+          unknown otherwise. Rent per bedroom treats a studio as one bedroom.
+          <span id="bedRecovery"></span>
         </p>
 
         <h3>Listings that were already up when we started</h3>
         <p>
-          The first day of collection captures apartments that had already been listed for an unknown
-          length of time. Their measured age is not their real age, so they take no part in any duration
-          or trend figure while still counting toward inventory. <span id="sweepCopy"></span>
+          Apartments already listed on the first day of collection have an unknown real age, so
+          they count toward inventory but take no part in any duration or trend figure.
+          <span id="sweepCopy"></span>
         </p>
 
         <h3>What sits above the price band</h3>
@@ -1275,6 +1240,51 @@
           Nothing here is verified against the property.
         </p>
 
+        <h3>Same apartment, different district</h3>
+        <p>
+          The estimate holds the apartment fixed (same size, the usual bathroom count for that
+          size, amenities at the market&rsquo;s usual rate) and moves it between districts, using
+          the pricing model behind the estimator.
+        </p>
+
+        <h3>Neighborhoods</h3>
+        <p id="areaMethod">
+          Not every listing names an area; the rest name only a condominium, which is a building,
+          and appear under Building comparables.
+        </p>
+
+        <h3>Feature rent gaps</h3>
+        <p>
+          A feature&rsquo;s gap is adjusted for district and bedroom count where the sample allows,
+          for bedroom count only where the feature clusters in too few districts (those figures
+          still carry the neighbourhood), and left unadjusted where neither works. Where too few
+          ads state a negative, the comparison is against all ads that do not advertise the
+          feature. <span id="effectMethod"></span>
+        </p>
+
+        <h3>The negotiation table</h3>
+        <p>
+          Listings are grouped by &ldquo;up at least this many days&rdquo;, not by final lifespan,
+          which would count only the listings that came down inside the window. In both
+          negotiation tables the price band is the listing&rsquo;s opening ask, so a listing that
+          cut its way into a cheaper band stays where it started.
+        </p>
+
+        <h3>Building comparables</h3>
+        <p id="bldMethod">
+          Each apartment is priced against apartments with the same bedroom count in its district,
+          with its own building left out of the benchmark.
+        </p>
+
+        <h3>The price estimator and its test</h3>
+        <p>
+          The estimator holds utilities, lease terms and deposits at their usual rate across the
+          market. <span id="valMethod"></span>
+        </p>
+      </div>
+      </details>
+
+      <div class="disclaimer-copy method-sources">
         <h3>Data sources</h3>
         <p>
           Collected from publicly available listings by automated extraction. The dataset is a series of
@@ -1396,6 +1406,13 @@
       }
     }
 
+    // Method text that carries a figure lives in the collapsed appendix and is
+    // filled by the loader that owns the figure.
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
     // ── Header + headline stats ──────────────────────────────────────────
     async function loadMeta() {
       try {
@@ -1413,14 +1430,6 @@
             year: 'numeric', month: 'short', day: 'numeric',
             hour: 'numeric', minute: '2-digit',
           }) : (d.generated_at || '—');
-        const w = document.getElementById('windowCopy');
-        if (w) {
-          w.textContent =
-            `The price band being collected widened on ${d.window_start} (the ceiling moved to ` +
-            `$${d.band_high.toLocaleString()}), and rents recorded before that date are medians of a ` +
-            `narrower slice of the market by construction. Comparing across that date would show a ` +
-            `jump that never happened, so every figure on this page starts at ${d.window_start}.`;
-        }
       } catch (e) { /* header degrades quietly */ }
     }
 
@@ -1583,20 +1592,14 @@
           .filter(c => c.district !== d.location_ref && !c.thin)
           .map(c => ({ ...c, beds: r.beds })));
         const flat = cells.filter(c => c.ci_low <= 0 && c.ci_high >= 0);
-        const top = cells.slice().sort((a, b) => b.vs_ref_pct - a.vs_ref_pct)[0];
         const thin = d.location.flatMap(r => r.districts.filter(c => c.thin)
           .map(c => `${c.district} ${r.beds}`));
         document.getElementById('locCaption').textContent =
-          `The medians on the left compare whatever each district happens to list. This holds the ` +
-          `apartment fixed — same size, the usual bathroom count for it, amenities at the market's ` +
-          `usual rate — and moves it between districts, using the pricing model in the estimator ` +
-          `below. The largest gap is ${top.district} for a ${top.beds}, ` +
-          `${fmtSigned(top.vs_ref_pct, '%')} over ${d.location_ref}.` +
+          `The pricing model's estimate for the same apartment in each district.` +
           (flat.length ? ` ${joinList(flat.map(c => `${c.district} ${c.beds}`), 'and')} ` +
             `${flat.length === 1 ? 'is' : 'are'} within the model's margin of ${d.location_ref}.` : '') +
           (thin.length ? ` ${joinList(thin, 'and')} ${thin.length === 1 ? 'has' : 'have'} too few ` +
-            `listings to show.` : '') +
-          ` Hover a size for the dollar estimate in each district.`;
+            `listings to show.` : '');
       } catch (e) { showError('locError', e); }
     }
 
@@ -1632,18 +1635,16 @@
         document.getElementById('areaNote').textContent =
           `${shown.length} areas with enough live listings to price`;
         document.getElementById('areaCaption').textContent =
-          `Areas are subsets of the districts above and do not add up to them — Ocean Park sits ` +
-          `inside Condado & Miramar, so the two tables must not be summed. Only ${d.area_coverage_pct}% ` +
-          `of listings name an area at all; the rest give only a condominium name, which is a building ` +
-          `rather than a neighborhood and appears under buildings instead. Areas with fewer than ` +
-          `${d.min_group} listings are left out, because below that a median moves more with which ` +
-          `single listing expired than with the market. "Asking now" is the median of listings still ` +
-          `on the site` +
-          (held ? `, which needs at least ${d.min_live} of them: ${held} further ` +
-                  `${held === 1 ? 'area is' : 'areas are'} tracked but not shown, because an area ` +
-                  `with three apartments left is three landlords rather than a neighborhood` : '') +
-          `. The listing counts and the pulled-in-30-days column cover the whole period ${since}, ` +
-          `which is what makes them worth reading at all.`;
+          `Areas sit inside the districts above, so do not add the two tables together. ` +
+          `"Asking now" covers listings still on the site; the listing counts and the ` +
+          `pulled-in-30-days column cover the whole period ${since}.`;
+        setText('areaMethod',
+          `Only ${d.area_coverage_pct}% of listings name an area; the rest name only a ` +
+          `condominium, which is a building, and appear under Building comparables. An area ` +
+          `needs ${d.min_group} listings in the period to appear` +
+          (held ? `, and ${d.min_live} still on the site to show a current rent: ${held} further ` +
+                  `${held === 1 ? 'area is' : 'areas are'} tracked but not shown` : '') +
+          `.`);
       } catch (e) { showError('areaError', e); }
     }
 
@@ -1697,26 +1698,17 @@
         document.getElementById('subTrendNote').textContent =
           `${d.roll_weeks}-week rolling median of new listings`;
         const moves = series.map(s => `${s.district} ${fmtSigned(s.change_pct, '%')}`).join(', ');
-        const latest = series.map(s => s.latest_median).filter(v => v != null);
-        const spread = latest.length > 1 ? Math.max(...latest) - Math.min(...latest) : null;
-        const allDown = series.length && series.every(s => s.change_pct < 0);
-        const allUp = series.length && series.every(s => s.change_pct > 0);
         const thin = series
           .map(s => ({ district: s.district, n: Math.min(...s.points.map(p => p.n)) }))
           .filter(t => t.n < THIN_N);
+        // The mix caveat is printed whatever the districts did: a line reading
+        // -40% is the one most likely to be taken for rents falling 40%.
         document.getElementById('subTrendCaption').textContent =
-          `Each line is the median asking rent on listings posted in the trailing ${d.roll_weeks} ` +
-          `weeks, indexed to its own starting point` +
-          (spread ? ` so districts ${fmtUSD(spread)} apart can share an axis` : '') +
-          `. Since ${monthName(series[0] ? series[0].base_week : '')}: ${moves}. ` +
-          (allDown || allUp
-            ? `Every district moved the same way, which points at the city rather than any one ` +
-              `district — but a median of new listings also moves when the mix of what gets listed ` +
-              `moves. The mix-adjusted index in section 05 separates the two.`
-            : `The districts did not move together, so the reading worth taking is the gap between ` +
-              `the lines rather than the wobble in any one.`) +
-          thin.map(t => ` ${t.district} is the thin line: as few as ${fmt(t.n)} listings sit ` +
-            `behind one of its points, so read it as a direction, not a level.`).join('');
+          `Change since ${monthName(series[0] ? series[0].base_week : '')}: ${moves}. ` +
+          `These are medians of what got listed, so they also move when the mix of listings ` +
+          `changes; section 05 has a mix-adjusted index for the market as a whole.` +
+          thin.map(t => ` ${t.district} rests on as few as ${fmt(t.n)} listings per point: read ` +
+            `its direction, not its level.`).join('');
       } catch (e) { showError('subTrendError', e); }
     }
 
@@ -1755,7 +1747,6 @@
           },
         });
 
-        const src = d.bed_sources || {};
         const one = rows.find(r => r.segment === '1BR');
         const two = rows.find(r => r.segment === '2BR');
         const bits = [];
@@ -1764,22 +1755,8 @@
             `${fmtUSD(two.median_rent - one.median_rent)} ` +
             `(${(100 * (two.median_rent - one.median_rent) / one.median_rent).toFixed(0)}%).`);
         }
-        if (src.studio) {
-          bits.push(`${fmt(src.studio)} of these are in the studio column because the ad text calls ` +
-            `them studios or efficiencies, whatever the bedroom field says — the site's efficiency ` +
-            `option is optional, and many studios are filed as one-bedrooms or left blank.`);
-        }
-        if (src.text) {
-          bits.push(`${fmt(src.text)} had a blank bedroom field and the count was read out of the ` +
-            `description.`);
-        }
-        if (src.unknown) {
-          bits.push(`${fmt(src.unknown)} never state a size and are shown separately rather than ` +
-            `guessed at.`);
-        }
         rows.filter(r => r.segment !== 'Unstated' && r.n < THIN_N).forEach(r => {
-          bits.push(`The ${r.segment} bar rests on ${fmt(r.n)} listings, so its median moves with ` +
-            `which few happen to be listed.`);
+          bits.push(`The ${r.segment} bar rests on only ${fmt(r.n)} listings.`);
         });
         document.getElementById('bedCaption').textContent = bits.join(' ');
       } catch (e) { showError('bedError', e); }
@@ -1823,13 +1800,8 @@
         document.getElementById('distCaption').textContent =
           `${fmtPct0(100 * under / total)} of what is listed right now asks under $1,500. ` +
           `Collection targets $${d.band_low.toLocaleString()}–$${d.band_high.toLocaleString()} a ` +
-          `month, so this is the more affordable end of San Juan rather than the whole city` +
-          `${d.n_out_of_band ? `; a further ${fmt(d.n_out_of_band)} live ` +
-          `${d.n_out_of_band === 1 ? 'listing is' : 'listings are'} priced outside that band and ` +
-          `left out here, as ${d.n_out_of_band === 1 ? 'it is' : 'they are'} from every other ` +
-          `figure on the page` : ''}` +
-          `${d.above_top_edge ? `; ${fmt(d.above_top_edge)} ` +
-          `${d.n_out_of_band != null ? 'inside the band ' : ''}ask more than ` +
+          `month, so this is the more affordable end of San Juan, not the whole city` +
+          `${d.above_top_edge ? `; ${fmt(d.above_top_edge)} ask more than ` +
           `$${d.edges[d.edges.length - 1].toLocaleString()} and run off the right edge of the ` +
           `chart` : ''}.`;
       } catch (e) { showError('distError', e); }
@@ -1967,83 +1939,26 @@
           },
         });
 
-        // Say out loud how many findings this many comparisons would produce on
-        // their own, so the reader can price the whole panel rather than one row.
-        const shrunk = rows
-          .filter(r => r.adj && r.significant && !r.adjusted_significant)
-          .map(r => r.name);
-        // Only gaps that are still clear of zero after adjusting get a sentence
-        // about how the adjustment moved them; a row whose range spans zero has
-        // no direction to explain.
-        const sameSign = r => r.delta * r.delta_adjusted > 0;
-        const grew = rows
-          .filter(r => r.adj && r.adjusted_significant && sameSign(r) &&
-                       Math.abs(r.delta_adjusted) - Math.abs(r.delta) > 200)
-          .map(r => r.name);
-        // Raw gap one side of zero, like-for-like gap clearly on the other.
-        const flipped = rows
-          .filter(r => r.adj && r.adjusted_significant && r.delta * r.delta_adjusted < 0);
-        const flipUp = flipped.filter(r => r.delta_adjusted > 0).map(r => r.name);
-        const flipDown = flipped.filter(r => r.delta_adjusted < 0).map(r => r.name);
         const stated = rows.filter(r => r.mode === 'stated').length;
-        const cheapest = rows.filter(r => r.sig && r.est < 0 && /^(amen_|util_)/.test(r.feature))
-          .sort((a, b) => a.est - b.est)[0];
-        // "The expensive listings take it for granted" only explains a discount
-        // on something ordinary that is being compared against silence: a
-        // feature a quarter of all ads bother to mention. It does not explain a
-        // discount on a rare feature (solar), nor one measured against ads that
-        // explicitly say no.
-        const GRANTED_MIN_SHARE = 0.25;
-        const takenForGranted = cheapest && cheapest.mode !== 'stated' &&
-          cheapest.n_with / (cheapest.n_with + cheapest.n_without) >= GRANTED_MIN_SHARE;
         // Features whose yes-group is concentrated enough in a few districts
         // that district x size left no comparable cells to work in.
         const sizeOnly = rows.filter(r => r.adj && r.adjusted_by === 'size').map(r => r.name);
 
+        // Describes what is drawn: one range bar per row, a tick for the
+        // like-for-like estimate, a hollow circle for the gap before adjusting.
+        // Says how many findings this many comparisons would produce on their
+        // own, so the reader can price the whole panel rather than one row.
         document.getElementById('effectCaption').innerHTML =
-          `Of ${d.n_tested} features tested, <strong>${d.n_significant_adjusted}</strong> still show a ` +
-          `gap once district and bedroom count are held constant &mdash; against roughly ` +
-          `${d.n_expected_by_chance} that would look real at this many comparisons anyway. ` +
-          (shrunk.length
-            ? `${shrunk.join(' and ')} ${shrunk.length > 1 ? 'do' : 'does'} not survive that ` +
-              `adjustment: the gap was measuring where the apartment is and how big it is. `
-            : '') +
-          (grew.length
-            ? `${grew.join(' and ')} ${grew.length > 1 ? 'get' : 'gets'} larger after it: where ` +
-              `those units are and how big they are was cancelling part of the gap. `
-            : '') +
-          (flipUp.length
-            ? `${flipUp.join(' and ')} ${flipUp.length > 1 ? 'change' : 'changes'} sign: a discount ` +
-              `before adjusting, a premium after, because the listings that offer ` +
-              `${flipUp.length > 1 ? 'them' : 'it'} are smaller or in cheaper districts than ` +
-              `average. `
-            : '') +
-          (flipDown.length
-            ? `${flipDown.join(' and ')} ${flipDown.length > 1 ? 'change' : 'changes'} sign the ` +
-              `other way: a premium before adjusting, a discount after, because the listings ` +
-              `that offer ${flipDown.length > 1 ? 'them' : 'it'} are larger or in dearer ` +
-              `districts than average. `
-            : '') +
-          (sizeOnly.length
-            ? `${sizeOnly.join(', ')} ${sizeOnly.length > 1 ? 'are' : 'is'} adjusted for bedroom ` +
-              `count only: ${sizeOnly.length > 1 ? 'they cluster' : 'it clusters'} into too few ` +
-              `districts to compare like for like within one, so ` +
-              `${sizeOnly.length > 1 ? 'those figures still carry' : 'that figure still carries'} the ` +
-              `neighbourhood. `
-            : '') +
-          `${stated} of the comparisons are against listings that explicitly say no; the rest are ` +
-          `against listings that simply never mention it, because too few ads bother to state a ` +
-          `negative. Silence is not denial` +
-          (!cheapest ? ''
-            : takenForGranted
-              ? `, and the most likely reading of ${cheapest.name.toLowerCase()} showing up as a ` +
-                `discount (${fmtUSDSigned(cheapest.est)}) is that the expensive listings take it for ` +
-                `granted and never bother to advertise it`
-              : `, and ${cheapest.name.toLowerCase()} showing up as a discount ` +
-                `(${fmtUSDSigned(cheapest.est)}) describes the ${fmt(cheapest.n_with)} listings that ` +
-                `${cheapest.mode === 'stated' ? 'say yes' : 'mention it'}, not what the feature ` +
-                `does to a rent`) +
-          `. Based on ${fmt(d.n_units)} apartments.`;
+          `Each bar is the 95% range for the rent gap; a bar that crosses zero could be no ` +
+          `difference at all. Gaps are adjusted for district and bedroom count where the sample ` +
+          `allows` +
+          (sizeOnly.length ? ` (bedroom count only for ${joinList(sizeOnly, 'and')})` : '') +
+          `. <strong>${d.n_significant_adjusted}</strong> of ${d.n_tested} features clear zero ` +
+          `after adjusting; about ${d.n_expected_by_chance} would by chance. This is what ` +
+          `listings with the feature ask, not what the feature is worth.`;
+        setText('effectMethod',
+          `${stated} of the ${rows.length} comparisons are against ads that explicitly say no. ` +
+          `Based on ${fmt(d.n_units)} apartments.`);
       } catch (e) { showError('effectError', e); }
     }
 
@@ -2094,19 +2009,12 @@
           },
         });
 
-        const at30 = d.incidence['30'] || {};
-        const at60 = d.incidence['60'] || {};
         const meas = d.outcome_sources || {};
         document.getElementById('cifCaption').textContent =
-          `Of every 100 apartments listed, ${(at30.withdrawn * 100).toFixed(0)} have been taken down ` +
-          `within 30 days, ${(at30.expired * 100).toFixed(0)} have expired without anyone touching ` +
-          `them, and ${(at30.still_listed * 100).toFixed(0)} are still up. By day 60 that is ` +
-          `${(at60.withdrawn * 100).toFixed(0)} taken down and ${(at60.expired * 100).toFixed(0)} ` +
-          `expired. The expiry wall at day 27 is the source site's, not the market's. ` +
-          `When a listing does get pulled it has usually been up ${fmtDays(d.median_days_when_pulled)}, ` +
-          `and ${fmtPct1(d.withdrawn_share)} of everything that has left the market left because ` +
-          `somebody removed it. Based on ${fmt(d.n_units)} apartments` +
-          `${meas.measured ? `, ${fmt(meas.measured)} of which were re-checked directly on the source site` : ''}.`;
+          `The jump in expiries at day 27 is the source site's expiry clock, not the market.`;
+        setText('cifMethod',
+          `The chart in section 03 is based on ${fmt(d.n_units)} apartments` +
+          `${meas.measured ? `, ${fmt(meas.measured)} of which were re-checked directly on the source site` : ''}.`);
       } catch (e) { showError('cifError', e); }
     }
 
@@ -2203,80 +2111,37 @@
 
         const segSep = rows.filter(r => r.differs);
         const featSep = d.features.filter(f => f.separated);
+        // n_comparisons counts this chart's bars and the feature table's rows
+        // together, so the sentence names both.
         const byChance = Math.round(0.05 * d.n_comparisons);
-        // Dimension names are column headings, not English; rename the ones
-        // that do not survive being dropped into a sentence.
-        const inProse = { 'Listed by': 'who lists it', 'Size': 'apartment size',
-                          'Opening ask': 'opening ask', 'District': 'district' };
-        const quiet = d.dimensions
-          .filter(dim => !dim.levels.some(l => l.differs))
-          .map(dim => inProse[dim.dimension] || dim.dimension.toLowerCase());
-
-        // What the price ladder actually does, read off it rather than asserted.
-        // "Cheapest clears fastest" is worth saying when it is true and worth
-        // not saying when the bands run out of order, which they currently do.
-        const bands = (d.dimensions.find(x => x.key === 'band') || {}).levels || [];
-        const bandNote = bands.length < 3 ? '' : (() => {
-          const first = bands[0], last = bands[bands.length - 1];
-          const monotone = bands.every((b, i) => i === 0 || b.pulled_30d <= bands[i - 1].pulled_30d);
-          const top = [...bands].sort((a, b) => b.pulled_30d - a.pulled_30d)[0];
-          if (monotone) {
-            return `Price runs the way you would expect: the cheapest band clears fastest at ` +
-                   `${fmtPct1(first.pulled_30d)} and the rate falls at every step up, to ` +
-                   `${fmtPct1(last.pulled_30d)} at the top.`;
-          }
-          return `The cheapest band clears fastest &mdash; ${fmtPct1(first.pulled_30d)} against ` +
-                 `${fmtPct1(last.pulled_30d)} at the top of the range &mdash; but the ladder does ` +
-                 `not run in order in between` +
-                 (top !== first ? ` (${top.label} is the quickest of all at ` +
-                   `${fmtPct1(top.pulled_30d)})` : '') +
-                 (bands.some(b => b.differs) ? '.'
-                   : `, and no band separates from the rest, so read the direction and not the ` +
-                     `steps.`);
-        })();
 
         // Agencies repost expiring ads and owners let them lapse, so the two
-        // channels are not observed the same way. Saying so under the chart
-        // rather than in the appendix, because the chart invites the comparison.
+        // channels are not observed the same way. Said under the chart, because
+        // the chart invites the comparison; the figures are in the appendix.
         const ch = d.dimensions.find(x => x.key === 'channel');
-        const chWarn = (ch && ch.levels.length === 2) ? (() => {
-          const [hi, lo] = [...ch.levels].sort((a, b) => b.expired_30d - a.expired_30d);
-          return ` One comparison to make carefully: ${hi.label.toLowerCase()} listings expire at ` +
-                 `${fmtPct1(hi.expired_30d)} by day 30 against ${fmtPct1(lo.expired_30d)} for ` +
-                 `${lo.label.toLowerCase()} ones. Agencies repost an ad before the clock runs out ` +
-                 `and owners let it lapse, so the two channels are not watched under the same ` +
-                 `conditions and their takedown rates are not quite like for like.`;
-        })() : '';
+        const chPair = (ch && ch.levels.length === 2)
+          ? [...ch.levels].sort((a, b) => b.expired_30d - a.expired_30d) : null;
 
+        // Each bar is measured against the other apartments in its own group,
+        // not against the market rate: a segment is part of the market, so
+        // testing it against a total that contains it lets a large segment
+        // move its own benchmark.
         document.getElementById('clearCaption').innerHTML =
-          `Across the whole market, <strong>${fmtPct1(base)}</strong> of listings are taken down ` +
-          `within 30 days (95% range ${fmtPct1(d.market_ci_low)}&ndash;${fmtPct1(d.market_ci_high)}). ` +
-          // Each bar is measured against the other apartments in its own group,
-          // not against the market line quoted above: a segment is part of the
-          // market, so testing it against a total that contains it lets a large
-          // segment move its own benchmark. The market rate stays in the
-          // sentence because it is the number a reader wants first, but it is
-          // not what decides which bars are marked.
-          `Every segment below is compared with the rest of its own group &mdash; two-bedrooms ` +
-          `against the other sizes, Santurce against the other districts &mdash; and marked only ` +
-          `where the 95% range on that gap clears zero. ` +
-          `Of the ${d.n_comparisons} comparisons on this section &mdash; ${rows.length} segments and ` +
-          `${d.features.length} advertised features &mdash; ` +
-          (segSep.length + featSep.length
-            ? `<strong>${segSep.length + featSep.length}</strong> separate that cleanly: ` +
-              joinList(segSep.map(r => `${r.label} (${fmtSigned(r.gap, 'pp')})`)
-                .concat(featSep.map(f => `${f.label} (${fmtSigned(f.gap_pp, 'pp')})`))) + '. '
-            : 'not one separates that cleanly. ') +
-          `At ${d.n_comparisons} comparisons about ${byChance} would separate by chance alone, so ` +
-          `treat even those as leads. ` +
-          (quiet.length
-            ? `Nothing in ${joinList(quiet, 'or')} moves the rate more than splitting ` +
-              `${fmt(d.n_units)} apartments this many ways would move it on its own. `
-            : '') +
-          // Read off the bands rather than asserted. The sentence here used to
-          // claim the rate fell at every step up the price ladder; it does not,
-          // and a hard-coded finding survives the data that produced it.
-          bandNote + chWarn;
+          `Zero is the rest of the segment's own group: right of it, a larger share was taken down ` +
+          `by day 30; left, a smaller share. Only a bar clear of zero is a difference the data can show` +
+          (segSep.length
+            ? `: ${joinList(segSep.map(r => `${r.label} (${fmtSigned(r.gap, 'pp')})`))}. `
+            : `; none is here. `) +
+          `About ${byChance} of the ${d.n_comparisons} comparisons in this chart and the table ` +
+          `below would clear zero by chance.` +
+          (chPair ? ` Agency and owner rates are not like for like: agencies repost before the ` +
+            `expiry clock runs out, owners let ads lapse.` : '');
+        setText('clearMethod',
+          `Across the whole market, ${fmtPct1(base)} of listings are taken down within 30 days ` +
+          `(95% range ${fmtPct1(d.market_ci_low)}–${fmtPct1(d.market_ci_high)}).` +
+          (chPair ? ` By day 30, ${fmtPct1(chPair[0].expired_30d)} of ` +
+            `${chPair[0].label.toLowerCase()} listings have expired, against ` +
+            `${fmtPct1(chPair[1].expired_30d)} of ${chPair[1].label.toLowerCase()} ones.` : ''));
 
         const tb = document.querySelector('#clearFeatTable tbody');
         tb.innerHTML = d.features.map(f => `
@@ -2294,34 +2159,19 @@
                   : `[${fmtSigned(f.gap_ci_low, '')} to ${fmtSigned(f.gap_ci_high, '')}]`}</span></td>
           </tr>`).join('');
 
-        const widest = [...d.features].sort((a, b) => Math.abs(b.gap_pp) - Math.abs(a.gap_pp))[0];
-        const bandSep = rows.filter(r => r.differs && r.dim === 'Opening ask');
         const featChance = Math.round(0.05 * d.features.length) || 1;
         document.getElementById('clearFeatCaption').innerHTML =
           (featSep.length
             ? `Only ${joinList(featSep.map(f =>
                 `${f.label.toLowerCase()} (${Math.abs(f.gap_pp).toFixed(1)} points ` +
                 `${f.gap_pp < 0 ? 'less' : 'more'} often)`))} separates from the listings it is ` +
-              `compared against, marked * on the table. Across ${d.features.length} features, ` +
-              `about ${featChance} gap that size turns up by chance anyway. `
+              `compared against, marked *. `
             : `Not one of these ${d.features.length} features shifts the takedown rate by more than ` +
               `its own sample can support. `) +
-          (widest && !widest.separated
-            ? `The widest gap on the table, ${widest.label.toLowerCase()} at ` +
-              `${fmtSigned(widest.gap_pp, 'pp')}, rests on ${fmt(widest.n_with)} listings and its ` +
-              `range still covers zero. `
-            : '') +
           (featSep.length <= featChance
-            ? `The useful reading is the negative one: what an ad advertises barely predicts ` +
-              `whether the apartment goes. `
+            ? `What an ad advertises barely predicts whether the apartment is taken down. `
             : '') +
-          (bandSep.length
-            ? `The opening ask does more: ${joinList(bandSep.map(b =>
-                `${b.label} (${fmtSigned(b.gap, 'pp')})`))} ` +
-              `${bandSep.length === 1 ? 'separates' : 'separate'} from the other price bands. `
-            : '') +
-          `Listings that never mention a feature are the comparison group, since almost no ad ` +
-          `states a feature it lacks.`;
+          `The comparison group is listings that do not advertise the feature.`;
       } catch (e) { showError('clearError', e); showError('clearFeatError', e); }
     }
 
@@ -2375,13 +2225,11 @@
         const at = day => d.by_age.find(a => a.day === day);
         const last = d.by_age[d.by_age.length - 1];
         document.getElementById('negAgeCaption').innerHTML =
-          `A listing that went up this week is not negotiable yet: only ` +
-          `<strong>${fmtPct1((at(14) || {}).pct)}</strong> have moved by day 14. By day 30 it is ` +
-          `<strong>${fmtPct1((at(30) || {}).pct)}</strong> and by day 60 ` +
-          `<strong>${fmtPct1((at(60) || {}).pct)}</strong>` +
+          `Only <strong>${fmtPct1((at(14) || {}).pct)}</strong> have cut by day 14, ` +
+          `<strong>${fmtPct1((at(30) || {}).pct)}</strong> by day 30 and ` +
+          `<strong>${fmtPct1((at(60) || {}).pct)}</strong> by day 60` +
           (last && last.day > 60 ? `, and ${fmtPct1(last.pct)} by day ${last.day}` : '') +
-          `. Each bar counts only listings that lasted at least that long, so the rise is ` +
-          `landlords changing their minds, not short listings dropping out of the sample.`;
+          `. Each bar counts only listings that lasted at least that long.`;
 
         // ── the grid ──────────────────────────────────────────────────────
         document.getElementById('negGridHead').innerHTML =
@@ -2400,47 +2248,15 @@
                  </td>`)).join('')}
           </tr>`).join('');
 
-        // Describe the pattern down the columns rather than crowning the single
-        // highest cell: the bottom row is the thinnest, so the maximum of twenty
-        // cells lands there for reasons that have nothing to do with the market.
-        const top = d.grid[0], bottom = d.grid[d.grid.length - 1];
-        let climb = null;
-        d.grid_bands.forEach((band, i) => {
-          const a = top.cells[i], b = bottom.cells[i];
-          if (a.cut_rate == null || b.cut_rate == null) return;
-          if (!climb || b.cut_rate - a.cut_rate > climb.rise) {
-            climb = { band, rise: b.cut_rate - a.cut_rate, from: a.cut_rate, to: b.cut_rate,
-                      markdown: b.expected_markdown_pct, n: b.n };
-          }
-        });
+        // The bottom row is the thinnest, so the caption says how thin.
+        const bottom = d.grid[d.grid.length - 1];
         const thinnest = Math.min(...bottom.cells.map(c => c.n));
-        // A column is called slow when it climbs less than half as far as
-        // the steepest one, from the top row to the bottom one.
-        const rises = d.grid_bands.map((band, i) => {
-          const a = top.cells[i], b = bottom.cells[i];
-          return a.cut_rate == null || b.cut_rate == null ? null
-            : { band, rise: b.cut_rate - a.cut_rate };
-        }).filter(Boolean);
-        const slow = climb ? rises.filter(r => r.rise < climb.rise / 2) : [];
-        const slowRise = slow.map(r => r.rise);
-        document.getElementById('negGridCaption').innerHTML = climb
-          ? `Bands are set by the listing's opening ask, so a listing that cut its way into a ` +
-            `cheaper band still sits in the column it started in. The steepest climb is ` +
-            `<strong>${climb.band}</strong>: cut ${fmtPct1(climb.from)} of the time by day ` +
-            `${top.day} and ${fmtPct1(climb.to)} once it has been up ${bottom.day} days &mdash; at ` +
-            `which point offering asking price costs about ${fmtOff(climb.markdown)} on average. ` +
-            (slow.length
-              ? `${joinList(slow.map(r => r.band))} ${slow.length === 1 ? 'climbs' : 'climb'} ` +
-                `less than half as far over the same span (` +
-                (slow.length === 1
-                  ? `${slowRise[0].toFixed(0)} points`
-                  : `${Math.min(...slowRise).toFixed(0)} to ${Math.max(...slowRise).toFixed(0)} points`) +
-                `, against ${climb.rise.toFixed(0)}). `
-              : `Every column climbs by a similar amount. `) +
-            `Shading tracks the cut rate. The bottom row is the thinnest &mdash; as few as ` +
-            `${fmt(thinnest)} listings in a cell &mdash; so read it as a direction, not a ` +
-            `probability.`
-          : '';
+        document.getElementById('negGridCaption').innerHTML =
+          `Each cell shows the share of listings up at least that long that have cut and, under ` +
+          `it, the cut rate times the median cut among listings that cut: an estimated markdown ` +
+          `for the cell that counts the listings that never cut. Columns are the listing's opening ask. ` +
+          `The bottom row is the thinnest (as few as ${fmt(thinnest)} listings in a cell): read ` +
+          `it as a direction, not a probability.`;
 
         // ── segments ──────────────────────────────────────────────────────
         const seg = document.querySelector('#negSegTable tbody');
@@ -2458,30 +2274,12 @@
               <td><strong>${fmtOff(l.expected_markdown_pct)}</strong></td>
             </tr>`).join('')).join('');
 
-        // The widest gap with intervals that do not touch is the only segment
-        // split worth leading with.
-        let split = null;
-        d.dimensions.forEach(dim => {
-          const ok = dim.levels.filter(l => l.ci_low != null);
-          if (ok.length < 2) return;
-          const hi = ok.reduce((a, b) => (b.cut_rate > a.cut_rate ? b : a));
-          const lo = ok.reduce((a, b) => (b.cut_rate < a.cut_rate ? b : a));
-          if (hi.ci_low > lo.ci_high && (!split || hi.cut_rate - lo.cut_rate > split.spread)) {
-            split = { dim: dim.dimension.toLowerCase(), hi, lo, spread: hi.cut_rate - lo.cut_rate };
-          }
-        });
         document.getElementById('negSegCaption').innerHTML =
           `<strong>${fmtPct1(d.cut_rate)}</strong> of the ${fmt(d.n_units)} apartments tracked have ` +
           `cut their asking price at least once (95% range ${fmtPct1(d.cut_rate_ci[0])}&ndash;` +
-          `${fmtPct1(d.cut_rate_ci[1])}); ${fmt(d.n_raised)} went the other way and raised it. ` +
-          (split
-            ? `The sharpest split is ${split.dim}: <strong>${split.hi.label}</strong> at ` +
-              `${fmtPct1(split.hi.cut_rate)} against <strong>${split.lo.label}</strong> at ` +
-              `${fmtPct1(split.lo.cut_rate)}, with ranges that do not touch. `
-            : '') +
-          `Price bands here are the opening ask, for the same reason as the table above. ` +
-          `The last column multiplies the cut rate by the typical cut: what asking full price costs on average across ` +
-          `everyone in that segment, including the majority who never move.`;
+          `${fmtPct1(d.cut_rate_ci[1])}); ${fmt(d.n_raised)} raised it. ` +
+          `&ldquo;Expected off asking&rdquo; is the cut rate times the median cut among listings ` +
+          `that cut: an estimated markdown for the segment that counts those who never cut.`;
 
         // ── depth ─────────────────────────────────────────────────────────
         // One markdown per apartment that cut -- opening ask to its lowest ask,
@@ -2521,33 +2319,10 @@
 
         const total = h.counts.reduce((x, y) => x + y, 0) + below;
         const deep = h.counts.reduce((s, c, i) => s + (h.edges[i + 1] <= -10 ? c : 0), below);
-        const token = h.counts.reduce((s, c, i) => s + (h.edges[i] >= -4 ? c : 0), 0);
-        const ageDepths = d.by_age.map(a => a.median_cut_pct).filter(x => x != null)
-          .map(Math.abs);
-        // Small segments are left out of the spread: a median of a dozen cuts
-        // swings on one landlord, and the spread is what the sentence quotes.
-        const bigSegDepths = d.dimensions.flatMap(dim => dim.levels)
-          .filter(l => l.n >= 100 && l.median_cut_pct != null)
-          .map(l => Math.abs(l.median_cut_pct));
         document.getElementById('negDepthCaption').innerHTML =
-          `${fmt(d.n_cut)} apartments have cut their asking price, each counted once at its deepest ` +
-          `markdown from the opening ask. The middle one has taken ` +
-          `<strong>${fmtOff(d.median_cut_pct)}</strong> off ` +
-          `(${fmtUSDOff(d.median_cut_usd)} a month), a quarter have gone past ` +
-          `${fmtOff(d.p25_cut_pct)}, and ${fmtPct0(100 * deep / total)} are 10% or deeper. ` +
-          `The deepest on record is ${fmtOff(d.deepest_cut_pct)}. Only ` +
-          `${fmtPct0(100 * token / total)} come in under 4% &mdash; when a landlord decides to move, ` +
-          `they move far enough for it to register. ` +
-          (ageDepths.length > 1
-            ? `Nor does waiting buy a deeper cut: by listing age, the typical cut runs from ` +
-              `${fmtOff(Math.min(...ageDepths))} to ${fmtOff(Math.max(...ageDepths))}` +
-              (bigSegDepths.length > 1
-                ? `, and across the segments with at least 100 listings from ` +
-                  `${fmtOff(Math.min(...bigSegDepths))} to ${fmtOff(Math.max(...bigSegDepths))}`
-                : '') +
-              `. So the negotiating question is mostly whether a landlord has reached that ` +
-              `decision, not how far they will go.`
-            : '');
+          `The typical cut is <strong>${fmtOff(d.median_cut_pct)}</strong> off the opening ask ` +
+          `(${fmtUSDOff(d.median_cut_usd)} a month); ${fmtPct0(100 * deep / total)} are 10% or ` +
+          `deeper.`;
 
         // ── the soft-ask pool ─────────────────────────────────────────────
         const s = d.soft_asks;
@@ -2567,9 +2342,7 @@
           items.push(`What they ask: ` + joinList(s.by_band.map(x =>
             `<strong>${x.label}</strong> (${x.n})`)) + `.`);
         }
-        items.push(`This is a list of sellers who have not moved yet, not proof any of them will. ` +
-          `Some are priced right and waiting for the right tenant; some have an owner who is not ` +
-          `in a hurry. It is where an offer below asking has the most room to be considered.`);
+        items.push(`These landlords have not moved yet; that is not proof they will.`);
         document.getElementById('softList').innerHTML =
           items.map(t => `<li>${t}</li>`).join('');
       } catch (e) {
@@ -2620,13 +2393,8 @@
             `${fmt(oldest.n)} apartments (${fmtPct1(oldest.pct)} of what is listed) have been up ` +
             `${oldest.bucket.replace('+', ' or longer')} and ask a median of ` +
             `${fmtUSD(oldest.median_rent)}` +
-            (Math.abs(gap) >= 50 ? ` — ${fmtUSD(Math.abs(gap))} ${dir} than the ones that just arrived` : `, about the same as the ones that just arrived`) +
-            `. ` +
-            (gap >= 50
-              ? `A large old tail like this is part of why the median of everything listed sits ` +
-                `above the median of new listings. `
-              : '') +
-            `The ones among them that have never cut are listed in section 04.`;
+            (Math.abs(gap) >= 50 ? `, ${fmtUSD(Math.abs(gap))} ${dir} than the ones that just arrived` : `, about the same as the ones that just arrived`) +
+            `.`;
         }
       } catch (e) { showError('ageError', e); }
     }
@@ -2671,8 +2439,6 @@
         const verdict = (move == null) ? 'has not moved measurably'
           : Math.abs(move) < 5 ? `has been flat (${fmtSigned(move, '%')} over the whole window)`
           : `has moved ${fmtSigned(move, '%')} over the window`;
-        const lastRow = rows[rows.length - 1];
-        const width = lastRow && lastRow.p75 != null ? lastRow.p75 - lastRow.p25 : null;
         // How far standing stock fell while the panel was still filling in.
         const st = d.stock || [];
         const settled = st.find(r => r.week >= d.steady_state_week);
@@ -2680,17 +2446,14 @@
           ? 100 * (settled.median - st[0].median) / st[0].median : null;
         document.getElementById('trendCaption').textContent =
           `The median asking rent on newly posted listings ${verdict}. ` +
-          (width ? `Read the shaded band, not just the line: half of new listings fall inside it, ` +
-            `and it is ${fmtUSD(width)} wide${move != null && Math.abs(width) > Math.abs(move * lastRow.median / 100) * 2
-              ? ' — the spread across San Juan is far larger than the move over time' : ''}. ` : '') +
-          `A median of new listings also moves when the mix of what is listed moves, which is ` +
-          `what the next panel takes out. ` +
-          `The same series computed on all standing inventory reads ` +
+          `Part of any move is a change in what gets listed; the next chart takes that out.`;
+        setText('trendMethod',
+          `Computed on all standing inventory, the same series reads ` +
           `${fmtSigned(d.stock_change_pct, '%')} once the sample has settled` +
           (burn != null && burn < -5
             ? `, but before ${monthName(d.steady_state_week)} it fell ${Math.abs(burn).toFixed(1)}% for no ` +
-              `reason other than the sample filling in, which is why this panel uses new listings.`
-            : '.');
+              `reason other than the sample filling in.`
+            : '.'));
       } catch (e) { showError('trendError', e); }
     }
 
@@ -2745,26 +2508,19 @@
         const clear = last.ci_low > 100 || last.ci_high < 100;
         const mixPart = last.raw_index - last.index;
         document.getElementById('mixCaption').textContent =
-          `The dashed line is the plain median opening ask of each month's new listings. The solid ` +
-          `line prices the same apartments with the pricing model, holding district, neighbourhood, ` +
-          `size and advertised amenities fixed, so it moves only when like-for-like asks move. ` +
           `By ${monthName(last.month + '-01')} the raw median stands at ${last.raw_index.toFixed(0)} ` +
           `and the like-for-like index at ${last.index.toFixed(0)} ` +
           `(95% range ${last.ci_low.toFixed(0)}–${last.ci_high.toFixed(0)})` +
           (Math.abs(mixPart) >= 3
             ? `: about ${Math.abs(mixPart).toFixed(0)} of the ` +
               `${Math.abs(100 - last.raw_index).toFixed(0)} points the raw median ` +
-              `${last.raw_index < 100 ? 'lost' : 'gained'} came from ` +
-              `${last.raw_index < 100 ? 'cheaper' : 'dearer'} apartments making up more of what ` +
-              `got listed, not from landlords asking ` +
-              `${last.raw_index < 100 ? 'less' : 'more'} for the same apartment`
+              `${last.raw_index < 100 ? 'lost' : 'gained'} came from a change in what got listed`
             : '') +
           `. ` +
           (clear
             ? `The like-for-like change is outside its own range, so it is more than noise.`
             : `The like-for-like range still includes 100, so a same-apartment change since ` +
-              `${monthName(d.index_base_month + '-01')} is not established.`) +
-          ` The month in progress is left out until it is complete.`;
+              `${monthName(d.index_base_month + '-01')} is not established.`);
       } catch (e) { showError('mixError', e); }
     }
 
@@ -2814,18 +2570,11 @@
             },
           },
         });
-        const oneIn = d.pct_units_changed ? Math.round(100 / d.pct_units_changed) : null;
         document.getElementById('momentumCaption').textContent =
-          `Only ${fmtPct1(d.pct_units_changed)} of apartments (${fmt(d.n_units_changed)} of ` +
-          `${fmt(d.n_units)}) have ever changed price` +
-          (oneIn && oneIn > 1 && oneIn <= 10
-            ? ` — about one in ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][oneIn]}`
-            : '') +
-          `; most are posted once and left alone until they expire. Of all the changes recorded, ` +
-          `${fmtPct0(d.cut_share_all)} were cuts. So this is not a measure of where rents are going: ` +
-          `it says that the landlords who react mostly react by cutting, which makes it a measure of ` +
-          `who is under pressure. ` +
-          (rows.some(r => r.partial) ? `The last month is still in progress and is drawn faint.` : '');
+          `Only ${fmtPct1(d.pct_units_changed)} of apartments have ever changed price, and ` +
+          `${fmtPct0(d.cut_share_all)} of all the changes recorded were cuts. This shows who is ` +
+          `under pressure, not where rents are going.` +
+          (rows.some(r => r.partial) ? ` The last month is still in progress and is drawn faint.` : '');
       } catch (e) { showError('momentumError', e); }
     }
 
@@ -2856,8 +2605,8 @@
         if (last) {
           document.getElementById('invCaption').textContent =
             `${fmt(last.active_units)} apartments are listed today, ${fmt(last.of_which_relisted)} of ` +
-            `them for at least the second time. The climb through the first months is the tracker ` +
-            `filling up, not supply growing — see the appendix.`;
+            `them reposts. The climb through the first months is the tracker filling up, not ` +
+            `supply growing.`;
         }
       } catch (e) { showError('invError', e); }
     }
@@ -2918,62 +2667,71 @@
           </tr>`;
         }).join('');
 
+        // Shown by default: the five largest premiums and the five largest
+        // discounts. The button reveals the rest and toggles back. Row order
+        // and columns are the table's own.
+        const BLD_EACH = 5;
+        const ranked = rows.map((b, i) => ({ i, p: b.premium_pct })).filter(x => x.p != null);
+        const topPrem = ranked.filter(x => x.p > 0).sort((a, b) => b.p - a.p).slice(0, BLD_EACH);
+        const topDisc = ranked.filter(x => x.p < 0).sort((a, b) => a.p - b.p).slice(0, BLD_EACH);
+        const keepRows = new Set(topPrem.concat(topDisc).map(x => x.i));
+        const extraRows = [...document.querySelectorAll('#bldTable tbody tr')]
+          .filter((tr, i) => !keepRows.has(i));
+        const bldBtn = document.getElementById('bldToggle');
+        const bldShown = document.getElementById('bldShown');
+        let bldAll = false;
+        const paintBld = () => {
+          extraRows.forEach(tr => { tr.hidden = !bldAll; });
+          bldBtn.textContent = bldAll ? 'Show only the largest premiums and discounts'
+                                      : `Show all ${rows.length} buildings`;
+          bldBtn.setAttribute('aria-expanded', String(bldAll));
+          bldShown.textContent = bldAll ? ''
+            : `Showing the ${topPrem.length} largest premiums and the ${topDisc.length} largest ` +
+              `discounts.`;
+        };
+        if (extraRows.length) {
+          bldBtn.hidden = false;
+          bldBtn.onclick = () => { bldAll = !bldAll; paintBld(); };
+          paintBld();
+        } else {
+          bldBtn.hidden = true;
+          bldShown.textContent = '';
+        }
+
         // The premium is the panel's argument, so the caption has to say what
-        // "premium" is measured against and how many of these would appear even
-        // if every building were priced exactly like its neighbours.
+        // the asterisk means and how many of these would appear even if every
+        // building were priced exactly like its neighbours. The counts are over
+        // every building, shown or not.
         const dear = rows.filter(b => b.premium_significant && b.premium_pct > 0);
         const cheap = rows.filter(b => b.premium_significant && b.premium_pct < 0);
-        const firmTotal = rows.reduce((s, b) => s + b.n_firm, 0);
-        const withFirm = rows.filter(b => b.n_firm > 0).length;
-        const maxUnits = Math.max(...rows.map(b => b.n_units));
+        // The two price columns run on different clocks and the caption has to
+        // say so, because they sit side by side and read as one statement.
         document.getElementById('bldCaption').innerHTML =
-          `Each apartment is priced against other apartments in its own district <em>with the same ` +
-          `bedroom count</em>, and the building itself is held out of that benchmark — otherwise a ` +
-          `${maxUnits}-unit building is a big enough slice of its own comparison group to drag the benchmark ` +
-          `toward its own answer. Of ${rows.length} buildings that clear the sample rule, ` +
-          `<strong>${dear.length}</strong> ask significantly above their area and ` +
-          `<strong>${cheap.length}</strong> below, against about ${d.n_expected_by_chance} that would ` +
-          `look that way by chance. They run from ${fmtSigned(rows[0].premium_pct, '%')} ` +
-          `(${rows[0].building}) to ${fmtSigned(rows[rows.length - 1].premium_pct, '%')} ` +
-          `(${rows[rows.length - 1].building}). That is what is left after district and bedroom count ` +
-          `have already been held constant, which is the reason to look inside a building at all: ` +
-          `two apartments of the same size a few streets apart are not the same product. ` +
-          // The figure is a median of per-apartment ratios, not the ratio of the
-          // two medians printed either side of it. Saying so, because those two
-          // columns sit next to each other and invite the division.
-          `The percentage is the median across the building's own apartments of what each one asks ` +
-          `against its size-matched neighbours, so it will not divide out exactly against the two ` +
-          `medians in the neighbouring columns. A premium is not an overcharge — a new tower with a ` +
-          `gym is worth more than a 1960s walk-up with the same bedroom count — but it does tell you ` +
-          `which part of the number is the building rather than the apartment.`;
+          `* marks a gap whose range is clear of zero: across all ${rows.length} buildings, ` +
+          `<strong>${dear.length}</strong> above and <strong>${cheap.length}</strong> below, ` +
+          `against about ${d.n_expected_by_chance} expected by chance. “vs same size nearby” ` +
+          `always uses every apartment the building has advertised ${since}, even where “Asking ` +
+          `now” is a live figure. A premium is not an overcharge: a new tower with a gym is worth ` +
+          `more than a 1960s walk-up with the same bedroom count. Below ${d.min_live} live ` +
+          `listings, “Asking now” shows the median ${since} instead. “Have cut” and “Sitting ` +
+          `firm” (live past ${d.stale_days} days without a cut) are counts, not rates.`;
 
-        document.getElementById('bldSampleCaption').innerHTML =
-          `The last two columns are counts, not rates. A building holds single-digit price histories, ` +
-          `and a cut rate off six observations would carry an interval most of the width of the ` +
-          `scale; “${rows.find(b => b.n_cut) ? `${rows.find(b => b.n_cut).n_cut} of ` +
-          `${rows.find(b => b.n_cut).n_with_history} have come down` : 'none have come down'}” is as ` +
-          `far as the data goes. <strong>${firmTotal}</strong> listings across ` +
-          `${withFirm} buildings are live, past ${d.stale_days} days and still showing the opening ` +
-          `number. ` +
-          // The two price columns run on different clocks and the table has to
-          // say so, because they sit side by side and read as one statement.
-          `“Asking now” is the median of the building's listings still on the site, shown for ` +
-          `${d.n_priced_live} of ${rows.length} buildings — below ${d.min_live} live listings it is ` +
-          `replaced by what the building has asked ${since}, because two apartments are not a ` +
-          `building's price. The premium beside it is a period figure either way: it is built from ` +
-          `every apartment the building has advertised ${since}, against neighbours measured the ` +
-          `same way. ` +
-          `A building earns a row at <strong>${d.min_units} distinct apartments from ` +
-          `${d.min_landlords} different phone numbers, none of them holding more than ` +
-          `${d.max_landlord_share}% of them</strong>. Three gates because a building panel fails ` +
-          `three ways. Postings that share a phone, a price and a bedroom count while running at the ` +
-          `same time are counted once, since inside one building a duplicate ad and two identical ` +
-          `apartments look alike and the first reading is likelier — that removed ` +
-          `${d.n_dropped_duplicate} of ${d.n_condo_units} units across ${d.n_condos} condominiums, so ` +
-          `the corpus was close to clean already. The concentration cap is the one that bites: it ` +
-          `dropped ${d.n_dropped_concentrated === 1 ? 'one building whose' :
-            d.n_dropped_concentrated + ' buildings whose'} sample was mostly a single landlord, whose ` +
-          `spread would have read as a market range when it was one owner's pricing policy.`;
+        // The figure is a median of per-apartment ratios, not the ratio of the
+        // two medians printed either side of it.
+        const bldMethod = document.getElementById('bldMethod');
+        if (bldMethod) bldMethod.innerHTML =
+          `Each apartment is priced against apartments with the same bedroom count in its ` +
+          `district, with its own building left out of the benchmark. The percentage is the ` +
+          `median of those per-apartment ratios, so it will not divide out exactly against the ` +
+          `two medians beside it. “Asking now” is a live figure for ${d.n_priced_live} of ` +
+          `${rows.length} buildings. A building earns a row at ${d.min_units} distinct apartments ` +
+          `from ${d.min_landlords} different phone numbers, none of them holding more than ` +
+          `${d.max_landlord_share}% of them. Postings that share a phone, a price and a bedroom ` +
+          `count while running at the same time are counted once, which removed ` +
+          `${d.n_dropped_duplicate} of ${d.n_condo_units} units across ${d.n_condos} ` +
+          `condominiums. The concentration cap dropped ` +
+          `${d.n_dropped_concentrated === 1 ? 'one building whose' :
+            d.n_dropped_concentrated + ' buildings whose'} sample was mostly a single landlord.`;
       } catch (e) { showError('bldError', e); }
     }
 
@@ -3036,8 +2794,7 @@
           `In numbers: ${fmt(src.studio || 0)} apartments are classed as studios on the strength of ` +
           `the ad text, ${fmt(src.text || 0)} had a blank field filled from the description, ` +
           `${fmt(src.listed || 0)} use the listing field as given, and ${fmt(src.unknown || 0)} ` +
-          `remain unknown and sit out of the per-bedroom figures. The studio reading is the one ` +
-          `that matters: without it the cheapest segment would be folded into the one-bedrooms.`;
+          `remain unknown and sit out of the per-bedroom figures.`;
 
         // The sweeps are individually uninteresting; their total is not, because
         // it says how much of the corpus has no usable start date.
@@ -3056,20 +2813,16 @@
         document.getElementById('bandLeakCopy').textContent =
           `Collection targets rents between $${d.band_low.toLocaleString()} and ` +
           `$${d.band_high.toLocaleString()} a month, and every figure on this page is computed inside ` +
-          `that band. Over the whole collection window ${fmt(d.n_units_above_band)} apartments sit ` +
+          `that band. The source site's own price filter leaks on featured placements: over the ` +
+          `whole collection window ${fmt(d.n_units_above_band)} apartments sit ` +
           `above the ceiling and ${fmt(d.n_units_out_of_band)} fall outside the band either way` +
           `${d.n_active_out_of_band != null
-              ? ` (${fmt(d.n_active_out_of_band)} of them live and priced right now, the count the ` +
-                `price histogram's caption gives)` : ''}: the source site's own price ` +
-          `filter leaks on featured placements, so they arrive uninvited. They are reported here rather ` +
+              ? ` (${fmt(d.n_active_out_of_band)} of them live and priced right now)` : ''}. ` +
           // n_active_out_of_band arrives with the exporter that also trims the histogram to the
           // band; older exports still plot the live out-of-band listings there.
-          `than hidden, but they are not counted anywhere above` +
+          `They are not counted anywhere above` +
           `${d.n_active_out_of_band != null ? ', the price histogram included'
-              : ' (the price histogram still plots the live ones)'} — ` +
-          `this is a page about the ` +
-          `$${d.band_low.toLocaleString()}–$${d.band_high.toLocaleString()} market, not about every ` +
-          `apartment in San Juan.`;
+              : ' (the price histogram still plots the live ones)'}.`;
       } catch (e) { /* prose stands on its own; see above */ }
     }
 
@@ -3131,13 +2884,12 @@
           $('estExplain').textContent =
             `Asking prices as of ${monthName(d.reference_month + '-01')}. ` +
             (nb ? `${nb.name} is priced from ${fmt(nb.n)} apartments. `
-                : `With no neighbourhood picked, the estimate uses the typical location within ${dist}. `) +
+                : `No neighbourhood picked: the estimate uses the typical location within ${dist}. `) +
             (unclear.length
               ? `${joinList(unclear.map(f => f.label))} ${unclear.length === 1 ? 'is' : 'are'} ` +
                 `included at the model's best guess, but the data cannot tell ` +
                 `${unclear.length === 1 ? 'that premium' : 'those premiums'} from zero. `
-              : '') +
-            `Utilities, lease terms and deposits are held at their usual rate across the market.`;
+              : '');
         };
         fillNbhd(); update();
         if (!estBound) {
@@ -3157,17 +2909,18 @@
           </tr>`).join('');
         const cell = d.validation[0], best = d.validation[d.validation.length - 1];
         $('valCaption').innerHTML =
-          `Every row is scored the same way: the ${fmt(d.n_landlords)} landlords are split into ` +
-          `${d.folds} groups, each method is fitted without one group and asked to price that ` +
-          `group's apartments, and the misses are counted against what those listings actually ` +
-          `asked. Holding out whole landlords stops a method from looking good by recognising a ` +
-          `building it has already seen. The simplest benchmark &mdash; the median for that ` +
-          `district and size &mdash; misses a typical listing by ${fmtUSD(cell.median_ae_usd)}; the ` +
-          `estimator above misses by ${fmtUSD(best.median_ae_usd)}. A gradient-boosted tree model ` +
-          `was also tried and scored within a few dollars of it, so the page keeps the method ` +
-          `whose every coefficient can be read. About ${fmtPct0(100 - 100 * best.r2_log)} of the variation in asking prices ` +
-          `is still unexplained: condition, floor, finish and the photos are not in the ad's ` +
-          `structured fields.`;
+          `The estimator misses a typical listing by ${fmtUSD(best.median_ae_usd)}, against ` +
+          `${fmtUSD(cell.median_ae_usd)} for the plain median for that district and size. About ` +
+          `${fmtPct0(100 - 100 * best.r2_log)} of the variation in log asking prices is still ` +
+          `unexplained: condition, floor, finish and the photos are not in the ad's structured ` +
+          `fields.`;
+        setText('valMethod',
+          `Every method is scored the same way: the ${fmt(d.n_landlords)} landlords are split into ` +
+          `${d.folds} groups, and each method is fitted without one group and asked to price that ` +
+          `group's apartments. Holding out whole landlords stops a method from looking good by ` +
+          `recognising a building it has already seen. A gradient-boosted tree model was also ` +
+          `tried and scored within a few dollars of the estimator, so the page keeps the method ` +
+          `whose every coefficient can be read.`);
       } catch (e) { showError('estError', e); showError('valError', e); }
     }
 
@@ -3215,10 +2968,28 @@
       const frame = () => new Promise(r => requestAnimationFrame(r));
       return Promise.all([tablesReady, ...builtCharts.values()]).then(frame).then(frame);
     }
+    // The method text sits in a collapsed <details>. A link to #appendix, or to
+    // anything inside it, opens it; opening it builds any chart not yet built,
+    // because some of its figures are filled in by the chart loaders.
+    const methodDetails = document.getElementById('methodDetails');
+    function openMethodFor(hash) {
+      if (!methodDetails || hash.length < 2) return;
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target && (target.id === 'appendix' || methodDetails.contains(target))) {
+        methodDetails.open = true;
+      }
+    }
+    if (methodDetails) {
+      methodDetails.addEventListener('toggle', () => {
+        if (methodDetails.open) [...waiting.keys()].forEach(buildChart);
+      });
+    }
+
     let replaying = false;
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       if (!a || replaying || e.defaultPrevented) return;
+      openMethodFor(a.hash);
       const ready = beforeJump(a.hash);
       if (!ready) return;
       e.preventDefault();
@@ -3233,6 +3004,7 @@
         waiting.set(el, f);
         if (io) io.observe(el); else buildChart(el);
       }
+      if (location.hash) openMethodFor(location.hash);
       const ready = location.hash && beforeJump(location.hash);
       if (ready) ready.then(() => location.replace(location.hash));
     }
