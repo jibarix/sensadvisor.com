@@ -48,3 +48,7 @@ _compare/
 
 # --- Python caches (the note builders import tools/site_menu.py) ---
 __pycache__/
+
+# --- Agent instructions: local only, never pushed or published ---
+/AGENTS.md
+/CLAUDE.md
