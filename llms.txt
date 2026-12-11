@@ -30,10 +30,11 @@ To contact Jorge about consulting work, use LinkedIn (https://www.linkedin.com/i
 
 ## Market Notes
 
-- [Market Notes](https://sensadvisor.com/market-notes/): quarterly notes on S&P 500 buybacks, dividends and GAAP earnings, rebuilt company by company from the members' SEC filings after S&P stopped publishing its free quarterly totals with the third quarter of 2025.
+- [Market Notes](https://sensadvisor.com/market-notes/): notes on S&P 500 buybacks, dividends and GAAP earnings, rebuilt company by company from the members' SEC filings after S&P stopped publishing its free quarterly totals with the third quarter of 2025, and on the Puerto Rico economy.
 - [Can Company Filings Replace S&P's Buyback Totals?](https://sensadvisor.com/market-notes/2026q1/): first quarter of 2026; how the reconstruction compares with S&P's past totals, and the highest buybacks and dividends since late 2017 in the quarter.
 - [Buyback Growth Spread Out, Earnings Growth Did Not](https://sensadvisor.com/market-notes/2026q2/): second quarter of 2026; buybacks depended less on a few companies, while Alphabet and Amazon accounted for about 40 percent of the jump in GAAP earnings.
 - [GAAP or Operating Earnings: How Much Does the Choice Move the Implied Premium?](https://sensadvisor.com/market-notes/gaap-or-operating/): over 28 quarters from 2018 to 2025, changing only the trailing earnings measure moved the S&P 500's implied equity risk premium by 0.06 points on average, while also scaling the forecast by the past year's ratio of as-reported to operating earnings lowered it by 0.57 points.
+- [How Good Are the Puerto Rico Planning Board's Growth Forecasts?](https://sensadvisor.com/market-notes/pr-planning-board-forecasts/): over 30 fiscal years from FY1989 to FY2025, the Board's current-year projections of real GNP growth missed by 0.77 points on average, against 1.79 for a naive rule; its next-year projection was too high in all 13 scored years from FY2006 to FY2020.
 
 ## Research
 
