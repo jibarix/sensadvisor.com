@@ -2,7 +2,7 @@ import { Cube, scramble, inverse, notation } from './cube.js';
 import { startMonitor } from './monitor.js';
 import { startMotion } from './motion.js';
 import { startScrollbar } from './scrollbar.js';
-import { startJourney } from './journey.js';
+import { startJourney } from './journey.js?v=20261213';   // new URL so browsers don't pair the 2026-12-13 home page with a cached old copy
 import { startNeurons } from './neurons.js';
 import { startIntro, INTRO_MS } from './intro.js';
 

@@ -66,12 +66,12 @@
     </script>
 
     <script src="/assets/js/intro-seen.js"></script>
-    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/site.css?v=20261213">
     <link rel="stylesheet" href="/assets/flow.css">
-    <link rel="stylesheet" href="/assets/journey.css">
+    <link rel="stylesheet" href="/assets/journey.css?v=20261213">
     <link rel="stylesheet" href="/assets/palette-live.css" id="palette-live">
     <script src="/assets/js/public-data.js"></script>
-    <script type="module" src="/assets/js/main.js"></script>
+    <script type="module" src="/assets/js/main.js?v=20261213"></script>
     <script src="/assets/js/clarity.js" async></script>
 </head>
 <body>
@@ -130,7 +130,7 @@
             <li><a href="#sides"><span>01</span>Principles</a></li>
             <li><a href="#services"><span>02</span>Services</a></li>
             <li><a href="#about"><span>03</span>About</a></li>
-            <li><a href="#projects"><span>04</span>Projects</a></li>
+            <li><a href="#projects"><span>04</span>Work</a></li>
             <li><a href="#contact"><span>05</span>Contact</a></li>
         </ol>
         <a class="menu-mail" href="mailto:consult@sensadvisor.com">consult@sensadvisor.com</a>
@@ -145,7 +145,8 @@
         <h1 class="ident-name">Jorge A. Arroyo</h1>
         <p class="ident-role">Business Systems &amp; Analytics Architect</p>
         <p class="ident-prac mono">Independent Practice // xP&amp;A · Data Engineering · Custom Business Applications</p>
-        <p class="ident-desc">I design and build business systems that connect financial planning, operational data, and everyday workflows.</p>
+        <p class="ident-desc">I build financial models, data pipelines, dashboards and business applications for companies in Puerto Rico and the U.S. I also help teams decide where AI is worth using.</p>
+        <p class="hero-ctas"><a class="hero-cta mono" href="#contact">Discuss a project &rarr;</a><a class="hero-link mono" href="#services">Explore services &darr;</a></p>
     </div>
     <!-- Stays put in the hero; only the cube below it is fixed. -->
     <div class="expr" aria-label="A random cube position written as a product of face turns">
@@ -197,33 +198,29 @@
 </section>
 
 <!-- 02 ─ Services: what I offer, then the process it runs on ──────── -->
-<section id="services" class="blk tone-paper" data-rig="R">
+<section id="services" class="blk tone-paper svc-short" data-rig="R">
     <div class="tag mono"><span>02 / Services</span><span class="tag-t math" data-turns></span></div>
     <h2 class="big">How I can help your business</h2>
     <ol class="svcs">
         <li class="svc">
             <h3>Financial Planning &amp; Analysis</h3>
-            <p class="svc-for mono">CFOs · founders · investors · M&amp;A</p>
-            <p>Financial modeling, business valuation, budgeting, forecasting, and integrated financial and operational planning (xP&amp;A) to support business decisions.</p>
-            <ul><li>Integrated 3-statement models</li><li>Driver-based budgeting &amp; forecasting</li><li>DCF &amp; business valuation</li><li>Scenario planning &amp; sensitivity analysis</li><li>Puerto Rico private company valuation</li><li>Startup financial planning for funding</li></ul>
+            <p class="svc-for mono">CFOs · founders · investors · public agencies</p>
+            <p>Financial models, business valuation, due diligence, budgets, forecasts and cash-flow planning, plus audit-ready reporting, to support business and investment decisions.</p>
         </li>
         <li class="svc">
             <h3>Data Engineering &amp; Business Intelligence</h3>
-            <p class="svc-for mono">Ops leaders · BI heads · data silos</p>
-            <p>Data architecture, database development, system integration, and business intelligence that bring information together for reliable reporting, analysis, and decision support.</p>
-            <ul><li>Azure data architecture &amp; warehousing</li><li>ETL/ELT pipeline development</li><li>Automated pipelines: scraping, ETL, cloud DB</li><li>Power BI dashboards &amp; reporting</li><li>Real-time economic &amp; market dashboards</li><li>Interactive, public-facing dashboards</li><li>Data modeling &amp; governance</li><li>Custom advanced analytics</li><li>Predictive modeling &amp; forecasting</li></ul>
+            <p class="svc-for mono">Ops leaders · BI heads · finance teams</p>
+            <p>Data architecture, database development, system integration, dashboards, and analytics that bring information together for reliable reporting, analysis, and decision support.</p>
         </li>
         <li class="svc">
             <h3>Business Applications &amp; Automation</h3>
             <p class="svc-for mono">Operations managers · business owners · growing teams</p>
             <p>Custom business applications and workflow automation designed around how an organization operates, from understanding requirements through system design and implementation.</p>
-            <ul><li>Full-stack business applications</li><li>Enterprise-grade security</li><li>Role-based access control</li><li>Real-time data synchronization</li></ul>
         </li>
         <li class="svc">
             <h3>Applied AI</h3>
-            <p class="svc-for mono">Teams separating capability from hype</p>
-            <p>Practical AI assessments, evaluation, and implementation grounded in independent research, with attention to business value, limitations, and risk.<a class="svc-more mono" href="/notes/">Read the notes &rarr;</a></p>
-            <ul><li>LLM workflow automation &amp; tooling</li><li>AI literacy &amp; agentic tool enablement (Claude Code, Codex)</li><li>Model evaluation &amp; validation</li><li>Document &amp; data extraction</li><li>Realistic AI opportunity assessments</li><li>Analysis-time reduction &amp; process automation</li></ul>
+            <p class="svc-for mono">Leaders deciding where AI fits</p>
+            <p>Practical AI assessments, evaluation and implementation, and helping teams adopt AI, grounded in independent research, with attention to business value, limitations, and risk.</p>
         </li>
     </ol>
 
@@ -284,31 +281,27 @@
     <h2 class="big">Jorge A. Arroyo</h2>
     <div class="bio">
         <p>After a decade in finance, I got tired of seeing important decisions made with disconnected data. So I started building the bridge myself.</p>
-        <p>Today, I design and build business systems for planning, analysis, operations, and decision support. My work combines xP&amp;A, financial modeling, and business valuation with data engineering, business intelligence, and custom application development. That combination allows me to approach problems from both the business and technical sides.</p>
-        <p>I work from the problem outward: understanding the process, determining how information should flow, designing the appropriate system, and leading or carrying out the implementation.</p>
-        <p>Since 2022, I have also pursued independent research into AI and large language models, focusing on their practical capabilities, limitations, and appropriate use in business. That work informs realistic assessments of where AI can help, where other approaches are more appropriate, and what implementation risks need to be considered.</p>
+        <p>Since 2022 I have researched how AI and large language models perform in real business work: where they help, where something simpler does better, and what can go wrong.</p>
     </div>
     <div class="journey">
         <div class="j-legend mono"><span class="k-work">Work</span><span class="k-edu">Education</span></div>
         <div class="j-chart">
-            <button class="j-row work" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2019" data-to="now" data-detail="Connected planning across finance, operations and sales data|DCF analyses, valuation and Monte Carlo simulations|Cloud xP&amp;A and BI systems on Microsoft Azure, Power BI and advanced Excel|Live, decision-ready data products on automated pipelines|LLM workflows for faster analysis and reporting"><span class="j-txt"><b>Business Systems &amp; Analytics Architect</b> <em class="mono">SENS ADVISOR</em></span><span class="j-yr mono">2019–now</span><span class="j-lane"><span class="j-bar"></span></span></button>
-            <button class="j-row edu" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2026" data-to="2026" data-detail="Building autonomous systems for real-world applications|Evaluation, guardrails and human review designed in from the start|Tools, memory, RAG, reasoning and multi-agent design"><span class="j-txt"><b>Agentic AI Program</b> <em class="mono">CMU SCS Executive Education</em></span><span class="j-yr mono">2026</span><span class="j-lane"><span class="j-bar"></span></span></button>
-            <button class="j-row edu" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2024" data-to="2024" data-detail="Advanced valuation methodologies|DCF and company valuation frameworks|Valuation in complex transactions and special situations"><span class="j-txt"><b>Advanced Valuation Certification</b> <em class="mono">NYU Stern Executive Education</em></span><span class="j-yr mono">2024</span><span class="j-lane"><span class="j-bar"></span></span></button>
-            <button class="j-row edu" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2023" data-to="2023" data-detail="Big data processing and distributed computing|Machine learning and data mining|Data engineering and ETL pipelines"><span class="j-txt"><b>MS, Big Data &amp; Analytics</b> <em class="mono">BarcelonaTech</em></span><span class="j-yr mono">2023</span><span class="j-lane"><span class="j-bar"></span></span></button>
-            <button class="j-row edu" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2022" data-to="2022" data-detail="Data analytics and business intelligence|Statistical analysis and visualization|Financial data analysis and reporting"><span class="j-txt"><b>MS, Accountancy (Data Analytics)</b> <em class="mono">University of Illinois Urbana-Champaign</em></span><span class="j-yr mono">2022</span><span class="j-lane"><span class="j-bar"></span></span></button>
-            <button class="j-row edu" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2020" data-to="2020" data-detail="Public policy analysis|Government finance and fiscal management|Strategic planning for the public sector"><span class="j-txt"><b>MPA, Government &amp; Public Policy</b> <em class="mono">University of Puerto Rico</em></span><span class="j-yr mono">2020</span><span class="j-lane"><span class="j-bar"></span></span></button>
-            <button class="j-row edu" type="button" aria-pressed="false" aria-controls="j-detail" data-from="2012" data-to="2012" data-detail="Historical research methodology|Critical thinking and analytical writing|Source evaluation"><span class="j-txt"><b>BA, History of the Americas</b> <em class="mono">University of Puerto Rico</em></span><span class="j-yr mono">2012</span><span class="j-lane"><span class="j-bar"></span></span></button>
+            <div class="j-row work" data-from="2019" data-to="now"><span class="j-txt"><b>Business Systems &amp; Analytics Architect</b> <em class="mono">SENS ADVISOR</em></span><span class="j-yr mono">2019–now</span><span class="j-lane"><span class="j-bar"></span></span></div>
+            <div class="j-row edu" data-from="2026" data-to="2026"><span class="j-txt"><b>Agentic AI Program</b> <em class="mono">CMU SCS Executive Education</em></span><span class="j-yr mono">2026</span><span class="j-lane"><span class="j-bar"></span></span></div>
+            <div class="j-row edu" data-from="2024" data-to="2024"><span class="j-txt"><b>Advanced Valuation Certification</b> <em class="mono">NYU Stern Executive Education</em></span><span class="j-yr mono">2024</span><span class="j-lane"><span class="j-bar"></span></span></div>
+            <div class="j-row edu" data-from="2023" data-to="2023"><span class="j-txt"><b>MS, Big Data &amp; Analytics</b> <em class="mono">BarcelonaTech</em></span><span class="j-yr mono">2023</span><span class="j-lane"><span class="j-bar"></span></span></div>
+            <div class="j-row edu" data-from="2022" data-to="2022"><span class="j-txt"><b>MS, Accountancy (Data Analytics)</b> <em class="mono">University of Illinois Urbana-Champaign</em></span><span class="j-yr mono">2022</span><span class="j-lane"><span class="j-bar"></span></span></div>
+            <div class="j-row edu" data-from="2020" data-to="2020"><span class="j-txt"><b>MPA, Government &amp; Public Policy</b> <em class="mono">University of Puerto Rico</em></span><span class="j-yr mono">2020</span><span class="j-lane"><span class="j-bar"></span></span></div>
+            <div class="j-row edu" data-from="2012" data-to="2012"><span class="j-txt"><b>BA, History of the Americas</b> <em class="mono">University of Puerto Rico</em></span><span class="j-yr mono">2012</span><span class="j-lane"><span class="j-bar"></span></span></div>
         </div>
         <div class="j-axis mono" aria-hidden="true"></div>
-        <div class="j-detail" id="j-detail" aria-live="polite"></div>
     </div>
 </section>
 
-<!-- 04 ─ Projects ────────────────────────────────────────────────────── -->
+<!-- 04 ─ Work ────────────────────────────────────────────────────────── -->
 <section id="projects" class="blk tone-signal" data-rig="R">
-    <div class="tag mono"><span>04 / Projects</span><span class="tag-t math" data-turns></span></div>
-    <h2 class="big">Recent projects</h2>
-    <p class="mono intro">Public-facing data systems and analytical work demonstrating data engineering, modeling, and decision support.</p>
+    <div class="tag mono"><span>04 / Work</span><span class="tag-t math" data-turns></span></div>
+    <h2 class="big">Live work</h2>
     <p class="live-head mono"><span class="live-dot"></span>Puerto Rico infrastructure · monitored in real time<span class="mon-refresh" id="mon-refresh">connecting…</span></p>
     <div class="monitor">
         <a class="mon-tile" href="/outages/" id="mon-grid">
@@ -334,14 +327,19 @@
         </a>
     </div>
     <div class="more">
-        <a href="/rentals/"><span class="mono">Dashboard</span>San Juan Rentals<i aria-hidden="true">↗︎</i></a>
-        <a href="/pr-lmci/"><span class="mono">Readings</span>PR Labor Market Readings<i aria-hidden="true">↗︎</i></a>
-        <a href="/economy/"><span class="mono">Indicators</span>PR Economy Monitor<i aria-hidden="true">↗︎</i></a>
+        <a href="/economy/"><span class="mono">Economy</span>PR Economy Monitor<i aria-hidden="true">↗︎</i></a>
         <a href="/forecasts/"><span class="mono">Forecasts</span>PR Indicator Forecasts<i aria-hidden="true">↗︎</i></a>
-        <a href="/sp500-erp/"><span class="mono">Estimates</span>S&amp;P 500 Equity Risk Premium<i aria-hidden="true">↗︎</i></a>
-        <a href="/notes/"><span class="mono">Notes</span>Applied AI Notes<i aria-hidden="true">↗︎</i></a>
-        <a href="/market-notes/"><span class="mono">Notes</span>Market Notes<i aria-hidden="true">↗︎</i></a>
+        <a href="/pr-lmci/"><span class="mono">Jobs</span>PR Labor Market Readings<i aria-hidden="true">↗︎</i></a>
+        <a href="/rentals/"><span class="mono">Housing</span>San Juan Rentals<i aria-hidden="true">↗︎</i></a>
+        <a href="/sp500-erp/"><span class="mono">Markets</span>S&amp;P 500 Equity Risk Premium<i aria-hidden="true">↗︎</i></a>
     </div>
+    <p class="live-head mono writing-head">Selected writing</p>
+    <ol class="writing">
+        <li><a href="/market-notes/pr-indicator-forecasts/"><time class="mono" datetime="2026-12-12">Dec 12, 2026</time><b>Can Models Forecast Puerto Rico's Monthly Indicators Better Than Simple Rules?</b><span class="mono">Market Note</span></a></li>
+        <li><a href="/market-notes/sp500-eps-forecasts/"><time class="mono" datetime="2026-12-11">Dec 11, 2026</time><b>How Good Are Analysts' Forecasts of S&amp;P 500 Earnings Growth?</b><span class="mono">Market Note</span></a></li>
+        <li><a href="/notes/consultants-lens/"><time class="mono" datetime="2026-11-28">Nov 28, 2026</time><b>Working with AI, from a Consultant's Lens</b><span class="mono">Applied AI Note</span></a></li>
+    </ol>
+    <p class="writing-all mono"><a href="/market-notes/">All Market Notes &rarr;</a><a href="/notes/">All Applied AI Notes &rarr;</a></p>
     <!-- Empty slot: on phones the cube grows back into it, right below the projects. -->
     <div class="proj-foot"></div>
 </section>
@@ -351,7 +349,7 @@
     <div class="half">
         <p class="math solved-note"><i>g</i> · <i>g</i><sup>−1</sup> = <i>e</i></p>
         <div class="foot-cols mono">
-            <ul><li><a href="#sides">Principles</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li></ul>
+            <ul><li><a href="#sides">Principles</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#projects">Work</a></li></ul>
             <ul>
                 <li><a href="https://www.linkedin.com/in/jorgeantonioarroyo" target="_blank" rel="noopener">LinkedIn ↗︎</a></li>
                 <li><a href="https://github.com/jibarix" target="_blank" rel="noopener">GitHub ↗︎</a></li>
