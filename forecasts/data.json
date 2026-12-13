@@ -1,0 +1,2199 @@
+{
+ "exported": "2026-12-13",
+ "log_version": {
+  "rows": 153,
+  "sha256": "a4f9083c040035be5575ebb255132f4b7a23f82ac2c3f16d4a2764f3e747a6e1"
+ },
+ "series": [
+  {
+   "block": "Activity",
+   "components": {
+    "corrected": null,
+    "data_through": "2026-10",
+    "issued": "2026-12-13",
+    "months": [
+     {
+      "contributions": {
+       "cement": -0.08114983849032409,
+       "electricity": -0.21316790660070947,
+       "gasoline": 0.01144021543742817,
+       "payroll": -0.2683602237249027
+      },
+      "kind": "estimate",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 128.1564847356645,
+      "target": "2026-11"
+     },
+     {
+      "contributions": {
+       "cement": -0.07297983228992329,
+       "electricity": -0.0023789712225806142,
+       "gasoline": -0.17895924498164995,
+       "payroll": -0.039132733645700156
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.86303395352463,
+      "target": "2026-12"
+     },
+     {
+      "contributions": {
+       "cement": 0.13575814103215048,
+       "electricity": -0.001927246685886756,
+       "gasoline": -0.07002638907938612,
+       "payroll": -0.024461829817117267
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.9023766289744,
+      "target": "2027-01"
+     },
+     {
+      "contributions": {
+       "cement": 0.00564215042509816,
+       "electricity": 0.0035325035578046594,
+       "gasoline": 0.026235894671681505,
+       "payroll": -0.005854256982478882
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.93193292064652,
+      "target": "2027-02"
+     },
+     {
+      "contributions": {
+       "cement": -0.0008830513023450918,
+       "electricity": 0.022871826454661744,
+       "gasoline": 0.062281858767838365,
+       "payroll": -0.016524294512869696
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.9996792600538,
+      "target": "2027-03"
+     },
+     {
+      "contributions": {
+       "cement": 0.0033833377288664548,
+       "electricity": 0.039380340713835525,
+       "gasoline": 0.027500232295508256,
+       "payroll": -0.02014980247473051
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 128.04979336831727,
+      "target": "2027-04"
+     },
+     {
+      "contributions": {
+       "cement": 0.0052447847044398985,
+       "electricity": 0.03359359274868436,
+       "gasoline": 0.0014269278461480238,
+       "payroll": -0.03719914132324838
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 128.0528595322933,
+      "target": "2027-05"
+     },
+     {
+      "contributions": {
+       "cement": 0.003267118329613108,
+       "electricity": 0.015559901146702828,
+       "gasoline": -0.013611646046836352,
+       "payroll": -0.03901164139622634
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 128.01906326432655,
+      "target": "2027-06"
+     },
+     {
+      "contributions": {
+       "cement": -0.002841227954209142,
+       "electricity": 0.013327649293574757,
+       "gasoline": 0.002972445300761785,
+       "payroll": -0.041025313424906985
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.99149681754176,
+      "target": "2027-07"
+     },
+     {
+      "contributions": {
+       "cement": -0.007591759151820946,
+       "electricity": 0.02012204010561084,
+       "gasoline": 0.00042337775884146624,
+       "payroll": -0.025249460836979605
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.97920101541743,
+      "target": "2027-08"
+     },
+     {
+      "contributions": {
+       "cement": -0.017485887118880165,
+       "electricity": 0.03134174357862787,
+       "gasoline": 0.0017359622441665828,
+       "payroll": -0.023607391847031544
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.97118544227429,
+      "target": "2027-09"
+     },
+     {
+      "contributions": {
+       "cement": -0.024657586105806116,
+       "electricity": 0.032116585743901735,
+       "gasoline": -0.011804912865484386,
+       "payroll": -0.022178161683277246
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 127.94466136736362,
+      "target": "2027-10"
+     }
+    ],
+    "start_index": 128.707722489043
+   },
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 1,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 129.536950891735,
+     "yoy": 5.498223669128954
+    },
+    {
+     "month": "2023-12",
+     "value": 128.605466154801,
+     "yoy": 3.0973885873421647
+    },
+    {
+     "month": "2024-01",
+     "value": 128.665851865017,
+     "yoy": 3.0641158122811207
+    },
+    {
+     "month": "2024-02",
+     "value": 128.274150925334,
+     "yoy": 2.0475261922756616
+    },
+    {
+     "month": "2024-03",
+     "value": 128.526861218333,
+     "yoy": 1.5121438640512963
+    },
+    {
+     "month": "2024-04",
+     "value": 128.323337058371,
+     "yoy": 0.5443813211994719
+    },
+    {
+     "month": "2024-05",
+     "value": 128.664758877168,
+     "yoy": 0.8612919111427919
+    },
+    {
+     "month": "2024-06",
+     "value": 128.63471477983,
+     "yoy": 0.9555958113243834
+    },
+    {
+     "month": "2024-07",
+     "value": 129.002034826338,
+     "yoy": 1.0546140693884487
+    },
+    {
+     "month": "2024-08",
+     "value": 128.780196951643,
+     "yoy": 0.18411006801850593
+    },
+    {
+     "month": "2024-09",
+     "value": 128.717113087976,
+     "yoy": -0.7130188780799185
+    },
+    {
+     "month": "2024-10",
+     "value": 128.227128136225,
+     "yoy": -1.1570708135215435
+    },
+    {
+     "month": "2024-11",
+     "value": 127.609137278832,
+     "yoy": -1.4882345150413756
+    },
+    {
+     "month": "2024-12",
+     "value": 127.10765561303,
+     "yoy": -1.1646554276068644
+    },
+    {
+     "month": "2025-01",
+     "value": 126.910419949859,
+     "yoy": -1.3643339625183715
+    },
+    {
+     "month": "2025-02",
+     "value": 127.551786817844,
+     "yoy": -0.5631408216535183
+    },
+    {
+     "month": "2025-03",
+     "value": 128.340044391484,
+     "yoy": -0.14535236064906476
+    },
+    {
+     "month": "2025-04",
+     "value": 128.174063136545,
+     "yoy": -0.11632640270110572
+    },
+    {
+     "month": "2025-05",
+     "value": 127.973433402127,
+     "yoy": -0.5373075588638754
+    },
+    {
+     "month": "2025-06",
+     "value": 127.578468689367,
+     "yoy": -0.8211205600843208
+    },
+    {
+     "month": "2025-07",
+     "value": 128.008330398683,
+     "yoy": -0.7703013591938368
+    },
+    {
+     "month": "2025-08",
+     "value": 128.509757348246,
+     "yoy": -0.21000092389867886
+    },
+    {
+     "month": "2025-09",
+     "value": 128.353159065356,
+     "yoy": -0.28275496077295736
+    },
+    {
+     "month": "2025-10",
+     "value": 128.296069243153,
+     "yoy": 0.0537648373866384
+    },
+    {
+     "month": "2025-11",
+     "value": 127.981182861437,
+     "yoy": 0.2915508956008894
+    },
+    {
+     "month": "2025-12",
+     "value": 127.364600017118,
+     "yoy": 0.2021470719830054
+    },
+    {
+     "month": "2026-01",
+     "value": 127.228662314076,
+     "yoy": 0.250761414502243
+    },
+    {
+     "month": "2026-02",
+     "value": 126.78452641749,
+     "yoy": -0.6015285395019387
+    },
+    {
+     "month": "2026-03",
+     "value": 127.183403683986,
+     "yoy": -0.9012313444195508
+    },
+    {
+     "month": "2026-04",
+     "value": 127.012794317714,
+     "yoy": -0.9060092115468654
+    },
+    {
+     "month": "2026-05",
+     "value": 126.96290775778,
+     "yoy": -0.789637050036518
+    },
+    {
+     "month": "2026-06",
+     "value": 126.822408131619,
+     "yoy": -0.592623947845683
+    },
+    {
+     "month": "2026-07",
+     "value": 127.642050908238,
+     "yoy": -0.2861372297445097
+    },
+    {
+     "month": "2026-08",
+     "value": 128.593003867164,
+     "yoy": 0.06477836441041163
+    },
+    {
+     "month": "2026-09",
+     "value": 129.308304288224,
+     "yoy": 0.7441540432843174
+    },
+    {
+     "month": "2026-10",
+     "value": 128.707722489043,
+     "yoy": 0.32086193156066756
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "eai",
+   "model": "timesfm3",
+   "months": [
+    {
+     "hi80": 129.2381173890003,
+     "kind": "estimate",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 127.52228080906637,
+     "pm": 0.6682637166695551,
+     "point": 128.3744659423828,
+     "target": "2026-11",
+     "yoy": 0.3072975824669477
+    },
+    {
+     "hi80": 129.992610735341,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 126.36748906057778,
+     "pm": 1.4140740613102736,
+     "point": 128.1544189453125,
+     "target": "2026-12",
+     "yoy": 0.6201243737179452
+    },
+    {
+     "hi80": 130.68522296324,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 125.61200555056837,
+     "pm": 1.9794273399247109,
+     "point": 128.09840393066406,
+     "target": "2027-01",
+     "yoy": 0.6836050939850402
+    },
+    {
+     "hi80": 131.20379332049245,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 125.12607321624826,
+     "pm": 2.3710542147740954,
+     "point": 128.09288024902344,
+     "target": "2027-02",
+     "yoy": 1.031950718674568
+    },
+    {
+     "hi80": 131.75525059683773,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 124.58115138032512,
+     "pm": 2.7987048117932742,
+     "point": 128.06781005859375,
+     "target": "2027-03",
+     "yoy": 0.6953787593271477
+    },
+    {
+     "hi80": 131.9850284014261,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 124.41348862975389,
+     "pm": 2.9530357114941763,
+     "point": 128.08746337890625,
+     "target": "2027-04",
+     "yoy": 0.8461108717158439
+    }
+   ],
+   "range_unit": "pct",
+   "title": "Economic Activity Index",
+   "unit": "Index"
+  },
+  {
+   "block": "Jobs",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 1,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 966.5,
+     "yoy": 1.5444421096869165
+    },
+    {
+     "month": "2023-12",
+     "value": 983.9,
+     "yoy": 0.4389546753776896
+    },
+    {
+     "month": "2024-01",
+     "value": 944.9,
+     "yoy": 1.9639581310024745
+    },
+    {
+     "month": "2024-02",
+     "value": 947.7,
+     "yoy": 1.8265821424733986
+    },
+    {
+     "month": "2024-03",
+     "value": 958.3,
+     "yoy": 1.751964323635602
+    },
+    {
+     "month": "2024-04",
+     "value": 950.7,
+     "yoy": 1.4296383228422194
+    },
+    {
+     "month": "2024-05",
+     "value": 950.6,
+     "yoy": 1.4081502026882964
+    },
+    {
+     "month": "2024-06",
+     "value": 948.2,
+     "yoy": 1.2169086251067496
+    },
+    {
+     "month": "2024-07",
+     "value": 932.7,
+     "yoy": 0.9743423189347178
+    },
+    {
+     "month": "2024-08",
+     "value": 942.3,
+     "yoy": 0.7807486631016047
+    },
+    {
+     "month": "2024-09",
+     "value": 956.0,
+     "yoy": 0.6315789473684275
+    },
+    {
+     "month": "2024-10",
+     "value": 957.7,
+     "yoy": 0.3773189393145415
+    },
+    {
+     "month": "2024-11",
+     "value": 966.2,
+     "yoy": -0.03103983445421621
+    },
+    {
+     "month": "2024-12",
+     "value": 981.5,
+     "yoy": -0.2439272283768612
+    },
+    {
+     "month": "2025-01",
+     "value": 946.0,
+     "yoy": 0.11641443538998875
+    },
+    {
+     "month": "2025-02",
+     "value": 945.8,
+     "yoy": -0.20048538567057905
+    },
+    {
+     "month": "2025-03",
+     "value": 957.5,
+     "yoy": -0.08348116456223797
+    },
+    {
+     "month": "2025-04",
+     "value": 952.7,
+     "yoy": 0.21037130535395132
+    },
+    {
+     "month": "2025-05",
+     "value": 951.9,
+     "yoy": 0.13675573322111667
+    },
+    {
+     "month": "2025-06",
+     "value": 950.8,
+     "yoy": 0.2742037544821718
+    },
+    {
+     "month": "2025-07",
+     "value": 929.5,
+     "yoy": -0.3430899538972909
+    },
+    {
+     "month": "2025-08",
+     "value": 938.8,
+     "yoy": -0.37143160352329785
+    },
+    {
+     "month": "2025-09",
+     "value": 947.0,
+     "yoy": -0.9414225941422605
+    },
+    {
+     "month": "2025-10",
+     "value": 951.6,
+     "yoy": -0.6369426751592355
+    },
+    {
+     "month": "2025-11",
+     "value": 958.4,
+     "yoy": -0.8072862761333122
+    },
+    {
+     "month": "2025-12",
+     "value": 963.8,
+     "yoy": -1.8033622007131989
+    },
+    {
+     "month": "2026-01",
+     "value": 945.7,
+     "yoy": -0.03171247357293128
+    },
+    {
+     "month": "2026-02",
+     "value": 952.9,
+     "yoy": 0.7506872488898253
+    },
+    {
+     "month": "2026-03",
+     "value": 956.6,
+     "yoy": -0.09399477806788514
+    },
+    {
+     "month": "2026-04",
+     "value": 960.4,
+     "yoy": 0.8082292432035176
+    },
+    {
+     "month": "2026-05",
+     "value": 956.0,
+     "yoy": 0.4307175123437368
+    },
+    {
+     "month": "2026-06",
+     "value": 949.1,
+     "yoy": -0.17879680269246023
+    },
+    {
+     "month": "2026-07",
+     "value": 944.6,
+     "yoy": 1.624529316837009
+    },
+    {
+     "month": "2026-08",
+     "value": 950.9,
+     "yoy": 1.2888794205368592
+    },
+    {
+     "month": "2026-09",
+     "value": 953.0,
+     "yoy": 0.6335797254487963
+    },
+    {
+     "month": "2026-10",
+     "value": 956.5,
+     "yoy": 0.5149222362337058
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "payroll",
+   "model": "timesfm3",
+   "months": [
+    {
+     "hi80": 971.4890161132812,
+     "kind": "estimate",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 957.0832495117188,
+     "pm": 7.2028833007812185,
+     "point": 964.2861328125,
+     "target": "2026-11",
+     "yoy": 0.6141624386999167
+    },
+    {
+     "hi80": 985.3237695312499,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 966.3983984375001,
+     "pm": 9.462685546874969,
+     "point": 975.861083984375,
+     "target": "2026-12",
+     "yoy": 1.2514094194205239
+    },
+    {
+     "hi80": 959.5063940429687,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 939.1162866210938,
+     "pm": 10.195053710937463,
+     "point": 949.3113403320312,
+     "target": "2027-01",
+     "yoy": 0.3818695497548097
+    },
+    {
+     "hi80": 967.03740234375,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 941.2471435546875,
+     "pm": 12.895129394531251,
+     "point": 954.1422729492188,
+     "target": "2027-02",
+     "yoy": 0.13036760932088054
+    },
+    {
+     "hi80": 980.1857348632813,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 946.4183911132812,
+     "pm": 16.88367187500001,
+     "point": 963.3020629882812,
+     "target": "2027-03",
+     "yoy": 0.7006128986285942
+    },
+    {
+     "hi80": 979.3619091796875,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 943.5248095703125,
+     "pm": 17.91854980468752,
+     "point": 961.443359375,
+     "target": "2027-04",
+     "yoy": 0.10863800239484522
+    }
+   ],
+   "range_unit": "level",
+   "title": "Payroll jobs",
+   "unit": "Thousand jobs"
+  },
+  {
+   "block": "Jobs",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 2,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 16.29,
+     "yoy": 7.382992748846395
+    },
+    {
+     "month": "2023-12",
+     "value": 16.27,
+     "yoy": 7.962840079628397
+    },
+    {
+     "month": "2024-01",
+     "value": 16.34,
+     "yoy": 7.854785478547854
+    },
+    {
+     "month": "2024-02",
+     "value": 16.49,
+     "yoy": 8.844884488448823
+    },
+    {
+     "month": "2024-03",
+     "value": 16.52,
+     "yoy": 9.331568497683662
+    },
+    {
+     "month": "2024-04",
+     "value": 16.76,
+     "yoy": 9.256844850065193
+    },
+    {
+     "month": "2024-05",
+     "value": 16.82,
+     "yoy": 11.169861202908127
+    },
+    {
+     "month": "2024-06",
+     "value": 16.89,
+     "yoy": 10.609037328094306
+    },
+    {
+     "month": "2024-07",
+     "value": 17.27,
+     "yoy": 10.705128205128212
+    },
+    {
+     "month": "2024-08",
+     "value": 17.47,
+     "yoy": 10.920634920634908
+    },
+    {
+     "month": "2024-09",
+     "value": 17.37,
+     "yoy": 7.955251709136113
+    },
+    {
+     "month": "2024-10",
+     "value": 17.57,
+     "yoy": 8.323057953144275
+    },
+    {
+     "month": "2024-11",
+     "value": 17.59,
+     "yoy": 7.980356046654391
+    },
+    {
+     "month": "2024-12",
+     "value": 17.68,
+     "yoy": 8.666256914566684
+    },
+    {
+     "month": "2025-01",
+     "value": 17.58,
+     "yoy": 7.588739290085678
+    },
+    {
+     "month": "2025-02",
+     "value": 17.61,
+     "yoy": 6.791995148574892
+    },
+    {
+     "month": "2025-03",
+     "value": 17.68,
+     "yoy": 7.021791767554486
+    },
+    {
+     "month": "2025-04",
+     "value": 18.04,
+     "yoy": 7.637231503579933
+    },
+    {
+     "month": "2025-05",
+     "value": 17.85,
+     "yoy": 6.123662306777655
+    },
+    {
+     "month": "2025-06",
+     "value": 17.93,
+     "yoy": 6.157489638839553
+    },
+    {
+     "month": "2025-07",
+     "value": 17.79,
+     "yoy": 3.011001737116392
+    },
+    {
+     "month": "2025-08",
+     "value": 17.68,
+     "yoy": 1.202060675443617
+    },
+    {
+     "month": "2025-09",
+     "value": 17.68,
+     "yoy": 1.7846862406447839
+    },
+    {
+     "month": "2025-10",
+     "value": 17.77,
+     "yoy": 1.138303927148554
+    },
+    {
+     "month": "2025-11",
+     "value": 17.91,
+     "yoy": 1.8192154633314361
+    },
+    {
+     "month": "2025-12",
+     "value": 17.95,
+     "yoy": 1.527149321266963
+    },
+    {
+     "month": "2026-01",
+     "value": 18.05,
+     "yoy": 2.673492605233241
+    },
+    {
+     "month": "2026-02",
+     "value": 18.18,
+     "yoy": 3.236797274275971
+    },
+    {
+     "month": "2026-03",
+     "value": 18.3,
+     "yoy": 3.506787330316752
+    },
+    {
+     "month": "2026-04",
+     "value": 18.31,
+     "yoy": 1.4966740576496607
+    },
+    {
+     "month": "2026-05",
+     "value": 18.23,
+     "yoy": 2.128851540616239
+    },
+    {
+     "month": "2026-06",
+     "value": 18.47,
+     "yoy": 3.0117122141662067
+    },
+    {
+     "month": "2026-07",
+     "value": 18.6,
+     "yoy": 4.553119730185506
+    },
+    {
+     "month": "2026-08",
+     "value": 18.92,
+     "yoy": 7.013574660633504
+    },
+    {
+     "month": "2026-09",
+     "value": 18.87,
+     "yoy": 6.730769230769229
+    },
+    {
+     "month": "2026-10",
+     "value": 19.03,
+     "yoy": 7.0906021384355755
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "ahe",
+   "model": "drift",
+   "months": [
+    {
+     "hi80": 19.369221189416955,
+     "kind": "estimate",
+     "label": "Simple rule: no model was shown to beat all the simple rules",
+     "lo80": 18.906375742439376,
+     "pm": 1.2092442289054308,
+     "point": 19.135,
+     "target": "2026-11",
+     "yoy": 6.839754327191527
+    },
+    {
+     "hi80": 19.520783610472613,
+     "kind": "projection",
+     "label": "Simple rule: no model was shown to beat all the simple rules",
+     "lo80": 18.96717933862433,
+     "pm": 1.438382885008651,
+     "point": 19.240000000000002,
+     "target": "2026-12",
+     "yoy": 7.186629526462407
+    },
+    {
+     "hi80": 19.64149799081841,
+     "kind": "projection",
+     "label": "Simple rule: no model was shown to beat all the simple rules",
+     "lo80": 19.057320453988215,
+     "pm": 1.5095487673954835,
+     "point": 19.345000000000002,
+     "target": "2027-01",
+     "yoy": 7.1745152354570685
+    },
+    {
+     "hi80": 19.887147785870447,
+     "kind": "projection",
+     "label": "Simple rule: no model was shown to beat all the simple rules",
+     "lo80": 19.031657115486844,
+     "pm": 2.198142190007921,
+     "point": 19.450000000000003,
+     "target": "2027-02",
+     "yoy": 6.985698569857002
+    },
+    {
+     "hi80": 20.03315709071729,
+     "kind": "projection",
+     "label": "Simple rule: no model was shown to beat all the simple rules",
+     "lo80": 19.09913638120566,
+     "pm": 2.386828439232112,
+     "point": 19.555000000000003,
+     "target": "2027-03",
+     "yoy": 6.8579234972677705
+    },
+    {
+     "hi80": 20.25332750801783,
+     "kind": "projection",
+     "label": "Simple rule: no model was shown to beat all the simple rules",
+     "lo80": 19.1004464985554,
+     "pm": 2.9295310006858966,
+     "point": 19.660000000000004,
+     "target": "2027-04",
+     "yoy": 7.373020207536896
+    }
+   ],
+   "range_unit": "pct",
+   "title": "Average hourly earnings",
+   "unit": "Dollars per hour, private sector"
+  },
+  {
+   "block": "Jobs",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-11",
+   "digits": 0,
+   "history": [
+    {
+     "month": "2023-12",
+     "value": 1530.2,
+     "yoy": 0.27522935779817903
+    },
+    {
+     "month": "2024-01",
+     "value": 1547.0,
+     "yoy": 3.8080858916289317
+    },
+    {
+     "month": "2024-02",
+     "value": 1193.5,
+     "yoy": -1.9108280254777066
+    },
+    {
+     "month": "2024-03",
+     "value": 980.4,
+     "yoy": -6.024442846872757
+    },
+    {
+     "month": "2024-04",
+     "value": 1128.75,
+     "yoy": -2.9449699054170275
+    },
+    {
+     "month": "2024-05",
+     "value": 1080.75,
+     "yoy": -8.177570093457941
+    },
+    {
+     "month": "2024-06",
+     "value": 2001.6,
+     "yoy": -13.209756097560977
+    },
+    {
+     "month": "2024-07",
+     "value": 2266.0,
+     "yoy": 18.45269210663878
+    },
+    {
+     "month": "2024-08",
+     "value": 1449.2,
+     "yoy": -5.63568289109555
+    },
+    {
+     "month": "2024-09",
+     "value": 1343.25,
+     "yoy": -7.157174453967374
+    },
+    {
+     "month": "2024-10",
+     "value": 1299.5,
+     "yoy": -15.889967637540458
+    },
+    {
+     "month": "2024-11",
+     "value": 1027.8,
+     "yoy": -3.7189695550351343
+    },
+    {
+     "month": "2024-12",
+     "value": 1306.5,
+     "yoy": -14.619004051757944
+    },
+    {
+     "month": "2025-01",
+     "value": 1566.5,
+     "yoy": 1.2605042016806678
+    },
+    {
+     "month": "2025-02",
+     "value": 1283.25,
+     "yoy": 7.5198994553833165
+    },
+    {
+     "month": "2025-03",
+     "value": 1046.4,
+     "yoy": 6.731946144430867
+    },
+    {
+     "month": "2025-04",
+     "value": 1132.75,
+     "yoy": 0.35437430786267043
+    },
+    {
+     "month": "2025-05",
+     "value": 1253.0,
+     "yoy": 15.938006014341898
+    },
+    {
+     "month": "2025-06",
+     "value": 2319.0,
+     "yoy": 15.857314148681056
+    },
+    {
+     "month": "2025-07",
+     "value": 2001.25,
+     "yoy": -11.68358340688438
+    },
+    {
+     "month": "2025-08",
+     "value": 1325.6,
+     "yoy": -8.528843499862004
+    },
+    {
+     "month": "2025-09",
+     "value": 1294.0,
+     "yoy": -3.666480550902662
+    },
+    {
+     "month": "2025-10",
+     "value": 1643.5,
+     "yoy": 26.471719892266265
+    },
+    {
+     "month": "2025-11",
+     "value": 1174.2,
+     "yoy": 14.244016345592536
+    },
+    {
+     "month": "2025-12",
+     "value": 1470.75,
+     "yoy": 12.571756601607342
+    },
+    {
+     "month": "2026-01",
+     "value": 1467.2,
+     "yoy": -6.338972231088413
+    },
+    {
+     "month": "2026-02",
+     "value": 1174.5,
+     "yoy": -8.47457627118644
+    },
+    {
+     "month": "2026-03",
+     "value": 947.5,
+     "yoy": -9.451452599388388
+    },
+    {
+     "month": "2026-04",
+     "value": 1029.25,
+     "yoy": -9.137055837563457
+    },
+    {
+     "month": "2026-05",
+     "value": 1193.6,
+     "yoy": -4.740622505985637
+    },
+    {
+     "month": "2026-06",
+     "value": 2489.25,
+     "yoy": 7.341526520051755
+    },
+    {
+     "month": "2026-07",
+     "value": 1927.75,
+     "yoy": -3.6727045596502195
+    },
+    {
+     "month": "2026-08",
+     "value": 795.8,
+     "yoy": -39.96680748340374
+    },
+    {
+     "month": "2026-09",
+     "value": 1690.5,
+     "yoy": 30.641421947449764
+    },
+    {
+     "month": "2026-10",
+     "value": 1260.2,
+     "yoy": -23.3221782780651
+    },
+    {
+     "month": "2026-11",
+     "value": 1401.0,
+     "yoy": 19.315278487480825
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "claims",
+   "model": "chronos3_small",
+   "months": [
+    {
+     "hi80": 1908.8398996312949,
+     "kind": "projection",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 1159.113231208702,
+     "pm": 24.437357301391373,
+     "point": 1442.369873046875,
+     "target": "2026-12",
+     "yoy": -1.929636372811494
+    },
+    {
+     "hi80": 2017.98752456563,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1163.2055556260664,
+     "pm": 26.869855032126978,
+     "point": 1475.7572021484375,
+     "target": "2027-01",
+     "yoy": 0.5832335161148672
+    },
+    {
+     "hi80": 1607.434267792119,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 931.3763588462057,
+     "pm": 26.628922293471376,
+     "point": 1179.391845703125,
+     "target": "2027-02",
+     "yoy": 0.41650452985313446
+    },
+    {
+     "hi80": 1473.923588235583,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 823.908203003491,
+     "pm": 28.288205764686566,
+     "point": 1056.97705078125,
+     "target": "2027-03",
+     "yoy": 11.554306151055416
+    },
+    {
+     "hi80": 1614.1285972836429,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 841.4655204683103,
+     "pm": 31.4654230204253,
+     "point": 1106.2362060546875,
+     "target": "2027-04",
+     "yoy": 7.479835419449832
+    }
+   ],
+   "range_unit": "pct",
+   "title": "Initial unemployment claims",
+   "unit": "Claims per week, average for the month"
+  },
+  {
+   "block": "Prices",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 1,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 1.890496729152602,
+     "yoy": null
+    },
+    {
+     "month": "2023-12",
+     "value": 1.983273959179943,
+     "yoy": null
+    },
+    {
+     "month": "2024-01",
+     "value": 2.1762044935583535,
+     "yoy": null
+    },
+    {
+     "month": "2024-02",
+     "value": 1.884161736443457,
+     "yoy": null
+    },
+    {
+     "month": "2024-03",
+     "value": 2.529651175051151,
+     "yoy": null
+    },
+    {
+     "month": "2024-04",
+     "value": 2.4593611970794127,
+     "yoy": null
+    },
+    {
+     "month": "2024-05",
+     "value": 2.518269281320662,
+     "yoy": null
+    },
+    {
+     "month": "2024-06",
+     "value": 2.2935063609258677,
+     "yoy": null
+    },
+    {
+     "month": "2024-07",
+     "value": 2.359001966458063,
+     "yoy": null
+    },
+    {
+     "month": "2024-08",
+     "value": 1.4802962080899151,
+     "yoy": null
+    },
+    {
+     "month": "2024-09",
+     "value": 1.5031340046935737,
+     "yoy": null
+    },
+    {
+     "month": "2024-10",
+     "value": 1.357851748085892,
+     "yoy": null
+    },
+    {
+     "month": "2024-11",
+     "value": 1.7311798358838448,
+     "yoy": null
+    },
+    {
+     "month": "2024-12",
+     "value": 1.9172960331292455,
+     "yoy": null
+    },
+    {
+     "month": "2025-01",
+     "value": 1.7921466396322305,
+     "yoy": null
+    },
+    {
+     "month": "2025-02",
+     "value": 1.4164293375744208,
+     "yoy": null
+    },
+    {
+     "month": "2025-03",
+     "value": 0.9467738144208759,
+     "yoy": null
+    },
+    {
+     "month": "2025-04",
+     "value": 0.9550726550242805,
+     "yoy": null
+    },
+    {
+     "month": "2025-05",
+     "value": 0.9516483516483598,
+     "yoy": null
+    },
+    {
+     "month": "2025-06",
+     "value": 1.1871583195743884,
+     "yoy": null
+    },
+    {
+     "month": "2025-07",
+     "value": 1.0216365469181587,
+     "yoy": null
+    },
+    {
+     "month": "2025-08",
+     "value": 1.6749783651377914,
+     "yoy": null
+    },
+    {
+     "month": "2025-09",
+     "value": 1.9403552928092926,
+     "yoy": null
+    },
+    {
+     "month": "2025-10",
+     "value": 2.0212649267646876,
+     "yoy": null
+    },
+    {
+     "month": "2025-11",
+     "value": 2.0035248347276546,
+     "yoy": null
+    },
+    {
+     "month": "2025-12",
+     "value": 1.9278524250161855,
+     "yoy": null
+    },
+    {
+     "month": "2026-01",
+     "value": 2.0059683632967396,
+     "yoy": null
+    },
+    {
+     "month": "2026-02",
+     "value": 2.255874917395939,
+     "yoy": null
+    },
+    {
+     "month": "2026-03",
+     "value": 2.5094433395985716,
+     "yoy": null
+    },
+    {
+     "month": "2026-04",
+     "value": 3.9696965955873686,
+     "yoy": null
+    },
+    {
+     "month": "2026-05",
+     "value": 4.611063940957472,
+     "yoy": null
+    },
+    {
+     "month": "2026-06",
+     "value": 4.21211259761205,
+     "yoy": null
+    },
+    {
+     "month": "2026-07",
+     "value": 3.9830335669857275,
+     "yoy": null
+    },
+    {
+     "month": "2026-08",
+     "value": 3.822259281192242,
+     "yoy": null
+    },
+    {
+     "month": "2026-09",
+     "value": 3.8362712448323455,
+     "yoy": null
+    },
+    {
+     "month": "2026-10",
+     "value": 4.253948138946972,
+     "yoy": null
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "cpi",
+   "model": "sarima",
+   "months": [
+    {
+     "hi80": 4.783484517366885,
+     "kind": "estimate",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 3.9736684385332754,
+     "pm": 0.40490803941680475,
+     "point": 4.37857647795008,
+     "target": "2026-11",
+     "yoy": null
+    },
+    {
+     "hi80": 4.970495157363417,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 3.623177753219866,
+     "pm": 0.6736587020717757,
+     "point": 4.296836455291642,
+     "target": "2026-12",
+     "yoy": null
+    },
+    {
+     "hi80": 5.063023268720324,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 3.3614450337066337,
+     "pm": 0.850789117506845,
+     "point": 4.212234151213479,
+     "target": "2027-01",
+     "yoy": null
+    },
+    {
+     "hi80": 5.244185188763972,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 3.1857817605930316,
+     "pm": 1.0292017140854703,
+     "point": 4.214983474678502,
+     "target": "2027-02",
+     "yoy": null
+    },
+    {
+     "hi80": 5.39053181359545,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 2.781503088618138,
+     "pm": 1.3045143624886557,
+     "point": 4.086017451106794,
+     "target": "2027-03",
+     "yoy": null
+    },
+    {
+     "hi80": 4.568275044270962,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1.4344536841314777,
+     "pm": 1.5669106800697423,
+     "point": 3.00136436420122,
+     "target": "2027-04",
+     "yoy": null
+    }
+   ],
+   "range_unit": "pp",
+   "title": "Inflation (CPI)",
+   "unit": "All items, % change from a year earlier"
+  },
+  {
+   "block": "Consumer",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 0,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 11124.0,
+     "yoy": 21.613643817645123
+    },
+    {
+     "month": "2023-12",
+     "value": 11538.0,
+     "yoy": 4.114780725500822
+    },
+    {
+     "month": "2024-01",
+     "value": 9459.0,
+     "yoy": -0.4839558127301413
+    },
+    {
+     "month": "2024-02",
+     "value": 9275.0,
+     "yoy": -0.3652379417767748
+    },
+    {
+     "month": "2024-03",
+     "value": 10602.0,
+     "yoy": -1.211330600074545
+    },
+    {
+     "month": "2024-04",
+     "value": 10239.0,
+     "yoy": -5.804967801287953
+    },
+    {
+     "month": "2024-05",
+     "value": 10679.0,
+     "yoy": -4.29288402939595
+    },
+    {
+     "month": "2024-06",
+     "value": 10772.0,
+     "yoy": 3.002486135016258
+    },
+    {
+     "month": "2024-07",
+     "value": 9806.0,
+     "yoy": -7.473108133610118
+    },
+    {
+     "month": "2024-08",
+     "value": 9926.0,
+     "yoy": -9.763636363636364
+    },
+    {
+     "month": "2024-09",
+     "value": 8934.0,
+     "yoy": -21.237767786299923
+    },
+    {
+     "month": "2024-10",
+     "value": 9788.0,
+     "yoy": -10.168869309838469
+    },
+    {
+     "month": "2024-11",
+     "value": 10864.0,
+     "yoy": -2.3372887450557323
+    },
+    {
+     "month": "2024-12",
+     "value": 11655.0,
+     "yoy": 1.0140405616224646
+    },
+    {
+     "month": "2025-01",
+     "value": 8595.0,
+     "yoy": -9.134157944814458
+    },
+    {
+     "month": "2025-02",
+     "value": 9000.0,
+     "yoy": -2.96495956873315
+    },
+    {
+     "month": "2025-03",
+     "value": 12072.0,
+     "yoy": 13.86530843237126
+    },
+    {
+     "month": "2025-04",
+     "value": 10523.0,
+     "yoy": 2.7737083699580056
+    },
+    {
+     "month": "2025-05",
+     "value": 9642.0,
+     "yoy": -9.710647064331868
+    },
+    {
+     "month": "2025-06",
+     "value": 8528.0,
+     "yoy": -20.83178611214259
+    },
+    {
+     "month": "2025-07",
+     "value": 8052.0,
+     "yoy": -17.88700795431368
+    },
+    {
+     "month": "2025-08",
+     "value": 8127.0,
+     "yoy": -18.12411847672779
+    },
+    {
+     "month": "2025-09",
+     "value": 7686.0,
+     "yoy": -13.96910678307589
+    },
+    {
+     "month": "2025-10",
+     "value": 8045.0,
+     "yoy": -17.807519411524318
+    },
+    {
+     "month": "2025-11",
+     "value": 9351.0,
+     "yoy": -13.926730486008832
+    },
+    {
+     "month": "2025-12",
+     "value": 11451.0,
+     "yoy": -1.7503217503217483
+    },
+    {
+     "month": "2026-01",
+     "value": 7399.0,
+     "yoy": -13.915066899360095
+    },
+    {
+     "month": "2026-02",
+     "value": 7722.0,
+     "yoy": -14.200000000000001
+    },
+    {
+     "month": "2026-03",
+     "value": 8554.0,
+     "yoy": -29.141815772034462
+    },
+    {
+     "month": "2026-04",
+     "value": 7652.0,
+     "yoy": -27.283094174665024
+    },
+    {
+     "month": "2026-05",
+     "value": 8399.0,
+     "yoy": -12.89151628292885
+    },
+    {
+     "month": "2026-06",
+     "value": 8738.0,
+     "yoy": 2.462476547842396
+    },
+    {
+     "month": "2026-07",
+     "value": 8180.0,
+     "yoy": 1.589667163437647
+    },
+    {
+     "month": "2026-08",
+     "value": 7485.0,
+     "yoy": -7.899593946105576
+    },
+    {
+     "month": "2026-09",
+     "value": 7620.0,
+     "yoy": -0.8587041373926629
+    },
+    {
+     "month": "2026-10",
+     "value": 7783.0,
+     "yoy": -3.2566811684276
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "vehicles",
+   "model": "chronos3_small",
+   "months": [
+    {
+     "hi80": 9978.47809603807,
+     "kind": "estimate",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 7817.842712370335,
+     "pm": 12.140910511384352,
+     "point": 8767.0,
+     "target": "2026-11",
+     "yoy": -6.245321356004707
+    },
+    {
+     "hi80": 12179.801473578598,
+     "kind": "projection",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 9127.457986350715,
+     "pm": 14.32536874565289,
+     "point": 10435.0,
+     "target": "2026-12",
+     "yoy": -8.872587546939137
+    },
+    {
+     "hi80": 8755.3667740451,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 6447.106743476787,
+     "pm": 15.183450429352074,
+     "point": 7426.0,
+     "target": "2027-01",
+     "yoy": 0.36491417759156874
+    },
+    {
+     "hi80": 9025.038984367935,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 6556.160680125689,
+     "pm": 15.84523886096085,
+     "point": 7595.0,
+     "target": "2027-02",
+     "yoy": -1.6446516446516402
+    },
+    {
+     "hi80": 10167.088593915922,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 7180.927441640203,
+     "pm": 17.213271800967583,
+     "point": 8417.0,
+     "target": "2027-03",
+     "yoy": -1.6015898994622413
+    },
+    {
+     "hi80": 9469.763426030424,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 6744.348883117216,
+     "pm": 16.808903817544113,
+     "point": 7878.0,
+     "target": "2027-04",
+     "yoy": 2.9534762153685223
+    }
+   ],
+   "range_unit": "pct",
+   "title": "New vehicle sales",
+   "unit": "Vehicles sold in the month"
+  },
+  {
+   "block": "Construction",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 0,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 1183.24794893617,
+     "yoy": 8.123553836272368
+    },
+    {
+     "month": "2023-12",
+     "value": 1042.82662553191,
+     "yoy": -12.101599331430391
+    },
+    {
+     "month": "2024-01",
+     "value": 1188.56951702128,
+     "yoy": 7.745190233361421
+    },
+    {
+     "month": "2024-02",
+     "value": 1122.95204255319,
+     "yoy": -7.7514256789604215
+    },
+    {
+     "month": "2024-03",
+     "value": 1213.06422340426,
+     "yoy": -17.06865002674719
+    },
+    {
+     "month": "2024-04",
+     "value": 1276.57551489362,
+     "yoy": 7.4975655446785305
+    },
+    {
+     "month": "2024-05",
+     "value": 1301.23615957447,
+     "yoy": -6.840228987556896
+    },
+    {
+     "month": "2024-06",
+     "value": 1189.97409148936,
+     "yoy": -6.881014655079976
+    },
+    {
+     "month": "2024-07",
+     "value": 1284.47529787234,
+     "yoy": 12.905362856049308
+    },
+    {
+     "month": "2024-08",
+     "value": 1224.97199148936,
+     "yoy": -4.928112409163255
+    },
+    {
+     "month": "2024-09",
+     "value": 1218.44235106383,
+     "yoy": 2.833977008291688
+    },
+    {
+     "month": "2024-10",
+     "value": 1412.06705531915,
+     "yoy": 15.23732407393692
+    },
+    {
+     "month": "2024-11",
+     "value": 1052.84739148936,
+     "yoy": -11.020560615723019
+    },
+    {
+     "month": "2024-12",
+     "value": 1108.23614255319,
+     "yoy": 6.27232901614081
+    },
+    {
+     "month": "2025-01",
+     "value": 1164.8921106383,
+     "yoy": -1.992092683170854
+    },
+    {
+     "month": "2025-02",
+     "value": 1261.18187234043,
+     "yoy": 12.30950428416826
+    },
+    {
+     "month": "2025-03",
+     "value": 1432.90172340426,
+     "yoy": 18.122494733466233
+    },
+    {
+     "month": "2025-04",
+     "value": 1335.04160212766,
+     "yoy": 4.579916076403223
+    },
+    {
+     "month": "2025-05",
+     "value": 1339.9700893617,
+     "yoy": 2.9767025379848544
+    },
+    {
+     "month": "2025-06",
+     "value": 1349.81991276596,
+     "yoy": 13.432714411163227
+    },
+    {
+     "month": "2025-07",
+     "value": 1383.70631276596,
+     "yoy": 7.72541247449372
+    },
+    {
+     "month": "2025-08",
+     "value": 1324.97843404255,
+     "yoy": 8.163977890759666
+    },
+    {
+     "month": "2025-09",
+     "value": 1229.26233617021,
+     "yoy": 0.8880178119984761
+    },
+    {
+     "month": "2025-10",
+     "value": 1386.07894042553,
+     "yoy": -1.8404306506355272
+    },
+    {
+     "month": "2025-11",
+     "value": 1176.42839148936,
+     "yoy": 11.737788496125923
+    },
+    {
+     "month": "2025-12",
+     "value": 1175.44264893617,
+     "yoy": 6.064276718872175
+    },
+    {
+     "month": "2026-01",
+     "value": 1158.28648297872,
+     "yoy": -0.5670591807820258
+    },
+    {
+     "month": "2026-02",
+     "value": 1123.79346808511,
+     "yoy": -10.893623454986901
+    },
+    {
+     "month": "2026-03",
+     "value": 1455.31635106383,
+     "yoy": 1.5642822737569118
+    },
+    {
+     "month": "2026-04",
+     "value": 1299.35972978723,
+     "yoy": -2.6727161373521047
+    },
+    {
+     "month": "2026-05",
+     "value": 1296.77320212766,
+     "yoy": -3.2237202589064595
+    },
+    {
+     "month": "2026-06",
+     "value": 1362.87934893617,
+     "yoy": 0.9674947040490212
+    },
+    {
+     "month": "2026-07",
+     "value": 1381.30936170213,
+     "yoy": -0.17322686481343608
+    },
+    {
+     "month": "2026-08",
+     "value": 1255.04144255319,
+     "yoy": -5.278349420071682
+    },
+    {
+     "month": "2026-09",
+     "value": 1256.31880212766,
+     "yoy": 2.2010326975237193
+    },
+    {
+     "month": "2026-10",
+     "value": 1233.34954680851,
+     "yoy": -11.018809186303024
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "cement",
+   "model": "chronos3_small",
+   "months": [
+    {
+     "hi80": 1262.206507899387,
+     "kind": "estimate",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1060.9931344615304,
+     "pm": 8.661045300152344,
+     "point": 1152.88623046875,
+     "target": "2026-11",
+     "yoy": -2.0011554626631844
+    },
+    {
+     "hi80": 1288.914817719187,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1069.2820808405977,
+     "pm": 9.313587725126977,
+     "point": 1168.87060546875,
+     "target": "2026-12",
+     "yoy": -0.5591122181390906
+    },
+    {
+     "hi80": 1242.445127277222,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1021.317329545347,
+     "pm": 9.768153768317692,
+     "point": 1121.0811767578125,
+     "target": "2027-01",
+     "yoy": -3.212098800050578
+    },
+    {
+     "hi80": 1372.584962048056,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1113.7449454522762,
+     "pm": 10.410525804116165,
+     "point": 1229.691650390625,
+     "target": "2027-02",
+     "yoy": 9.423277969924527
+    },
+    {
+     "hi80": 1564.4102552593988,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1256.9261725890078,
+     "pm": 10.898525948033887,
+     "point": 1393.91259765625,
+     "target": "2027-03",
+     "yoy": -4.219271869150254
+    },
+    {
+     "hi80": 1452.6004347615046,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 1120.609799793959,
+     "pm": 12.901807652917988,
+     "point": 1265.188720703125,
+     "target": "2027-04",
+     "yoy": -2.629834394644548
+    }
+   ],
+   "range_unit": "pct",
+   "title": "Cement sales",
+   "unit": "Thousand 94-pound bags"
+  },
+  {
+   "block": "Financial stress",
+   "corrected": "2026-12-13T00:05:27Z",
+   "data_through": "2026-10",
+   "digits": 0,
+   "history": [
+    {
+     "month": "2023-11",
+     "value": 395.0,
+     "yoy": 29.084967320261445
+    },
+    {
+     "month": "2023-12",
+     "value": 438.0,
+     "yoy": 28.823529411764714
+    },
+    {
+     "month": "2024-01",
+     "value": 373.0,
+     "yoy": 32.2695035460993
+    },
+    {
+     "month": "2024-02",
+     "value": 455.0,
+     "yoy": 42.63322884012539
+    },
+    {
+     "month": "2024-03",
+     "value": 499.0,
+     "yoy": 28.27763496143958
+    },
+    {
+     "month": "2024-04",
+     "value": 524.0,
+     "yoy": 61.728395061728406
+    },
+    {
+     "month": "2024-05",
+     "value": 500.0,
+     "yoy": 32.27513227513228
+    },
+    {
+     "month": "2024-06",
+     "value": 426.0,
+     "yoy": 18.66295264623956
+    },
+    {
+     "month": "2024-07",
+     "value": 461.0,
+     "yoy": 41.84615384615385
+    },
+    {
+     "month": "2024-08",
+     "value": 472.0,
+     "yoy": 19.796954314720814
+    },
+    {
+     "month": "2024-09",
+     "value": 489.0,
+     "yoy": 21.641791044776127
+    },
+    {
+     "month": "2024-10",
+     "value": 570.0,
+     "yoy": 32.867132867132874
+    },
+    {
+     "month": "2024-11",
+     "value": 475.0,
+     "yoy": 20.253164556962023
+    },
+    {
+     "month": "2024-12",
+     "value": 468.0,
+     "yoy": 6.849315068493156
+    },
+    {
+     "month": "2025-01",
+     "value": 452.0,
+     "yoy": 21.17962466487935
+    },
+    {
+     "month": "2025-02",
+     "value": 492.0,
+     "yoy": 8.131868131868124
+    },
+    {
+     "month": "2025-03",
+     "value": 519.0,
+     "yoy": 4.008016032064132
+    },
+    {
+     "month": "2025-04",
+     "value": 519.0,
+     "yoy": -0.9541984732824416
+    },
+    {
+     "month": "2025-05",
+     "value": 520.0,
+     "yoy": 4.0000000000000036
+    },
+    {
+     "month": "2025-06",
+     "value": 509.0,
+     "yoy": 19.483568075117375
+    },
+    {
+     "month": "2025-07",
+     "value": 465.0,
+     "yoy": 0.8676789587852562
+    },
+    {
+     "month": "2025-08",
+     "value": 474.0,
+     "yoy": 0.4237288135593209
+    },
+    {
+     "month": "2025-09",
+     "value": 521.0,
+     "yoy": 6.543967280163598
+    },
+    {
+     "month": "2025-10",
+     "value": 568.0,
+     "yoy": -0.35087719298245723
+    },
+    {
+     "month": "2025-11",
+     "value": 428.0,
+     "yoy": -9.894736842105267
+    },
+    {
+     "month": "2025-12",
+     "value": 472.0,
+     "yoy": 0.8547008547008517
+    },
+    {
+     "month": "2026-01",
+     "value": 397.0,
+     "yoy": -12.168141592920357
+    },
+    {
+     "month": "2026-02",
+     "value": 491.0,
+     "yoy": -0.20325203252032908
+    },
+    {
+     "month": "2026-03",
+     "value": 624.0,
+     "yoy": 20.231213872832377
+    },
+    {
+     "month": "2026-04",
+     "value": 504.0,
+     "yoy": -2.8901734104046284
+    },
+    {
+     "month": "2026-05",
+     "value": 493.0,
+     "yoy": -5.192307692307696
+    },
+    {
+     "month": "2026-06",
+     "value": 550.0,
+     "yoy": 8.0550098231827
+    },
+    {
+     "month": "2026-07",
+     "value": 556.0,
+     "yoy": 19.569892473118287
+    },
+    {
+     "month": "2026-08",
+     "value": 531.0,
+     "yoy": 12.0253164556962
+    },
+    {
+     "month": "2026-09",
+     "value": 552.0,
+     "yoy": 5.950095969289837
+    },
+    {
+     "month": "2026-10",
+     "value": 586.0,
+     "yoy": 3.169014084507049
+    }
+   ],
+   "issued": "2026-12-11",
+   "key": "bankr",
+   "model": "chronos3_small",
+   "months": [
+    {
+     "hi80": 544.8079493923057,
+     "kind": "estimate",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 432.1766960547839,
+     "pm": 11.52845685573485,
+     "point": 482.0,
+     "target": "2026-11",
+     "yoy": 12.616822429906538
+    },
+    {
+     "hi80": 600.1358018142273,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 465.00719306177814,
+     "pm": 12.68642890226957,
+     "point": 524.0,
+     "target": "2026-12",
+     "yoy": 11.016949152542367
+    },
+    {
+     "hi80": 514.688235041788,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 391.93272884659353,
+     "pm": 13.539892753936742,
+     "point": 445.0,
+     "target": "2027-01",
+     "yoy": 12.09068010075567
+    },
+    {
+     "hi80": 623.4626865671643,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 462.4206642066421,
+     "pm": 14.830508474576277,
+     "point": 531.0,
+     "target": "2027-02",
+     "yoy": 8.146639511201625
+    },
+    {
+     "hi80": 716.0760284298944,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 508.94605516945785,
+     "pm": 16.908264433229533,
+     "point": 595.0,
+     "target": "2027-03",
+     "yoy": -4.6474358974358925
+    },
+    {
+     "hi80": 677.4795143663897,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 458.663473245225,
+     "pm": 19.259551263099112,
+     "point": 547.0,
+     "target": "2027-04",
+     "yoy": 8.531746031746025
+    }
+   ],
+   "range_unit": "pct",
+   "title": "Bankruptcy filings",
+   "unit": "Filings in the month"
+  }
+ ]
+}

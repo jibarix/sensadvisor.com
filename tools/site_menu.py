@@ -33,6 +33,7 @@ GROUPS = [
                    ("/rentals/", "San Juan Rentals"),
                    ("/pr-lmci/", "PR Labor Market Readings"),
                    ("/economy/", "PR Economy Monitor"),
+                   ("/forecasts/", "PR Indicator Forecasts"),
                    ("/sp500-erp/", "S&P 500 Equity Risk Premium")]),
     ("Notes", [("/notes/", "Applied AI Notes"),
                ("/market-notes/", "Market Notes")]),
