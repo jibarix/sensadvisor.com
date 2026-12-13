@@ -1361,9 +1361,13 @@
     function destroyChart(id) {
       if (charts[id]) { charts[id].destroy(); delete charts[id]; }
     }
-    function showError(id, e) {
+    function showError(id, e, prefix = 'Could not load') {
       const el = document.getElementById(id);
-      if (el) el.innerHTML = `<div class="error">Could not load: ${e.message}</div>`;
+      if (!el) return;
+      const message = document.createElement('div');
+      message.className = 'error';
+      message.textContent = `${prefix}: ${e.message}`;
+      el.replaceChildren(message);
     }
     async function getJSON(name) {
       const res = await fetch('./data/' + name);
@@ -1471,8 +1475,7 @@
           </div>
         `;
       } catch (e) {
-        document.getElementById('statsGrid').innerHTML =
-          `<div class="error">Error loading stats: ${e.message}</div>`;
+        showError('statsGrid', e, 'Error loading stats');
       }
     }
 
@@ -1495,7 +1498,7 @@
         // below is a guard rather than a case anyone sees today.
         document.getElementById('subGrid').innerHTML = rows.map(r => `
           <div class="sub-card">
-            <div class="sub-name">${r.district}</div>
+            <div class="sub-name"></div>
             <div class="sub-rent">${fmtUSD(r.median_rent ?? r.median_rent_period)}</div>
             <div class="sub-range">${r.median_rent != null
               ? `typical ${fmtUSD(r.p25)}&ndash;${fmtUSD(r.p75)}`
@@ -1508,6 +1511,7 @@
             </dl>
           </div>`).join('');
 
+        document.querySelectorAll('#subGrid .sub-name').forEach((el, i) => el.textContent = rows[i].district);
         destroyChart('subPrice');
         charts.subPrice = new Chart(document.getElementById('subPriceChart'), {
           data: {
@@ -1618,10 +1622,11 @@
         const since = await sinceWindow('long');
         document.getElementById('areaSinceHead').textContent =
           `Listings ${await sinceWindow('short')}`;
-        document.querySelector('#areaTable tbody').innerHTML = shown.map(a => `
+        const body = document.querySelector('#areaTable tbody');
+        body.innerHTML = shown.map(a => `
           <tr>
-            <td><strong>${a.area}</strong></td>
-            <td class="muted">${a.district}</td>
+            <td><strong></strong></td>
+            <td class="muted"></td>
             <td><strong>${fmtUSD(a.median_rent)}</strong>
                 <span class="cell-sub">${fmt(a.n_priced_live)} live</span></td>
             <td class="muted">${a.p25 != null
@@ -1631,6 +1636,11 @@
             <td>${fmt(a.n_active)}</td>
             <td>${fmtPct0(a.pulled_by_30d)}</td>
           </tr>`).join('');
+        shown.forEach((a, i) => {
+          const cells = body.rows[i].cells;
+          cells[0].firstElementChild.textContent = a.area;
+          cells[1].textContent = a.district;
+        });
         document.getElementById('areaNote').textContent =
           `${shown.length} areas with enough live listings to price`;
         document.getElementById('areaCaption').textContent =
@@ -2125,7 +2135,7 @@
         // not against the market rate: a segment is part of the market, so
         // testing it against a total that contains it lets a large segment
         // move its own benchmark.
-        document.getElementById('clearCaption').innerHTML =
+        document.getElementById('clearCaption').textContent =
           `Zero is the rest of the segment's own group: right of it, a larger share was taken down ` +
           `by day 30; left, a smaller share. Only a bar clear of zero is a difference the data can show` +
           (segSep.length
@@ -2263,7 +2273,7 @@
           <tr class="dim-row"><td colspan="7">${dim.dimension}</td></tr>` +
           dim.levels.map(l => `
             <tr>
-              <td>${l.label}</td>
+              <td></td>
               <td>${fmt(l.n)}</td>
               <td><strong>${fmtPct1(l.cut_rate)}</strong></td>
               <td><span class="muted">${l.ci_low == null ? '—'
@@ -2273,6 +2283,8 @@
               <td><strong>${fmtOff(l.expected_markdown_pct)}</strong></td>
             </tr>`).join('')).join('');
 
+        const levels = d.dimensions.flatMap(dim => dim.levels);
+        seg.querySelectorAll('tr:not(.dim-row)').forEach((tr, i) => tr.cells[0].textContent = levels[i].label);
         document.getElementById('negSegCaption').innerHTML =
           `<strong>${fmtPct1(d.cut_rate)}</strong> of the ${fmt(d.n_units)} apartments tracked have ` +
           `cut their asking price at least once (95% range ${fmtPct1(d.cut_rate_ci[0])}&ndash;` +
@@ -2335,7 +2347,7 @@
         ];
         if (s.by_district && s.by_district.length) {
           items.push(`Where they are: ` + joinList(s.by_district.map(x =>
-            `<strong>${x.label}</strong> (${x.n})`)) + `.`);
+            `<strong></strong> (${x.n})`)) + `.`);
         }
         if (s.by_band && s.by_band.length) {
           items.push(`What they ask: ` + joinList(s.by_band.map(x =>
@@ -2344,6 +2356,7 @@
         items.push(`These landlords have not moved yet; that is not proof they will.`);
         document.getElementById('softList').innerHTML =
           items.map(t => `<li>${t}</li>`).join('');
+        document.querySelectorAll('#softList strong:empty').forEach((el, i) => el.textContent = s.by_district[i].label);
       } catch (e) {
         ['negAgeError', 'negGridError', 'negSegError', 'negDepthError', 'softError']
           .forEach(id => showError(id, e));
@@ -2627,7 +2640,8 @@
         // No colour on the premium: red for "expensive" would call a new tower
         // with a gym a rip-off. Bold plus the same asterisk the clearance table
         // uses for "the interval clears zero", and the interval underneath.
-        document.querySelector('#bldTable tbody').innerHTML = rows.map(b => {
+        const body = document.querySelector('#bldTable tbody');
+        body.innerHTML = rows.map(b => {
           const sig = b.premium_significant;
           const sub = [];
           if (b.prem_ci_low != null) {
@@ -2642,8 +2656,8 @@
               (sub.length ? `<span class="cell-sub">${sub.join(' · ')}</span>` : '');
           return `
           <tr>
-            <td><strong>${b.building}</strong><span class="cell-sub">${bedsLabel(b)}</span></td>
-            <td>${b.district}<span class="cell-sub">${fmt(b.n_units)} tracked · ${fmt(b.n_landlords)} landlords</span></td>
+            <td><strong></strong><span class="cell-sub">${bedsLabel(b)}</span></td>
+            <td><span class="cell-sub">${fmt(b.n_units)} tracked · ${fmt(b.n_landlords)} landlords</span></td>
             <td>${fmt(b.n_active)}</td>
             <!-- Unlike the neighborhood table above, a thin building keeps its
                  row: the premium beside it is a period figure computed off
@@ -2665,6 +2679,12 @@
             <td>${b.n_firm ? `<strong>${b.n_firm}</strong>` : '<span class="muted">0</span>'}</td>
           </tr>`;
         }).join('');
+
+        rows.forEach((b, i) => {
+          const cells = body.rows[i].cells;
+          cells[0].firstElementChild.textContent = b.building;
+          cells[1].prepend(b.district);
+        });
 
         // Shown by default: the five largest premiums and the five largest
         // discounts. The button reveals the rest and toggles back. Row order
@@ -2753,7 +2773,7 @@
         // different facts and `||` would render both as the same blank.
         const beds = b => b == null ? '' : (b === 0 ? 'studio' : `${b}BR`);
         const items = d.cuts.map(c => `<span class="ticker-item">` +
-          `<span class="tk-place">${c.place}</span> ${beds(c.bedrooms)} ` +
+          `<span class="tk-place"></span> ${beds(c.bedrooms)} ` +
           `<span class="tk-old">${fmtUSD(c.old)}</span> &rarr; ${fmtUSD(c.new)} ` +
           `<span class="tk-pct">${fmtOff(c.pct)} off</span></span>`).join('');
         // Two identical runs, scrolled exactly one run's width, so the loop has
@@ -2764,6 +2784,8 @@
           `<div class="ticker-track" style="--ticker-duration:${Math.max(40, d.cuts.length * 4)}s">` +
           `<div class="ticker-run">${items}</div>` +
           `<div class="ticker-run" aria-hidden="true">${items}</div></div>`;
+        host.querySelectorAll('.ticker-run').forEach(run =>
+          run.querySelectorAll('.tk-place').forEach((el, i) => el.textContent = d.cuts[i].place));
         note.textContent = `· ${d.n_cuts} in ${d.window_days} days`;
       } catch (e) {
         // Not showError: this sits inside the masthead, where a red error box
@@ -2839,7 +2861,7 @@
         const e = d.effects;
         const $ = id => document.getElementById(id);
         const opts = (el, items, label = x => x) =>
-          (el.innerHTML = items.map(v => `<option value="${v}">${label(v)}</option>`).join(''));
+          el.replaceChildren(...items.map(v => new Option(label(v), v)));
         const bedLabel = { Studio: 'Studio', '1BR': '1 bedroom', '2BR': '2 bedrooms',
                            '3BR+': '3 or more bedrooms' };
         const keep = { d: $('estDistrict').value, b: $('estBeds').value, ba: $('estBaths').value };
@@ -2860,8 +2882,8 @@
           const dist = $('estDistrict').value;
           const list = d.neighbourhoods.filter(n => n.district === dist)
             .sort((a, b) => a.name.localeCompare(b.name));
-          $('estNbhd').innerHTML = `<option value="">Anywhere in ${dist}</option>` +
-            list.map(n => `<option value="${n.name}">${n.name}</option>`).join('');
+          $('estNbhd').replaceChildren(new Option(`Anywhere in ${dist}`, ''),
+            ...list.map(n => new Option(n.name, n.name)));
         };
         const round25 = v => Math.round(v / 25) * 25;
         const update = () => {
