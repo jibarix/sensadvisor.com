@@ -810,7 +810,7 @@
         </div>
         <!-- This slot used to chart each district's 30-day take-down rate. The
              same four numbers are on the district cards directly above and on
-             the district rows of "What actually rents" in section 03, where
+             the district rows of "What gets taken down" in section 03, where
              they carry an interval; three copies of one figure is two too
              many. What the raw medians beside it cannot say is how much of
              each gap is the address and how much is that Condado lists bigger
@@ -908,8 +908,8 @@
           <h2>How long a listing lasts</h2>
         </div>
         <p>
-          A listing leaves the market two ways: someone takes it down, which usually means it
-          rented, or it hits the source site&rsquo;s 27-day expiry clock and vanishes. The two are
+          A listing can be taken down, which may mean the apartment rented.
+          Or it can hit the source site&rsquo;s 27-day expiry clock and vanish. The two are
           tracked separately.
         </p>
       </div>
@@ -922,14 +922,14 @@
       </div>
 
       <div class="panel panel-featured">
-        <h2>What actually rents <span class="panel-note">Gap to the rest of its own group, with 95% range</span></h2>
+        <h2>What gets taken down <span class="panel-note">Gap to the rest of its own group, with 95% range</span></h2>
         <div id="clearError"></div>
         <div class="chart-tall"><canvas id="clearChart" role="img" aria-label="Difference from the rest of each group in the share taken down by day 30, with a 95% range"></canvas></div>
         <p class="panel-caption" id="clearCaption"></p>
       </div>
 
       <div class="panel">
-        <h2>Does advertising an amenity help it rent <span class="panel-note">Listings that mention it vs listings that do not</span></h2>
+        <h2>Are ads that mention an amenity taken down more often <span class="panel-note">Listings that mention it vs listings that do not</span></h2>
         <div id="clearFeatError"></div>
         <div class="table-wrap">
           <table id="clearFeatTable">
@@ -1181,8 +1181,10 @@
 
         <h3>Delisted is not the same as rented</h3>
         <p>
-          When a listing disappears, its page is re-fetched. A page that redirects away was taken
-          down deliberately; one showing an expiry notice timed out. That is measured for
+          When a listing disappears, its page is re-fetched. If the page redirects to the
+          site&rsquo;s missing-ad page or shows a &ldquo;not available&rdquo; notice, we count
+          the listing as taken down. If it shows an expiry notice, we count it as expired.
+          That is measured for
           <span id="outcomeCoverage">a growing share of</span> closed listings and inferred from
           the timing of the 27-day cliff for the rest. The two outcomes are estimated together, so
           section 03 reports shares by day, not one &ldquo;average days to rent&rdquo;.
@@ -1191,7 +1193,7 @@
 
         <h3>Takedown comparisons</h3>
         <p>
-          In &ldquo;What actually rents&rdquo; each segment is compared with the rest of its own
+          In &ldquo;What gets taken down&rdquo; each segment is compared with the rest of its own
           group, not with the market total, which contains it. Price bands are the listing&rsquo;s
           opening ask, so a listing that cut its way into a cheaper band is not counted as a cheap
           one. &ldquo;Taken down&rdquo; excludes listings that expired. Agencies repost an ad
@@ -1455,15 +1457,12 @@
             <div class="value">${fmtUSD(d.median_rent_per_bedroom)}</div>
             <div class="change">studio counted as one bedroom</div>
           </div>
-          <!-- Not "rented within 30 days". Nothing in the data records a signed
-               lease; what is recorded is that a person removed the listing, which
-               is the nearest observable thing and not the same thing. The rest of
-               the page has said "taken down" throughout -- this card was the one
-               place still promising a measurement nobody took. -->
+          <!-- The site does not say who took the listing down or why.
+               A takedown may mean the apartment rented. -->
           <div class="stat-card">
             <div class="label">Taken down within 30 days</div>
             <div class="value">${fmtPct1(d.pulled_by_30d)}</div>
-            <div class="change">removed on purpose, so probably rented &middot; typically after ${fmtDays(d.median_days_when_pulled)}</div>
+            <div class="change">taken down, so it may have rented &middot; typically after ${fmtDays(d.median_days_when_pulled)}</div>
           </div>
           <div class="stat-card">
             <div class="label">New apartments this week</div>
@@ -1981,7 +1980,7 @@
         charts.cif = new Chart(document.getElementById('cifChart'), {
           type: 'line',
           data: { datasets: [
-            { label: 'Taken down (likely rented)', data: band('cif_withdrawn', []),
+            { label: 'Taken down (may have rented)', data: band('cif_withdrawn', []),
               borderColor: colors[0], backgroundColor: withAlpha(colors[0], 0.5),
               borderWidth: 1.5, pointRadius: 0, stepped: 'after', fill: 'origin' },
             { label: 'Expired on the site', data: band('cif_expired', ['cif_withdrawn']),
