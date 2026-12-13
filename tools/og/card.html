@@ -112,6 +112,23 @@ var PAGES = {
             return s + '<line x1="185" y1="8" x2="185" y2="306" stroke="#ededed" stroke-width="2"/>';
         }
     },
+    forecasts: {
+        eyebrow: 'Analytics / Forecasts', title: 'Puerto Rico Indicator Forecasts', url: 'sensadvisor.com/forecasts',
+        sub: 'Forecasts for eight monthly indicators, with 80% ranges where tested.',
+        art: function () {
+            var h = [210, 196, 204, 182, 190, 170, 176, 160], x0 = 8, dx = 26, s = axis(), p = '';
+            h.forEach(function (y, i) { p += (i ? ' L' : 'M') + (x0 + i * dx) + ' ' + y; });
+            var xe = x0 + 7 * dx, ye = 160, up = '', lo = '';
+            for (var k = 0; k <= 6; k++) {
+                var x = xe + k * 26, y = ye - k * 7, w = k * 16;
+                up += (k ? ' L' : 'M') + x + ' ' + (y - w); lo = ' L' + x + ' ' + (y + w) + lo;
+            }
+            s += '<path d="' + up + lo + ' Z" fill="' + G[1] + '"/>';
+            s += '<path d="' + p + '" stroke="#ededed" stroke-width="3"/>';
+            s += '<path d="M' + xe + ' ' + ye + ' L' + (xe + 156) + ' ' + (ye - 42) + '" stroke="' + G[4] + '" stroke-width="3" stroke-dasharray="8 7"/>';
+            return s;
+        }
+    },
     'market-notes': {
         eyebrow: 'Market Notes', title: 'S&P 500 Buybacks, Dividends and Earnings', titleSize: 54,
         url: 'sensadvisor.com/market-notes', sub: 'Quarterly totals rebuilt company by company from the members\u2019 SEC filings.',

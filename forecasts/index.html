@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Theme init: set data-theme before paint to avoid a flash -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'dark' && t !== 'light') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR Indicator Forecasts | SENS ADVISOR</title>
+
+<meta name="description" content="Forecasts for eight Puerto Rico monthly indicators, with ranges where past tests support them.">
+<meta property="og:title" content="PR Indicator Forecasts">
+<meta property="og:description" content="Forecasts for eight Puerto Rico monthly indicators, with ranges where past tests support them.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sensadvisor.com/forecasts/">
+<meta property="og:url" content="https://sensadvisor.com/forecasts/">
+<meta property="og:image" content="https://sensadvisor.com/assets/og/forecasts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PR Indicator Forecasts — SENS ADVISOR analytics card">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PR Indicator Forecasts">
+<meta name="twitter:description" content="Forecasts for eight Puerto Rico monthly indicators, with ranges where past tests support them.">
+
+<link rel="preload" href="/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Source Code Pro';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/source-code-pro-latin.woff2) format('woff2')}</style>
+
+<style>
+  :root {
+    --primary-bg: #ffffff;
+    --primary-text: #000000;
+    --secondary-text: #333333;
+    --border-primary: #000000;
+    --accent-light: #f0f0f0;
+    --accent-lighter: #f9f9f9;
+    --ok: #76ad2a;
+    --warn: #faa72a;
+    --crit: #e04343;
+    --page-gutter: clamp(20px, 4vw, 64px);
+    --signal: #008f43;
+    --grid-dot: rgba(0, 0, 0, 0.065);
+    --chart-text: #333333;
+    --chart-grid: #dddddd;
+  }
+
+  /* ===== Dark theme (shared toggle; syncs via localStorage 'theme') ===== */
+  :root[data-theme="dark"] {
+    --primary-bg: #0e0e10;
+    --primary-text: #ededed;
+    --secondary-text: #9aa0a6;
+    --border-primary: #3a3d42;
+    --accent-light: #212327;
+    --accent-lighter: #16171a;
+
+    --signal: #36e08a;
+    --grid-dot: rgba(255, 255, 255, 0.055);
+    --chart-text: #d7d9dc;
+    --chart-grid: #34373c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --primary-bg: #0e0e10;
+      --primary-text: #ededed;
+      --secondary-text: #9aa0a6;
+      --border-primary: #3a3d42;
+      --accent-light: #212327;
+      --accent-lighter: #16171a;
+
+      --signal: #36e08a;
+      --grid-dot: rgba(255, 255, 255, 0.055);
+      --chart-text: #d7d9dc;
+      --chart-grid: #34373c;
+    }
+  }
+  body, .analytics-index, .panel { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+  /* Charts carry baked-in light colors; float them on a light tile so they stay legible in dark mode. */
+  :root[data-theme="dark"] canvas { background: #ffffff; }
+  :root[data-theme="dark"] .panel img[src$=".png"] { background: #ffffff; }
+
+  /* Scroll progress and quick return for a long analytical page. */
+  .back-to-top {
+    --top-progress: 0deg;
+    position: fixed;
+    right: clamp(18px, 2.2vw, 40px);
+    bottom: calc(clamp(18px, 2.2vw, 40px) + env(safe-area-inset-bottom, 0px));
+    z-index: 8000;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-content: center;
+    gap: 1px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--signal) var(--top-progress), var(--accent-light) 0);
+    color: var(--primary-text);
+    font-family: inherit;
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.94);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    isolation: isolate;
+  }
+  .back-to-top::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--primary-bg);
+    transition: background-color 0.25s ease;
+  }
+  .back-to-top .top-arrow { font-size: 0.9rem; line-height: 0.8; letter-spacing: 0; }
+  .back-to-top.is-visible { opacity: 0.9; pointer-events: auto; transform: translateY(0) scale(1); }
+  .back-to-top:hover { opacity: 1; transform: translateY(-3px) scale(1); }
+  .back-to-top:focus-visible { opacity: 1; outline: 2px solid var(--signal); outline-offset: 4px; }
+  @media print { .back-to-top { display: none; } }
+  @media (max-width: 480px) { .back-to-top { width: 52px; height: 52px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top { transition: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    scroll-padding-top: 56px;
+  }
+
+  body {
+    font-family: 'Source Code Pro', monospace;
+    position: relative;
+    background-color: var(--primary-bg);
+    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-attachment: fixed;
+    color: var(--primary-text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .analytics-index {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-primary);
+    background: color-mix(in srgb, var(--primary-bg) 94%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .analytics-index-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+  .analytics-index-label {
+    margin-right: auto;
+    color: var(--secondary-text);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .analytics-index a {
+    flex: 0 0 auto;
+    padding: 11px 0 10px;
+    border-bottom: 2px solid transparent;
+    color: var(--secondary-text);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .analytics-index a:hover,
+  .analytics-index a:focus-visible {
+    color: var(--primary-text);
+    border-bottom-color: var(--signal);
+  }
+
+  @media (max-width: 768px) {
+    .analytics-index-inner {
+      gap: 22px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: none;
+    }
+    .analytics-index-inner::-webkit-scrollbar { display: none; }
+    .analytics-index-label { display: none; }
+  }
+
+  .container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+
+  .header {
+    background: transparent;
+    margin: clamp(40px, 6vw, 72px) 0 clamp(28px, 4vw, 44px);
+  }
+
+  .header-kicker {
+    display: block;
+    margin-bottom: clamp(14px, 1.6vw, 22px);
+    color: var(--signal);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .header h1 { font-size: 1.8rem; font-weight: 600; margin-top: 10px; }
+  .header .subtitle { font-size: 0.9rem; color: var(--secondary-text); margin-top: 6px; max-width: 64ch; }
+
+  .panel {
+    background: var(--primary-bg);
+    border: 2px solid var(--border-primary);
+    border-radius: 8px; padding: 26px; margin-bottom: 34px;
+    transition: all 0.2s ease;
+  }
+  .panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+  .panel h2 {
+    font-size: 1.25rem; font-weight: 600; margin-bottom: 14px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .panel-note { font-size: 0.75rem; font-weight: 400; color: var(--secondary-text); }
+  .explain p { font-size: 0.8rem; color: var(--secondary-text); margin-bottom: 12px; }
+
+  .chart-container { position: relative; width: 100%; height: 350px; }
+  .chart-container.tall { height: 560px; }
+
+  .nav-anchor { display: block; position: relative; top: 0; visibility: hidden; }
+
+  .controls { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .controls select, .controls button {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem; padding: 6px 12px;
+    border: 2px solid var(--border-primary); border-radius: 4px;
+    background: var(--primary-bg); color: var(--primary-text); cursor: pointer;
+  }
+  .controls button:hover { background: var(--primary-text); color: var(--primary-bg); }
+  .controls button.active { background: var(--primary-text); color: var(--primary-bg); }
+  .controls .spacer { flex: 1; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--accent-light); }
+  th {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--secondary-text); border-bottom: 2px solid var(--border-primary);
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover { background: var(--accent-lighter); }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--primary-text); }
+  th.sortable:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; color: var(--primary-text); }
+  th.sortable::after { content: " \2195"; opacity: 0.3; }
+  th.sortable.asc::after { content: " \2191"; opacity: 1; }
+  th.sortable.desc::after { content: " \2193"; opacity: 1; }
+  .table-wrap { overflow-x: auto; }
+  .no-data { text-align: center; padding: 40px; color: var(--secondary-text); font-style: italic; }
+
+  .badge { font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 10px; letter-spacing: 0.3px; white-space: nowrap; }
+  .badge-op { background: var(--accent-light); color: #444; border: 1px solid #ccc; }
+  /* Status badge: the band's text colour arrives as two custom properties (light / dark),
+     so the badge follows the theme toggle without a re-render. */
+  .badge-status { color: var(--badge-text); }
+  :root[data-theme="dark"] .badge-status { color: var(--badge-text-dark, var(--primary-text)); }
+  :root[data-theme="dark"] .badge-op { color: var(--secondary-text); border-color: var(--border-primary); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .badge-status { color: var(--badge-text-dark, var(--primary-text)); }
+    :root:not([data-theme="light"]) .badge-op { color: var(--secondary-text); border-color: var(--border-primary); }
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .table-details > summary {
+    list-style: none; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--secondary-text);
+    padding: 6px 0; margin-top: 4px;
+  }
+  .table-details > summary:hover { color: var(--primary-text); }
+  .table-details[open] > summary { margin-bottom: 8px; }
+  /* ---- Provenance grammar: measurements look factual, official thresholds look
+     attributed, model outputs look visibly provisional, old data looks dated. ---- */
+  .prov {
+    display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+    font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 1px 6px; border-radius: 10px; white-space: nowrap; line-height: 1.5;
+  }
+  .prov-measured   { border: 1.5px solid #111;                 color: #111;     background: transparent; }
+  .prov-official   { border: 1px solid #2c6a86;                color: #1f5a72;  background: rgba(58,134,168,0.10); }
+  .prov-historical { border: 1px solid rgba(150,110,80,0.6);   color: #7a5a3a;  background: rgba(150,110,80,0.10); }
+
+  .layer-banner {
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+    font-size: 0.74rem; color: var(--secondary-text);
+    padding: 8px 12px; border: 1px solid var(--accent-light); border-radius: 6px; margin-bottom: 16px;
+  }
+  .layer-measured   { background: rgba(0,0,0,0.03); }
+  .layer-official   { background: rgba(58,134,168,0.06); }
+  .layer-historical { background: rgba(150,110,80,0.07); }
+
+  /* Dark-mode legibility: the provenance badges / layer banners above use hardcoded
+     light-theme colors (e.g. #111 measured), which go near-invisible on the dark
+     surface. Re-light them; these selectors outrank the plain .prov-* rules. */
+  :root[data-theme="dark"] .prov-measured   { border-color: var(--primary-text); color: var(--primary-text); }
+  :root[data-theme="dark"] .prov-official   { border-color: #4f93ad; color: #7fc4e0; }
+  :root[data-theme="dark"] .prov-historical { border-color: rgba(190,150,110,0.6); color: #cba680; }
+  :root[data-theme="dark"] .layer-measured  { background: rgba(255,255,255,0.04); }
+  .source-note {
+    font-size: 0.75rem; color: var(--secondary-text); margin-top: 30px;
+    padding-top: 16px; border-top: 1px solid var(--accent-light);
+  }
+  .source-note a { color: var(--primary-text); }
+
+  /* Status hero */
+  .status-hero {
+    border: 3px solid var(--border-primary); border-radius: 12px;
+    padding: 32px 32px; margin-bottom: 22px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 8px;
+    transition: border-color 0.4s ease, background 0.4s ease;
+  }
+  .status-dot {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    margin-bottom: 4px;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(0,0,0,0.15); }
+    50% { opacity: 0.6; box-shadow: 0 0 24px rgba(0,0,0,0.25); }
+  }
+  .status-hero .status-label { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.3px; line-height: 1.1; }
+  .status-hero .status-reason { font-size: 0.95rem; color: var(--secondary-text); max-width: 680px; }
+  .status-hero .status-breakdown {
+    display: flex; gap: 10px; margin-top: 12px;
+    font-size: 0.8rem; color: var(--secondary-text); flex-wrap: wrap;
+    justify-content: center;
+  }
+  .status-hero .status-breakdown .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 12px; border: 1px solid #ddd; font-weight: 600;
+  }
+  .status-hero .status-breakdown .chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .status-hero .status-timestamp { font-size: 0.75rem; color: var(--secondary-text); margin-top: 10px; }
+  .status-hero .status-change {
+    margin-top: 8px; font-size: 0.85rem; color: var(--secondary-text);
+    display: flex; flex-wrap: wrap; gap: 4px 18px;
+  }
+  .status-hero .status-change:empty { display: none; }
+  .status-hero .status-change .arrow { font-weight: 700; font-size: 0.95rem; }
+
+  /* Stat tiles */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; margin-bottom: 34px;
+  }
+  .stat-tile {
+    border: 2px solid var(--border-primary); border-radius: 8px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .stat-tile:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.10); }
+  .stat-tile .stat-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--secondary-text);
+  }
+  .stat-tile .stat-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-tile .stat-value small { font-size: 0.85rem; font-weight: 500; color: var(--secondary-text); }
+  .stat-tile .stat-sub { font-size: 0.72rem; color: var(--secondary-text); }
+  .stat-tile.accent-crit { border-color: var(--crit); }
+  .stat-tile.accent-warn { border-color: var(--warn); }
+  .stat-tile.accent-ok { border-color: var(--ok); }
+
+  @media (max-width: 768px) {
+    .status-hero { padding: 24px 18px; }
+    .status-hero .status-label { font-size: 1.2rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-container { height: 300px; }
+    .chart-container.tall { height: 620px; }
+  }
+
+  /* ===== Water-system analytical shell ===== */
+  :root[data-theme="dark"] canvas { background: transparent; }
+  /* clip, not hidden: hidden makes .container a scroll container, which leaves the sticky
+     panel headings below with nothing to stick against. flow-root keeps the block
+     formatting context that hidden used to provide. */
+  .container { display: flow-root; overflow-x: clip; }
+  .header { margin: clamp(52px, 9vw, 128px) 0 clamp(48px, 8vw, 104px); }
+  .header-kicker { margin-bottom: clamp(18px, 2vw, 28px); }
+  .header h1 {
+    max-width: 1180px;
+    margin: 0;
+    font-size: clamp(3.25rem, 7.6vw, 8.2rem);
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+    text-wrap: balance;
+  }
+  .page-sub {
+    max-width: 900px;
+    margin-top: clamp(24px, 4vw, 48px);
+    color: var(--secondary-text);
+    font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+  }
+  .monitor-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(26px, 4vw, 48px);
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+    color: var(--secondary-text);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .monitor-meta span { padding: 14px 16px 14px 0; }
+  .monitor-meta span + span { padding-left: 16px; border-left: 1px solid var(--accent-light); }
+  .monitor-meta strong { color: var(--primary-text); font-weight: 600; }
+  .signal-readout {
+    display: grid;
+    grid-template-columns: minmax(540px, 1.15fr) minmax(420px, 0.85fr);
+    margin: 0 0 clamp(46px, 7vw, 94px);
+    border-top: 2px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+  }
+  .status-hero {
+    display: grid;
+    grid-template-columns: minmax(170px, 0.42fr) minmax(0, 0.58fr);
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid var(--border-primary);
+    border-radius: 0;
+    text-align: left;
+  }
+  .reservoir-primary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(28px, 4vw, 54px) clamp(20px, 3vw, 42px) clamp(28px, 4vw, 54px) 0;
+    border-right: 1px solid var(--accent-light);
+  }
+  .signal-label,
+  .signal-vintage {
+    color: var(--secondary-text);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .reservoir-count {
+    margin: 16px 0 6px;
+    font-size: clamp(4.6rem, 8vw, 8.5rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.09em;
+    font-variant-numeric: tabular-nums;
+  }
+  .reservoir-primary-status {
+    color: var(--signal);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .signal-vintage { margin-top: 28px; }
+  .status-detail {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(28px, 4vw, 54px);
+  }
+  .status-dot { width: 14px; height: 14px; margin: 0 0 18px; }
+  .status-hero .status-label {
+    font-size: clamp(1.7rem, 3vw, 3.2rem);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+  }
+  .status-hero .status-reason { margin-top: 16px; font-size: 0.84rem; }
+  .status-hero .status-breakdown {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    justify-content: flex-start;
+    margin-top: 22px;
+  }
+  .status-hero .status-breakdown .chip {
+    padding: 3px 8px;
+    border-color: var(--accent-light);
+    border-radius: 0;
+  }
+  .status-hero .status-change { margin-top: 18px; }
+  .status-hero .status-timestamp { margin-top: 12px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+  }
+  .stat-tile {
+    min-height: 130px;
+    justify-content: space-between;
+    padding: clamp(18px, 2.5vw, 30px);
+    border: 0;
+    border-bottom: 1px solid var(--accent-light);
+    border-radius: 0;
+  }
+  .stat-tile:nth-child(odd) { border-right: 1px solid var(--accent-light); }
+  .stat-tile:hover { transform: none; box-shadow: none; }
+  .stat-tile.accent-crit { border-top: 3px solid var(--crit); }
+  .stat-tile.accent-warn { border-top: 3px solid var(--warn); }
+  .stat-tile.accent-ok { border-top: 3px solid var(--ok); }
+  .stat-tile .stat-value {
+    margin-top: 18px;
+    font-size: clamp(1.45rem, 2.5vw, 2.45rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.28fr) minmax(0, 1fr);
+    gap: 0 clamp(28px, 6vw, 96px);
+    min-width: 0;
+    margin: 0;
+    padding: clamp(42px, 7vw, 96px) 0;
+    border: 0;
+    border-top: 1px solid var(--border-primary);
+    border-radius: 0;
+    background: transparent;
+  }
+  .panel:hover { transform: none; box-shadow: none; }
+  .panel h2 {
+    align-self: start;
+    position: sticky;
+    top: 74px;
+    display: block;
+    max-width: 300px;
+    margin: 0;
+    font-size: clamp(1.35rem, 2vw, 2.05rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .panel h2 .panel-note {
+    display: block;
+    width: auto;
+    max-width: 270px;
+    margin-top: 12px;
+    line-height: 1.45;
+  }
+  .panel > :not(h2) { grid-column: 2; min-width: 0; }
+  .panel .chart-container {
+    min-height: 320px;
+    border-top: 1px solid var(--accent-light);
+    padding-top: 18px;
+  }
+  .panel .table-wrap { min-width: 0; }
+  #res-table { min-width: 1040px; }
+  .layer-banner { border-radius: 0; }
+  .explain p { font-size: clamp(0.82rem, 0.95vw, 0.92rem); }
+  .source-note { margin: 0; padding: 22px 0 54px; }
+  .footer {
+    padding: 30px 0 6px;
+    border-top: 1px solid var(--border-primary);
+    color: var(--secondary-text);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  @media (max-width: 1120px) {
+    .signal-readout { grid-template-columns: 1fr; }
+    .status-hero { border-right: 0; border-bottom: 1px solid var(--border-primary); }
+  }
+  @media (max-width: 980px) {
+    .panel { grid-template-columns: 1fr; gap: 24px; }
+    .panel h2 { position: static; max-width: none; }
+    .panel h2 .panel-note { max-width: none; }
+    .panel > :not(h2) { grid-column: 1; }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 0 var(--page-gutter); }
+    .header { margin-top: 42px; }
+    .header h1 { font-size: clamp(2.8rem, 12vw, 4.4rem); }
+    .monitor-meta { grid-template-columns: 1fr; }
+    .monitor-meta span { padding: 11px 0; }
+    .monitor-meta span + span {
+      padding-left: 0;
+      border-top: 1px solid var(--accent-light);
+      border-left: 0;
+    }
+    .status-hero { grid-template-columns: 1fr; }
+    .reservoir-primary {
+      padding-right: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--accent-light);
+    }
+    .status-detail { padding-right: 0; padding-left: 0; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-tile {
+      min-height: 108px;
+      border-right: 0 !important;
+      border-bottom: 1px solid var(--accent-light) !important;
+    }
+    .panel .chart-container { height: 300px; min-height: 300px; }
+    .panel .chart-container.tall { height: 620px; min-height: 620px; }
+  }
+  /* ===== Economy page ===== */
+  .panel .chart-container + .chart-container { margin-top: 28px; }
+  .chg { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .chg.good { color: #1d7a3c; }
+  .chg.bad  { color: #b32020; }
+  .chg.flat { color: var(--secondary-text); }
+  :root[data-theme="dark"] .chg.good { color: #7fd99a; }
+  :root[data-theme="dark"] .chg.bad  { color: #ff9a9a; }
+  .tag {
+    display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid var(--border-primary);
+    font-family: var(--sa-mono, 'Source Code Pro', monospace); font-size: 10px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--secondary-text); vertical-align: 1px;
+  }
+  .st { font-family: var(--sa-mono, 'Source Code Pro', monospace); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .st::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+  .st-live::before { background: var(--ok); }
+  .st-lagging::before { background: var(--warn); }
+  .st-stale::before { background: var(--crit); }
+  #econ-table .block-row th {
+    padding-top: 18px; background: transparent; color: var(--secondary-text);
+    font-family: var(--sa-mono, 'Source Code Pro', monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-align: left;
+  }
+  #econ-table th.num { text-align: right; }
+  .pulse-month { margin: 26px 0 4px; font-size: 1rem; font-weight: 600; }
+  .pulse-month:first-child { margin-top: 8px; }
+  .pulse-month span { font-weight: 400; color: var(--secondary-text); font-size: 0.85rem; margin-left: 6px; }
+  details.pulse-table { margin-top: 28px; }
+  .explain a { color: var(--signal); }
+  details.pulse-table summary { cursor: pointer; color: var(--secondary-text); font-size: 0.85rem; margin-bottom: 10px; }
+  details.pulse-table summary, .table-details > summary { list-style: none; }
+  details.pulse-table summary::-webkit-details-marker, .table-details > summary::-webkit-details-marker { display: none; }
+  details.pulse-table summary::before, .table-details > summary::before {
+    content: "+"; display: inline-block; width: 1.1em; font-family: 'Source Code Pro', monospace; color: var(--signal);
+  }
+  details.pulse-table[open] summary::before, .table-details[open] > summary::before { content: "\2212"; }
+  /* Comparison bars: plain HTML, so labels wrap instead of being cut, and phones put them above. */
+  .pb { margin: 6px 0 4px; font-family: 'Source Code Pro', monospace; font-size: 13px; color: var(--chart-text, var(--secondary-text)); }
+  .pb-row, .pb-axis { display: grid; grid-template-columns: minmax(0, 19rem) 1fr; column-gap: 14px; align-items: center; }
+  .pb-row { padding: 5px 0; }
+  .pb-label { text-align: right; line-height: 1.3; color: var(--primary-text); }
+  .pb-track { position: relative; height: 22px; }
+  .pb-track i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--chart-grid, #333); }
+  .pb-track i.z { background: var(--chart-text, #999); }
+  .pb-bar { position: absolute; top: 3px; height: 16px; }
+  .pb-bar.good { background: var(--signal); } .pb-bar.bad { background: var(--crit); } .pb-bar.flat { background: var(--secondary-text); }
+  .pb-val { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .pb-axis .pb-track { height: 18px; }
+  .pb-axis span { position: absolute; transform: translateX(-50%); font-size: 11px; white-space: nowrap; }
+  .pb-axis span.first { transform: none; } .pb-axis span.last { transform: translateX(-100%); }
+  @media (max-width: 640px) {
+    .pb-row { grid-template-columns: 1fr; padding: 6px 0 2px; }
+    .pb-label { text-align: left; margin-bottom: 3px; }
+    .pb-axis { grid-template-columns: 1fr; }
+    .pb-axis > div:first-child { display: none; }
+  }
+</style>
+<!-- Microsoft Clarity Analytics -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "rdalx1jkyh");
+</script>
+<link rel="stylesheet" href="/assets/dash.css">
+<style>
+  :root[data-theme="dark"] canvas { background: transparent; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) canvas { background: transparent; } }
+  .fc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .fc-table th, .fc-table td { padding: 8px 10px; border-bottom: 1px solid var(--chart-grid); vertical-align: top; text-align: left; }
+  .fc-table th.num, .fc-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .fc-table thead th { font-weight: 600; color: var(--secondary-text); }
+  .fc-table tbody th { font-weight: 600; }
+  .fc-table tbody th a { color: var(--primary-text); }
+  .fc-m, .fc-sub { display: block; font-size: 0.75rem; color: var(--secondary-text); }
+  .fc-v { display: block; font-weight: 600; font-size: 0.95rem; }
+  .monitor-meta a { color: var(--signal); }
+  .fc-row td { color: var(--secondary-text); }
+  .fc-row td.num:nth-child(3) { color: var(--primary-text); }
+</style>
+</head>
+<body>
+<button class="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+  <span>Top</span>
+  <span class="top-arrow" aria-hidden="true">&#8593;</span>
+</button>
+<header class="sa-chrome">
+  <a class="sa-chip" href="/" aria-label="SENS ADVISOR, home">SENS ADVISOR</a>
+  <div class="sa-chrome-r">
+    <button class="sa-menu-btn" type="button" aria-expanded="false" aria-controls="sa-menu">Menu</button>
+    <button class="sa-icon-btn sa-theme" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </div>
+</header>
+<nav id="sa-menu" class="sa-menu" aria-label="Dashboards" hidden>
+<div class="sa-menu-body">
+<a class="sa-menu-home" href="/">&larr; Main site</a>
+<p class="sa-menu-h">Live data</p>
+<ol class="sa-menu-main"><li><a href="/outages/"><span>01</span>PR Outage Status</a></li><li><a href="/generation/"><span>02</span>PR Generation Status</a></li><li><a href="/reservoirs/"><span>03</span>PR Reservoir Levels</a></li><li><a href="/rentals/"><span>04</span>San Juan Rentals</a></li><li><a href="/pr-lmci/"><span>05</span>PR Labor Market Readings</a></li><li><a href="/economy/"><span>06</span>PR Economy Monitor</a></li><li><a href="/forecasts/" aria-current="page"><span>07</span>PR Indicator Forecasts</a></li><li><a href="/sp500-erp/"><span>08</span>S&amp;P 500 Equity Risk Premium</a></li></ol>
+<p class="sa-menu-h">Notes</p>
+<ol class="sa-menu-main"><li><a href="/notes/"><span>09</span>Applied AI Notes</a></li><li><a href="/market-notes/"><span>10</span>Market Notes</a></li></ol>
+<a class="sa-menu-mail" href="mailto:consult@sensadvisor.com">consult@sensadvisor.com</a>
+</div>
+</nav>
+
+<nav class="analytics-index" aria-label="Dashboard sections">
+  <div class="analytics-index-inner">
+    <span class="analytics-index-label">PR forecasts</span>
+    <a href="#glance">At a glance</a>
+    <a href="#activity">Activity</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#prices">Prices</a>
+    <a href="#consumer">Consumer</a>
+    <a href="#construction">Construction</a>
+    <a href="#stress">Stress</a>
+    <a href="#method">Method</a>
+  </div>
+</nav>
+<script src="/assets/dash.js" defer></script>
+<div class="container">
+  <header class="header">
+    <span class="header-kicker">Analytics / Forecasts</span>
+    <h1>Puerto Rico Indicator Forecasts</h1>
+    <p class="page-sub">Forecasts for eight Puerto Rico monthly indicators, with 80% ranges where tested. These are our estimates, not official figures.</p>
+    <div class="monitor-meta">
+      <span><strong>Last updated</strong> <time id="meta-updated">&mdash;</time><br><strong>Latest forecasts</strong> <time id="meta-issued">&mdash;</time></span>
+      <span><strong>Refresh</strong><br>Checked weekly; forecasts update after we collect a new complete month</span>
+      <span><strong>Sources</strong><br>Official data, including series also shown in the <a href="/economy/">Economy Monitor</a></span>
+    </div>
+  </header>
+
+  <span class="nav-anchor" id="glance"></span>
+  <div class="panel">
+    <h2>At a glance <span class="panel-note">Latest month used and our forecasts &middot; change from the same month a year earlier</span></h2>
+    <div class="explain">
+      <p><b>Estimate</b>: the month had ended when this page was last updated, but its figure was not in the data we used. <b>Forecast</b>: the month had not yet ended when this page was last updated. <b>&plusmn;</b>: in 8 of 10 past tests, the miss was within it. <b>Basis</b>: <i>Tested edge</i> beat each simple rule in past tests for that month; <i>Projection</i> was picked from those tests but not shown to beat every simple rule; <i>Simple rule</i>: no model was shown to beat every simple rule, so the best rule is shown.</p>
+    </div>
+    <div class="table-wrap">
+      <table id="glance-table" class="fc-table">
+        <thead>
+          <tr>
+            <th scope="col">Indicator</th>
+            <th scope="col" class="num">Latest month used</th>
+            <th scope="col" class="num">First forecast month</th>
+            <th scope="col" class="num" id="glance-last-h">Furthest ahead</th>
+            <th scope="col">Basis</th>
+          </tr>
+        </thead>
+        <tbody><tr><td colspan="5" class="no-data">Loading&hellip;</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="series-panels"></div>
+
+  <span class="nav-anchor" id="method"></span>
+  <div class="panel">
+    <details class="table-details" id="method-details">
+      <summary>How the forecasts are made</summary>
+    <div class="explain">
+      <p><b>How we chose the models for the at-a-glance table.</b> For each indicator we tested several models and simple rules on past data (tests 2017&ndash;2026, Covid months excluded). For payroll jobs and hourly earnings, we used the figures available on each historical release date. For unemployment claims, we used revised figures and the dates the weekly figures first appeared in ALFRED. For the other five indicators, we used the latest histories available for the study and assumed a publication delay of two months for vehicle sales and one month for the others. The one used here was picked for its small misses one month ahead, and it stays fixed until the next review; it is not re-picked each month.</p>
+      <p><b>Labels in the at-a-glance table.</b> <i>Tested edge</i>: for this month, beat each simple rule in those tests (a single test, not corrected for the many others we ran); the model may have seen this data while it was being built, and its live record is still pending. <i>Projection</i>: the model chosen for this indicator from those tests, not shown to beat all the simple rules. <i>Simple rule</i>: no model was shown to beat all the simple rules, so we show the rule.</p>
+      <p><b>The 80% range.</b> Built from the misses in those tests, separately for each step ahead. It describes past accuracy; it is not a guarantee about the next month. Where it is a percentage, the miss is measured against the actual figure, so the range reaches further above the forecast than below it.</p>
+      <p><b>Pretrained models.</b> Chronos and TimesFM are pretrained forecasting models; we run them unchanged, without retraining them on these series.</p>
+      <p><b>Forecasts are never rewritten.</b> Each forecast is kept as issued, with its model version. We score it against the earliest figure we collected for that month; if we collected it late, that figure may already include revisions. Corrections are recorded separately, and a later revision never changes a forecast already issued.</p>
+      <p id="seasonal-note"><b>Seasonal adjustment.</b> DDEC publishes a seasonally adjusted Economic Activity Index; the other seven indicators are not adjusted. So we compare every indicator, the index included, with the same month a year earlier, which sets aside the usual seasonal pattern. Inflation is already reported as a change from a year earlier.</p>
+    </div>
+    </details>
+  </div>
+
+  <div class="source-note">
+    <p><b>Data sources:</b> BLS (payroll jobs, hourly earnings), US Department of Labor (initial unemployment claims, ETA-539), Puerto Rico Department of Labor and Human Resources (consumer prices), Puerto Rico Planning Board (cement sales, bankruptcy filings), DDEC (Economic Activity Index, new vehicle sales). Gathered by SENS ADVISOR's data pipeline. Models: Chronos (Amazon), TimesFM (Google) and standard statistical methods. Not affiliated with any of these agencies or companies.</p>
+  </div>
+
+  <footer class="footer">
+    <p class="footer-built">Built by SENS ADVISOR. <a href="/#contact">Discuss a business challenge &rarr;</a></p>
+    <p>&copy; <span id="copyright-year">2026</span> Sens ABI LLC. All rights reserved. | Standard W9/1099 Process for US Clients</p>
+  </footer>
+</div>
+<script>document.getElementById('copyright-year').textContent=new Date().getFullYear();</script>
+<script>
+  (function () {
+    var d = document.getElementById("method-details");
+    if (!d) return;
+    function openIfTarget() { if (location.hash === "#method") d.open = true; }
+    document.querySelectorAll('a[href="#method"]').forEach(function (a) { a.addEventListener("click", function () { d.open = true; }); });
+    window.addEventListener("hashchange", openIfTarget);
+    openIfTarget();
+  })();
+</script>
+<script src="/assets/vendor/chart-4.5.1.umd.js"></script>
+<script>
+  // Data: forecasts/data.json, written by pr-forecasts from its forecast log and pushed here.
+  const DATA_URL = "data.json";
+  const chartFont = { family: "'Source Code Pro', monospace" };
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g,
+    c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isNum = (v) => typeof v === "number" && isFinite(v);
+  const fmt = (n, d = 0) => isNum(n) ? n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+  const signed = (n, d = 1) => !isNum(n) ? "—" : (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n), d);
+  const monthLabel = (ym) => { const [y, m] = String(ym).split("-"); return MONTHS[+m - 1] + " " + y; };
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  const BLOCK_ID = { "Activity": "activity", "Jobs": "jobs", "Prices": "prices", "Consumer": "consumer",
+    "Construction": "construction", "Financial stress": "stress" };
+  const pretrained = ", a pretrained model that may have seen this series in training, which can flatter its test results";
+  const MODEL_SHORT = {
+    sarima: "a seasonal ARIMA model",
+    chronos2: "Chronos (Amazon)" + pretrained,
+    chronos3_small: "Chronos (Amazon)" + pretrained,
+    timesfm3: "TimesFM (Google)" + pretrained,
+    drift: "the rule &ldquo;keep the past year's average monthly change going&rdquo;",
+    last_value: "the rule &ldquo;hold the last published value&rdquo;",
+  };
+  const SHORT = l => l.startsWith("Tested edge") ? "Tested edge" : l.startsWith("Simple rule") ? "Simple rule" : "Projection";
+  const kindText = m => m.kind === "estimate" ? "Estimate" : "Forecast";
+  const hasRange = m => isNum(m.lo80) && isNum(m.hi80);
+  const dateText = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  // Value text in the series' own unit; inflation carries a % sign.
+  const val = (s, v) => s.key === "cpi" ? fmt(v, s.digits) + "%" : (s.key === "ahe" ? "$" : "") + fmt(v, s.digits);
+  const yoyText = (s, r) => s.key === "cpi" ? "" : isNum(r.yoy) ? signed(r.yoy, 1) + "%" : "—";
+  const pmText = (s, m) => s.range_unit === "pct" ? "±" + fmt(m.pm, 1) + "%"
+    : s.range_unit === "pp" ? "±" + fmt(m.pm, 2) + " pts" : "±" + fmt(m.pm, 1) + "K";
+
+  let DATA = null;
+
+  function cell(s, r, withRange) {
+    const y = yoyText(s, r);
+    return `<span class="fc-v">${esc(val(s, r.point ?? r.value))}</span>` +
+      (y ? `<span class="fc-sub">${esc(y)} vs a year earlier</span>` : "") +
+      (withRange ? `<span class="fc-sub">${hasRange(r) ? esc(pmText(s, r)) + " &middot; " : ""}${kindText(r)}</span>` : "");
+  }
+
+  function renderGlance() {
+    const last = DATA.series[0].months.at(-1).target;
+    document.getElementById("glance-last-h").textContent = monthLabel(last);
+    document.querySelector("#glance-table tbody").innerHTML = DATA.series.map(s => {
+      const h = s.history.at(-1), n = s.months[0], f = s.months.at(-1);
+      return `<tr><th scope="row"><a href="#s-${esc(s.key)}">${esc(s.title)}</a></th>` +
+        `<td class="num"><span class="fc-m">${esc(monthLabel(h.month))}</span>${cell(s, h, false)}</td>` +
+        `<td class="num"><span class="fc-m">${esc(monthLabel(n.target))}</span>${cell(s, n, true)}</td>` +
+        `<td class="num">${f.target === last ? "" : `<span class="fc-m">${esc(monthLabel(f.target))}</span>`}${cell(s, f, true)}</td>` +
+        `<td><span class="tag">${esc(SHORT(n.label))}</span>${SHORT(f.label) !== SHORT(n.label) ? ` <span class="tag">${esc(SHORT(f.label))}</span>` : ""}</td></tr>`;
+    }).join("");
+  }
+
+  function basisText(months) {
+    const spans = [];
+    for (const m of months) {
+      const label = SHORT(m.label);
+      if (spans.at(-1)?.label === label) spans.at(-1).end = m.target;
+      else spans.push({ label, start: m.target, end: m.target });
+    }
+    return spans.map(({label, start, end}) => {
+      const when = monthLabel(start) + (end === start ? "" : "–" + monthLabel(end));
+      return `<b>${label}</b> (${esc(when)})` + (label === "Tested edge" ? " (one test; live record pending)" : "");
+    }).join("; ");
+  }
+
+  function rangeText(s) {
+    const ranged = s.months.filter(hasRange);
+    if (!ranged.length) return "";
+    const ends = ranged.length === 1 ? ranged : [ranged[0], ranged.at(-1)];
+    return " 80% range: " + ends.map(m => pmText(s, m) + " for " + monthLabel(m.target)).join(", ") + ".";
+  }
+
+  function renderPanels() {
+    let block = null, html = "";
+    DATA.series.forEach(s => {
+      if (s.block !== block) { block = s.block; html += `<span class="nav-anchor" id="${BLOCK_ID[block]}"></span>`; }
+      const fl = s.months.at(-1);
+      const rows = s.history.slice(-12).map(h => `<tr><td>${esc(monthLabel(h.month))}</td><td>Published</td>` +
+          `<td class="num">${esc(val(s, h.value))}</td><td class="num">—</td>${s.key === "cpi" ? "" : `<td class="num">${esc(yoyText(s, h) || "—")}</td>`}</tr>`).join("") +
+        s.months.map(m => `<tr class="fc-row"><td>${esc(monthLabel(m.target))}</td><td>${kindText(m)}</td>` +
+          `<td class="num">${esc(val(s, m.point))}</td><td class="num">${hasRange(m) ? esc(val(s, m.lo80)) + " – " + esc(val(s, m.hi80)) : "—"}</td>` +
+          (s.key === "cpi" ? "" : `<td class="num">${esc(yoyText(s, m) || "—")}</td>`) + `</tr>`).join("");
+      html += `<span class="nav-anchor" id="s-${esc(s.key)}"></span><div class="panel">` +
+        `<h2>${esc(s.title)} <span class="panel-note">${esc(s.unit)} &middot; latest month used: ${esc(monthLabel(s.data_through))}</span></h2>` +
+        `<div class="explain"><p>Basis: ${basisText(s.months)}. Made with ${MODEL_SHORT[s.model] || esc(s.model)}.` +
+        (s.key === "payroll" ? " Tested against BLS's first releases; another model did better on revised figures." : "") +
+        `${esc(rangeText(s))}</p>` +
+        (s.components && !s.components.months.some(hasRange) ? "<p>The components line has no 80% range.</p>" : "") + `</div>` +
+        `<div class="chart-container"><canvas id="c-${esc(s.key)}" role="img" aria-label="Line chart: ${esc(s.title)}, published values for the last ${s.history.slice(-24).length} months and our forecast through ${esc(monthLabel(fl.target))}${rangeCoverage(s)}"></canvas></div>` +
+        `<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table class="fc-table">` +
+        `<thead><tr><th scope="col">Month</th><th scope="col">Kind</th><th scope="col" class="num">${s.key === "cpi" ? "Inflation" : "Value"}</th>` +
+        `<th scope="col" class="num">80% range</th>${s.key === "cpi" ? "" : `<th scope="col" class="num">vs a year earlier</th>`}</tr></thead>` +
+        `<tbody>${rows}</tbody></table></div></details></div>`;
+    });
+    document.getElementById("series-panels").innerHTML = html;
+  }
+
+  function rangeCoverage(line) {
+    if (!line.months.some(hasRange)) return " without a range.";
+    return line.months.every(hasRange) ? " with an 80% range." : " with an 80% range for some months.";
+  }
+
+  function coverage(eai) {
+    const describe = (line, name) => {
+      const end = new Date(line.months.at(-1).target + "-01T12:00:00")
+        .toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      return `The forecast from ${name}, issued ${dateText(line.issued)}, runs through ${end}${rangeCoverage(line)}`;
+    };
+    return describe(eai, "the index") + " " + describe(eai.components, "components");
+  }
+
+  function renderComparison(eai) {
+    if (!eai?.components) return;
+    const months = eai.components.months;
+    const index = new Map(eai.months.map(m => [m.target, m.point]));
+    const windowLabel = monthLabel(months[0].target) + " – " + monthLabel(months.at(-1).target);
+    const columns = { payroll: "Payroll jobs", electricity: "Electricity generation",
+      gasoline: "Gasoline consumption", cement: "Cement sales" };
+    const rows = months.map(m => `<tr><th scope="row">${esc(monthLabel(m.target))}</th>
+      <td class="num" data-label="From the index">${fmt(index.get(m.target), 3)}</td>
+      <td class="num" data-label="From components">${fmt(m.point, 3)}</td>
+      ${Object.entries(columns).map(([k, name]) =>
+        `<td class="num" data-label="${name}">${signed(m.contributions[k], 4)}</td>`).join("")}</tr>`).join("");
+    const canvas = document.getElementById("c-eai");
+    canvas.setAttribute("aria-label", `Economic Activity Index, ${eai.history.slice(-24).length} published months. ${coverage(eai)}`);
+    canvas.closest(".panel").insertAdjacentHTML("beforeend", `
+      <details id="eai-comparison" class="pulse-table">
+        <summary>Show each component's contribution</summary>
+        <div class="explain"><p>${esc(windowLabel)}</p></div>
+        <style>
+          #eai-comparison .table-wrap { container-type: inline-size; }
+          @container (width < 740px) {
+            #eai-comparison table, #eai-comparison tbody { display: block; min-width: 0; }
+            #eai-comparison thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+            #eai-comparison tbody tr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+              border-top: 1px solid var(--chart-grid); padding: 12px 0; row-gap: 10px; }
+            #eai-comparison tbody :is(th, td) { padding: 0 3px; border: 0; align-self: end;
+              grid-column: span 4; white-space: normal; }
+            #eai-comparison tbody td:nth-child(n+4) { grid-column: span 3; }
+            #eai-comparison tbody td::before { content: attr(data-label); display: block; font-size: 11px;
+              line-height: 1.25; color: var(--secondary-text); margin-bottom: 3px; overflow-wrap: anywhere; }
+            #eai-comparison .table-wrap::before { content: "Change from previous month, by component (index points)";
+              display: block; margin-bottom: 10px; font-size: 13px; color: var(--secondary-text); }
+          }
+        </style>
+        <div class="table-wrap" style="margin: 20px 0">
+          <table class="fc-table" aria-label="Projected index levels and monthly contribution of each component in index points">
+            <thead>
+              <tr><th rowspan="2" scope="col">Month</th>
+                <th rowspan="2" scope="col" class="num">From the index</th>
+                <th rowspan="2" scope="col" class="num">From components</th>
+                <th colspan="4" scope="colgroup" class="num">Change from previous month, by component (index points)</th></tr>
+              <tr>${Object.values(columns).map(name => `<th scope="col" class="num">${name}</th>`).join("")}</tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </details>
+      <div class="explain">
+        <p>Both lines use TimesFM 3: one projects the index, the other its four components, combined with weights we estimated from DDEC's figures (DDEC does not publish them). Neither has yet proven more accurate.</p>
+      </div>`);
+  }
+
+  function rgba(hex, a) {
+    const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  }
+
+  function seriesChart(s) {
+    const el = document.getElementById("c-" + s.key);
+    if (!el) return;
+    const H = s.history.slice(-24);
+    // Match by target, even if one method was skipped at the latest release.
+    const parts = s.components;
+    const direct = new Map(s.months.map(m => [m.target, m]));
+    const combined = new Map((parts?.months || []).map(m => [m.target, m]));
+    const labels = [...new Set([...H.map(h => h.month), ...direct.keys(), ...combined.keys()])].sort();
+    const history = new Map(H.map(h => [h.month, h.value]));
+    const line = field => labels.map(t => t === s.data_through ? H.at(-1).value : direct.get(t)?.[field] ?? null);
+    const sig = css("--signal") || "#008f43";
+    const fcc = css("--secondary-text") || "#666";
+    const published = { label: "Published", data: labels.map(t => history.get(t) ?? null),
+      borderColor: sig, backgroundColor: sig, borderWidth: 2.5, tension: 0.15 };
+    const projections = [
+      { label: "lo", data: line("lo80"),
+        borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: false },
+      { label: "80% range", data: line("hi80"),
+        borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, backgroundColor: rgba(fcc, 0.16), fill: "-1" },
+      { label: parts ? "Projected from the index" : "Forecast", data: line("point"),
+        // grey, not the series colour: on the Economy page a same-colour dashed line is the 12-month average
+        borderColor: fcc, backgroundColor: fcc, borderWidth: 2, borderDash: [6, 5] },
+    ];
+    if (parts) {
+      projections.push({
+        label: "Projected from its four components", data: labels.map(t =>
+          t === parts.data_through ? parts.start_index : combined.get(t)?.point ?? null),
+        borderColor: css("--primary-text"), backgroundColor: css("--primary-text"), borderWidth: 2
+      });
+    }
+    const ds = [published, ...projections].map(d => Object.assign({ pointRadius: 0, pointHoverRadius: 4, tension: 0 }, d));
+    const yfmt = v => s.key === "cpi" ? fmt(v, Number.isInteger(v) ? 0 : 1) + "%" : (s.key === "ahe" ? "$" + fmt(v, 2) : fmt(v, 0));
+    Chart.getChart(el)?.destroy();
+    new Chart(el, {
+      type: "line",
+      data: { labels, datasets: ds },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "bottom", labels: { usePointStyle: true, pointStyleWidth: 18, boxHeight: 8, color: css("--chart-text"), font: chartFont,
+            filter: it => it.text !== "lo" && (it.text !== "80% range" || s.months.some(hasRange)),
+            generateLabels: ch => Chart.defaults.plugins.legend.labels.generateLabels(ch).map(l =>
+              l.text === "80% range" ? Object.assign(l, { pointStyle: "rect", fillStyle: rgba(fcc, 0.4), lineWidth: 0 })
+                : Object.assign(l, { pointStyle: "line", lineWidth: 2,
+                    lineDash: parts ? ds[l.datasetIndex].borderDash : l.lineDash })) } },
+          tooltip: {
+            filter: it => {
+              const t = labels[it.dataIndex];
+              if (it.datasetIndex === 0) return history.has(t);
+              if (it.datasetIndex === 4) return combined.has(t);
+              return it.datasetIndex !== 1 && direct.has(t);
+            },
+            callbacks: {
+              title: items => {
+                const t = labels[items[0].dataIndex], m = direct.get(t) || combined.get(t);
+                return monthLabel(t) + (m && !history.has(t) ? " · " + kindText(m) : "");
+              },
+              label: ctx => {
+                if (ctx.datasetIndex === 0) return " Published: " + val(s, ctx.parsed.y);
+                const m = direct.get(labels[ctx.dataIndex]);
+                if (parts && ctx.datasetIndex >= 3) {
+                  const label = " " + ctx.dataset.label + ":";
+                  const yoy = ctx.datasetIndex === 3 ? yoyText(s, m) : "";
+                  const value = fmt(ctx.parsed.y, 4) + (yoy ? " (" + yoy + " vs a year earlier)" : "");
+                  return window.matchMedia("(max-width: 680px)").matches ? [label, value] : label + " " + value;
+                }
+                if (ctx.datasetIndex === 3) return " " + kindText(m) + ": " + val(s, m.point) + (yoyText(s, m) ? " (" + yoyText(s, m) + " vs a year earlier)" : "");
+                return " 80% range: " + val(s, m.lo80) + " – " + val(s, m.hi80);
+              },
+            },
+          },
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0, color: css("--chart-text"),
+            callback(v) { const l = this.getLabelForValue(v); return l.endsWith("-01") ? l.slice(0, 4) : ""; } } },
+          y: { grid: { color: css("--chart-grid") }, ticks: { color: css("--chart-text"), callback: yfmt } },
+        },
+      },
+    });
+  }
+
+  function drawCharts() {
+    Chart.defaults.font.family = chartFont.family;
+    Chart.defaults.color = css("--chart-text") || "#333";
+    DATA.series.forEach(seriesChart);
+  }
+  function validData(data) {
+    const keys = ["eai", "payroll", "ahe", "claims", "cpi", "vehicles", "cement", "bankr"];
+    const month = v => typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+    const date = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+      Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
+    const text = v => typeof v === "string" && v.trim().length > 0;
+    const rows = a => Array.isArray(a) && a.length > 0;
+    const change = r => r.yoy === null || isNum(r.yoy);
+    const line = s => date(s?.issued) && month(s.data_through) && rows(s.months) &&
+      s.months.every(m => month(m?.target) && isNum(m.point) && text(m.label) &&
+        ["estimate", "projection"].includes(m.kind));
+    return date(data?.exported) && Array.isArray(data.series) && data.series.length === keys.length &&
+      data.series.every((s, i) => s?.key === keys[i] && line(s) && text(s.title) && text(s.unit) &&
+        Object.hasOwn(BLOCK_ID, s.block) && text(s.model) && Number.isInteger(s.digits) &&
+        ["pct", "pp", "level"].includes(s.range_unit) && rows(s.history) &&
+        s.history.every(h => month(h?.month) && isNum(h.value) && change(h)) &&
+        s.months.every(m => change(m) && ((hasRange(m) && isNum(m.pm)) ||
+          (m.lo80 === null && m.hi80 === null && m.pm === null))) &&
+        (s.components === undefined || (s.key === "eai" && line(s.components) && isNum(s.components.start_index) &&
+          s.components.months.every(m => ["payroll", "electricity", "gasoline", "cement"].every(
+            k => isNum(m.contributions?.[k]))))));
+  }
+
+  function showError() {
+    DATA = null;
+    document.getElementById("meta-updated").textContent = "—";
+    document.getElementById("meta-issued").textContent = "—";
+    document.getElementById("glance-last-h").textContent = "Furthest ahead";
+    document.getElementById("series-panels").replaceChildren();
+    document.querySelector("#glance-table tbody").innerHTML = '<tr><td colspan="5" class="no-data" role="alert">The forecasts could not be loaded. Try again shortly.</td></tr>';
+  }
+
+  window.refreshAnalyticsTheme = function () {
+    if (!DATA) return;
+    try { drawCharts(); } catch { showError(); }
+  };
+
+  async function init() {
+    try {
+      const r = await fetch(DATA_URL, { cache: "no-cache" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (!validData(data)) throw new Error("Invalid forecast data");
+      DATA = data;
+      const latest = DATA.series.flatMap(s => s.components ? [s.issued, s.components.issued] : [s.issued]).sort().at(-1);
+      document.getElementById("meta-updated").textContent = dateText(DATA.exported);
+      document.getElementById("meta-issued").textContent = dateText(latest);
+      renderGlance();
+      renderPanels();
+      renderComparison(DATA.series.find(s => s.key === "eai"));
+      drawCharts();
+    } catch {
+      showError();
+    }
+  }
+  init();
+</script>
+<script>
+  // Scroll-progress back-to-top control.
+  (function () {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var backToTop = document.querySelector('.back-to-top');
+    var topControlFrame = 0;
+
+    function syncBackToTop() {
+      topControlFrame = 0;
+      if (!backToTop) return;
+      var scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      var revealAt = Math.max(420, window.innerHeight * 0.8);
+      var visible = window.scrollY > revealAt;
+      backToTop.style.setProperty('--top-progress', (progress * 360).toFixed(1) + 'deg');
+      backToTop.classList.toggle('is-visible', visible);
+      backToTop.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      backToTop.tabIndex = visible ? 0 : -1;
+    }
+
+    function queueTopControlSync() {
+      if (!topControlFrame) { topControlFrame = window.requestAnimationFrame(syncBackToTop); }
+    }
+
+    if (backToTop) {
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+      syncBackToTop();
+      window.addEventListener('scroll', queueTopControlSync, { passive: true });
+      window.addEventListener('resize', queueTopControlSync, { passive: true });
+    }
+  })();
+</script>
+</body>
+</html>
