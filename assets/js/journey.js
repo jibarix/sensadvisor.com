@@ -1,6 +1,8 @@
 // Trial (2026-09-30): v2's work / education chart. Each row's bar is placed
 // on a year axis from its data-from / data-to; selecting a row (or hovering
-// it, with a mouse) shows its detail below the chart.
+// it, with a mouse) shows its detail below the chart, on pages that have a
+// .j-detail panel. The home page has none since 2026-12-13: there the rows
+// only shade on hover (CSS) and nothing is selected.
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -35,11 +37,11 @@ export function startJourney() {
         detail.replaceChildren(meta, h, ul);
     };
     const hover = matchMedia('(hover: hover)');
-    for (const r of rows) {
+    if (detail) for (const r of rows) {
         r.addEventListener('click', () => show(r));
         r.addEventListener('pointerenter', () => { if (hover.matches) show(r); });
     }
-    show(rows[0]);
+    if (detail) show(rows[0]);
     root.classList.add('live');
 
     // The bars draw across once the chart is in view.

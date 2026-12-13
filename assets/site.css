@@ -519,3 +519,23 @@ details[open] .pm { transform: rotate(45deg); }
     .loader { display: none; }
     *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+/* Home redesign 2026-12-13: hero buttons, Selected writing list, short service cards, phone gap. */
+.svc-short .svc{grid-row:span 3}   /* no list, so three rows, not four */
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin:22px 0 0}
+.hero-cta{display:inline-block;padding:14px 20px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font-size:13px}
+.hero-cta:hover{background:var(--fg);color:var(--bg)}
+.hero-link{font-size:13px;color:var(--fg);opacity:.75}
+.hero-link:hover{opacity:1}
+.writing-head{margin-top:56px}
+.writing{max-width:calc(50% - var(--gutter));list-style:none;margin:14px 0 0;padding:0;border-bottom:1px solid var(--line)}
+.writing a{display:grid;grid-template-columns:110px 1fr;column-gap:12px;row-gap:4px;padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.writing time,.writing span{font-size:11px;color:var(--dim)}
+.writing b{font-weight:400;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.writing span{grid-column:2}
+.writing a:hover b{text-decoration:underline;text-underline-offset:3px}
+.writing-all{display:flex;gap:28px;margin-top:16px;font-size:11px}
+.writing-all a{color:var(--fg)}
+@media (max-width:900px){
+    .writing{max-width:none}.writing a{grid-template-columns:1fr}.writing span{grid-column:1}.writing-all{flex-direction:column;gap:10px}
+    #services{padding-bottom:0}   /* Services and About share a background */
+}

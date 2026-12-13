@@ -17,11 +17,11 @@ html.about-list .journey { display: none; }
 .j-row {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px;
     width: 100%; padding: 12px 10px 12px 12px; border: 0; border-bottom: 1px solid var(--line);
-    background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer;
+    background: none; color: var(--fg); font: inherit; text-align: left;
     transition: background-color .25s, box-shadow .25s;
 }
 .j-row:hover { background: var(--card); }
-.j-row.sel { background: var(--card); box-shadow: inset 3px 0 0 var(--accent); }
+.j-row.sel { background: var(--card); }   /* only on pages with a .j-detail panel */
 .j-txt b { font-weight: 400; font-size: 17px; margin-right: 6px; }
 .j-txt em { font-style: normal; font-size: 11px; color: var(--dim); }
 .j-yr { color: var(--accent); }
@@ -48,7 +48,6 @@ html.about-list .journey { display: none; }
 
 /* Without the script the rows still read as a list. */
 .journey:not(.live) :is(.j-lane, .j-axis, .j-detail) { display: none; }
-.journey:not(.live) .j-row { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .j-bar { transition: none; } }
 
 @media (max-width: 900px) {
