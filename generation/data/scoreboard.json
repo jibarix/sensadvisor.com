@@ -1,152 +1,145 @@
 {
-  "generated_at": "2026-12-12T06:36:46.341843+00:00",
-  "data_vintage": "2026-12-12T02:30:03.524000-04:00",
-  "window_start": "2026-11-07",
-  "score_start": "2026-11-09",
-  "score_end": "2026-12-11",
+  "generated_at": "2026-12-13T05:16:07.770605+00:00",
+  "data_vintage": "2026-12-13T01:10:01.530000-04:00",
+  "window_start": "2026-11-08",
+  "score_start": "2026-11-10",
+  "score_end": "2026-12-12",
   "n_scored_days": 33,
   "model_version": "step1-v2-fourier3-weekend-shapeonly",
   "horizon": "1-hour-ahead",
   "evaluation": "rolling-origin backtest (causal, reconstructed; not a prospective archive)",
   "methodology": "identical matched pairs; expanding-window pure-shape drift, no weather (no leakage)",
-  "n_pairs": 4724,
+  "n_pairs": 4715,
   "scores": {
     "genera": {
-      "mae_mw": 75.8,
-      "mape_pct": 3.46
+      "mae_mw": 76.9,
+      "mape_pct": 3.52
     },
     "persistence": {
-      "mae_mw": 72.6,
-      "mape_pct": 3.3
+      "mae_mw": 72.2,
+      "mape_pct": 3.29
     },
     "sensadvisor": {
-      "mae_mw": 34.1,
-      "mape_pct": 1.57,
-      "beats_genera_pct": 73.5
+      "mae_mw": 33.0,
+      "mape_pct": 1.52,
+      "beats_genera_pct": 74.5
     },
-    "n_pairs": 4724,
+    "n_pairs": 4715,
     "days": {
       "n_scored_days": 33,
-      "score_start": "2026-11-09",
-      "score_end": "2026-12-11",
+      "score_start": "2026-11-10",
+      "score_end": "2026-12-12",
       "sensadvisor_lower_days": 32,
       "daily": [
         {
-          "date": "2026-11-09",
-          "n_pairs": 144,
-          "sensadvisor_mape": 2.15,
-          "genera_mape": 2.4,
-          "persistence_mape": 3.75
-        },
-        {
           "date": "2026-11-10",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.9,
+          "sensadvisor_mape": 1.84,
           "genera_mape": 2.95,
           "persistence_mape": 3.24
         },
         {
           "date": "2026-11-11",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.88,
+          "sensadvisor_mape": 1.76,
           "genera_mape": 3.41,
           "persistence_mape": 3.45
         },
         {
           "date": "2026-11-12",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.28,
+          "sensadvisor_mape": 1.21,
           "genera_mape": 2.8,
           "persistence_mape": 2.81
         },
         {
           "date": "2026-11-13",
           "n_pairs": 144,
-          "sensadvisor_mape": 2.02,
+          "sensadvisor_mape": 1.95,
           "genera_mape": 2.86,
           "persistence_mape": 3.26
         },
         {
           "date": "2026-11-14",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.3,
+          "sensadvisor_mape": 1.24,
           "genera_mape": 4.34,
           "persistence_mape": 2.89
         },
         {
           "date": "2026-11-15",
           "n_pairs": 144,
-          "sensadvisor_mape": 2.0,
+          "sensadvisor_mape": 1.89,
           "genera_mape": 3.41,
           "persistence_mape": 3.94
         },
         {
           "date": "2026-11-16",
           "n_pairs": 142,
-          "sensadvisor_mape": 1.28,
+          "sensadvisor_mape": 1.31,
           "genera_mape": 3.57,
           "persistence_mape": 3.25
         },
         {
           "date": "2026-11-17",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.33,
+          "sensadvisor_mape": 1.32,
           "genera_mape": 2.27,
           "persistence_mape": 3.03
         },
         {
           "date": "2026-11-18",
           "n_pairs": 142,
-          "sensadvisor_mape": 1.22,
+          "sensadvisor_mape": 1.24,
           "genera_mape": 3.24,
           "persistence_mape": 3.3
         },
         {
           "date": "2026-11-19",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.34,
+          "sensadvisor_mape": 1.35,
           "genera_mape": 4.0,
           "persistence_mape": 3.21
         },
         {
           "date": "2026-11-20",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.53,
+          "sensadvisor_mape": 1.49,
           "genera_mape": 4.8,
           "persistence_mape": 2.84
         },
         {
           "date": "2026-11-21",
           "n_pairs": 144,
-          "sensadvisor_mape": 2.02,
+          "sensadvisor_mape": 2.1,
           "genera_mape": 5.99,
           "persistence_mape": 2.42
         },
         {
           "date": "2026-11-22",
           "n_pairs": 144,
-          "sensadvisor_mape": 2.5,
+          "sensadvisor_mape": 2.51,
           "genera_mape": 6.85,
           "persistence_mape": 2.68
         },
         {
           "date": "2026-11-23",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.53,
+          "sensadvisor_mape": 1.55,
           "genera_mape": 3.69,
           "persistence_mape": 3.53
         },
         {
           "date": "2026-11-24",
           "n_pairs": 142,
-          "sensadvisor_mape": 1.19,
+          "sensadvisor_mape": 1.17,
           "genera_mape": 2.15,
           "persistence_mape": 3.06
         },
         {
           "date": "2026-11-25",
           "n_pairs": 142,
-          "sensadvisor_mape": 1.71,
+          "sensadvisor_mape": 1.65,
           "genera_mape": 3.66,
           "persistence_mape": 3.77
         },
@@ -160,42 +153,42 @@
         {
           "date": "2026-11-27",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.13,
+          "sensadvisor_mape": 1.09,
           "genera_mape": 2.38,
           "persistence_mape": 3.46
         },
         {
           "date": "2026-11-28",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.4,
+          "sensadvisor_mape": 1.39,
           "genera_mape": 2.44,
           "persistence_mape": 3.67
         },
         {
           "date": "2026-11-29",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.87,
+          "sensadvisor_mape": 1.86,
           "genera_mape": 3.16,
           "persistence_mape": 3.53
         },
         {
           "date": "2026-11-30",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.17,
+          "sensadvisor_mape": 1.15,
           "genera_mape": 2.71,
           "persistence_mape": 3.28
         },
         {
           "date": "2026-12-01",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.43,
+          "sensadvisor_mape": 1.41,
           "genera_mape": 3.63,
           "persistence_mape": 2.76
         },
         {
           "date": "2026-12-02",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.8,
+          "sensadvisor_mape": 1.77,
           "genera_mape": 2.99,
           "persistence_mape": 3.34
         },
@@ -209,7 +202,7 @@
         {
           "date": "2026-12-04",
           "n_pairs": 136,
-          "sensadvisor_mape": 1.57,
+          "sensadvisor_mape": 1.55,
           "genera_mape": 2.97,
           "persistence_mape": 2.56
         },
@@ -223,72 +216,79 @@
         {
           "date": "2026-12-06",
           "n_pairs": 144,
-          "sensadvisor_mape": 2.02,
+          "sensadvisor_mape": 2.01,
           "genera_mape": 1.89,
           "persistence_mape": 3.85
         },
         {
           "date": "2026-12-07",
           "n_pairs": 140,
-          "sensadvisor_mape": 1.22,
+          "sensadvisor_mape": 1.2,
           "genera_mape": 3.87,
           "persistence_mape": 3.83
         },
         {
           "date": "2026-12-08",
           "n_pairs": 144,
-          "sensadvisor_mape": 1.5,
+          "sensadvisor_mape": 1.48,
           "genera_mape": 3.86,
           "persistence_mape": 3.75
         },
         {
           "date": "2026-12-09",
           "n_pairs": 140,
-          "sensadvisor_mape": 1.4,
+          "sensadvisor_mape": 1.39,
           "genera_mape": 3.82,
           "persistence_mape": 4.05
         },
         {
           "date": "2026-12-10",
           "n_pairs": 140,
-          "sensadvisor_mape": 1.45,
+          "sensadvisor_mape": 1.43,
           "genera_mape": 4.2,
           "persistence_mape": 4.33
         },
         {
           "date": "2026-12-11",
           "n_pairs": 138,
-          "sensadvisor_mape": 1.37,
+          "sensadvisor_mape": 1.36,
           "genera_mape": 3.12,
           "persistence_mape": 3.53
+        },
+        {
+          "date": "2026-12-12",
+          "n_pairs": 143,
+          "sensadvisor_mape": 1.24,
+          "genera_mape": 4.15,
+          "persistence_mape": 3.42
         }
       ]
     }
   },
   "diurnal_mw": [
-    2278.5,
-    2188.4,
-    2119.9,
-    2071.5,
-    2053.4,
-    2082.5,
-    2131.5,
-    2110.3,
-    2058.9,
-    1964.5,
-    1878.4,
-    1855.7,
-    1870.9,
-    1932.6,
-    2060.9,
-    2223.4,
-    2400.2,
-    2495.8,
-    2579.9,
-    2594.6,
-    2581.8,
-    2538.7,
-    2479.8,
-    2387.2
+    2279.6,
+    2188.6,
+    2120.3,
+    2072.1,
+    2053.9,
+    2082.8,
+    2132.3,
+    2111.5,
+    2062.0,
+    1967.3,
+    1879.8,
+    1854.7,
+    1867.1,
+    1927.2,
+    2050.5,
+    2216.9,
+    2400.8,
+    2498.0,
+    2581.4,
+    2595.9,
+    2582.5,
+    2539.0,
+    2480.2,
+    2387.7
   ]
 }
