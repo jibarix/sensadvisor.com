@@ -42,7 +42,7 @@ html.about-list .journey { display: none; }
 
 .j-detail { min-height: 190px; padding-top: 28px; }
 .j-detail p { margin: 0 0 6px; color: var(--accent); }
-.j-detail h3 { margin: 0 0 14px; font-weight: 400; font-size: 26px; letter-spacing: -.02em; }
+.j-detail h3 { margin: 0 0 14px; font-weight: 400; font-size: 26px; letter-spacing: 0; }
 .j-detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
 .j-detail li::before { content: '→ '; color: var(--accent); }
 
