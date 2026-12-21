@@ -1,8 +1,8 @@
 {
- "exported": "2026-12-13",
+ "exported": "2026-12-21",
  "log_version": {
-  "rows": 153,
-  "sha256": "a4f9083c040035be5575ebb255132f4b7a23f82ac2c3f16d4a2764f3e747a6e1"
+  "rows": 165,
+  "sha256": "4654b4563190cf3b752065c49848439565bc5b9358cc1f24a90651528440dec8"
  },
  "series": [
   {
@@ -1685,15 +1685,10 @@
   },
   {
    "block": "Construction",
-   "corrected": "2026-12-13T00:05:27Z",
-   "data_through": "2026-10",
+   "corrected": null,
+   "data_through": "2026-11",
    "digits": 0,
    "history": [
-    {
-     "month": "2023-11",
-     "value": 1183.24794893617,
-     "yoy": 8.123553836272368
-    },
     {
      "month": "2023-12",
      "value": 1042.82662553191,
@@ -1868,71 +1863,66 @@
      "month": "2026-10",
      "value": 1233.34954680851,
      "yoy": -11.018809186303024
+    },
+    {
+     "month": "2026-11",
+     "value": 1106.61748723404,
+     "yoy": -5.93413970287976
     }
    ],
-   "issued": "2026-12-11",
+   "issued": "2026-12-21",
    "key": "cement",
    "model": "chronos3_small",
    "months": [
     {
-     "hi80": 1262.206507899387,
-     "kind": "estimate",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 1060.9931344615304,
+     "hi80": 1274.9731184985494,
+     "kind": "projection",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 1071.7245687484585,
      "pm": 8.661045300152344,
-     "point": 1152.88623046875,
-     "target": "2026-11",
-     "yoy": -2.0011554626631844
-    },
-    {
-     "hi80": 1288.914817719187,
-     "kind": "projection",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 1069.2820808405977,
-     "pm": 9.313587725126977,
-     "point": 1168.87060546875,
+     "point": 1164.547119140625,
      "target": "2026-12",
-     "yoy": -0.5591122181390906
+     "yoy": -0.9269299361739036
     },
     {
-     "hi80": 1242.445127277222,
+     "hi80": 1218.5885520883535,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 1021.317329545347,
-     "pm": 9.768153768317692,
-     "point": 1121.0811767578125,
+     "lo80": 1010.9395010070019,
+     "pm": 9.313587725126977,
+     "point": 1105.09423828125,
      "target": "2027-01",
-     "yoy": -3.212098800050578
+     "yoy": -4.592321975533853
     },
     {
-     "hi80": 1372.584962048056,
+     "hi80": 1328.1562684619096,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 1113.7449454522762,
-     "pm": 10.410525804116165,
-     "point": 1229.691650390625,
+     "lo80": 1091.7737802208521,
+     "pm": 9.768153768317692,
+     "point": 1198.419921875,
      "target": "2027-02",
-     "yoy": 9.423277969924527
+     "yoy": 6.640584405340055
     },
     {
-     "hi80": 1564.4102552593988,
+     "hi80": 1538.6188658099577,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 1256.9261725890078,
-     "pm": 10.898525948033887,
-     "point": 1393.91259765625,
+     "lo80": 1248.4684242907786,
+     "pm": 10.410525804116165,
+     "point": 1378.4405517578125,
      "target": "2027-03",
-     "yoy": -4.219271869150254
+     "yoy": -5.282411569815848
     },
     {
-     "hi80": 1452.6004347615046,
+     "hi80": 1405.0556472708827,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 1120.609799793959,
-     "pm": 12.901807652917988,
-     "point": 1265.188720703125,
+     "lo80": 1128.8926360981495,
+     "pm": 10.898525948033887,
+     "point": 1251.92529296875,
      "target": "2027-04",
-     "yoy": -2.629834394644548
+     "yoy": -3.650600809850202
     }
    ],
    "range_unit": "pct",
@@ -1941,15 +1931,10 @@
   },
   {
    "block": "Financial stress",
-   "corrected": "2026-12-13T00:05:27Z",
-   "data_through": "2026-10",
+   "corrected": null,
+   "data_through": "2026-11",
    "digits": 0,
    "history": [
-    {
-     "month": "2023-11",
-     "value": 395.0,
-     "yoy": 29.084967320261445
-    },
     {
      "month": "2023-12",
      "value": 438.0,
@@ -2124,71 +2109,66 @@
      "month": "2026-10",
      "value": 586.0,
      "yoy": 3.169014084507049
+    },
+    {
+     "month": "2026-11",
+     "value": 477.0,
+     "yoy": 11.448598130841114
     }
    ],
-   "issued": "2026-12-11",
+   "issued": "2026-12-21",
    "key": "bankr",
    "model": "chronos3_small",
    "months": [
     {
-     "hi80": 544.8079493923057,
-     "kind": "estimate",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 432.1766960547839,
+     "hi80": 591.1505342991201,
+     "kind": "projection",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 468.93861418392527,
      "pm": 11.52845685573485,
-     "point": 482.0,
-     "target": "2026-11",
-     "yoy": 12.616822429906538
-    },
-    {
-     "hi80": 600.1358018142273,
-     "kind": "projection",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 465.00719306177814,
-     "pm": 12.68642890226957,
-     "point": 524.0,
+     "point": 523.0,
      "target": "2026-12",
-     "yoy": 11.016949152542367
+     "yoy": 10.805084745762716
     },
     {
-     "hi80": 514.688235041788,
+     "hi80": 508.51201527770405,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 391.93272884659353,
-     "pm": 13.539892753936742,
-     "point": 445.0,
+     "lo80": 394.0137284721937,
+     "pm": 12.68642890226957,
+     "point": 444.0,
      "target": "2027-01",
-     "yoy": 12.09068010075567
+     "yoy": 11.838790931989918
     },
     {
-     "hi80": 623.4626865671643,
+     "hi80": 612.9994709486464,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 462.4206642066421,
-     "pm": 14.830508474576277,
-     "point": 531.0,
+     "lo80": 466.79628379481926,
+     "pm": 13.539892753936742,
+     "point": 530.0,
      "target": "2027-02",
-     "yoy": 8.146639511201625
+     "yoy": 7.942973523421593
     },
     {
-     "hi80": 716.0760284298944,
+     "hi80": 699.7810945273633,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 508.94605516945785,
-     "pm": 16.908264433229533,
-     "point": 595.0,
+     "lo80": 519.0258302583026,
+     "pm": 14.830508474576277,
+     "point": 596.0,
      "target": "2027-03",
-     "yoy": -4.6474358974358925
+     "yoy": -4.487179487179482
     },
     {
-     "hi80": 677.4795143663897,
+     "hi80": 652.2911048890803,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 458.663473245225,
-     "pm": 19.259551263099112,
-     "point": 547.0,
+     "lo80": 463.6113645409179,
+     "pm": 16.908264433229533,
+     "point": 542.0,
      "target": "2027-04",
-     "yoy": 8.531746031746025
+     "yoy": 7.539682539682535
     }
    ],
    "range_unit": "pct",
