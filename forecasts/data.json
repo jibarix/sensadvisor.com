@@ -1,8 +1,8 @@
 {
  "exported": "2026-12-21",
  "log_version": {
-  "rows": 165,
-  "sha256": "4654b4563190cf3b752065c49848439565bc5b9358cc1f24a90651528440dec8"
+  "rows": 177,
+  "sha256": "154e9fe67b6833333afb30d4cc6f45772fad1f1539ae2be1d5e6191606abdb2f"
  },
  "series": [
   {
@@ -415,15 +415,10 @@
   },
   {
    "block": "Jobs",
-   "corrected": "2026-12-13T00:05:27Z",
-   "data_through": "2026-10",
+   "corrected": null,
+   "data_through": "2026-11",
    "digits": 1,
    "history": [
-    {
-     "month": "2023-11",
-     "value": 966.5,
-     "yoy": 1.5444421096869165
-    },
     {
      "month": "2023-12",
      "value": 983.9,
@@ -596,73 +591,68 @@
     },
     {
      "month": "2026-10",
-     "value": 956.5,
-     "yoy": 0.5149222362337058
+     "value": 957.8,
+     "yoy": 0.651534258091635
+    },
+    {
+     "month": "2026-11",
+     "value": 966.1,
+     "yoy": 0.8034223706177013
     }
    ],
-   "issued": "2026-12-11",
+   "issued": "2026-12-21",
    "key": "payroll",
    "model": "timesfm3",
    "months": [
     {
-     "hi80": 971.4890161132812,
-     "kind": "estimate",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 957.0832495117188,
+     "hi80": 985.202333984375,
+     "kind": "projection",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 970.7965673828126,
      "pm": 7.2028833007812185,
-     "point": 964.2861328125,
-     "target": "2026-11",
-     "yoy": 0.6141624386999167
-    },
-    {
-     "hi80": 985.3237695312499,
-     "kind": "projection",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 966.3983984375001,
-     "pm": 9.462685546874969,
-     "point": 975.861083984375,
+     "point": 977.9994506835938,
      "target": "2026-12",
-     "yoy": 1.2514094194205239
+     "yoy": 1.4732777218918747
     },
     {
-     "hi80": 959.5063940429687,
+     "hi80": 961.6933984374999,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 939.1162866210938,
-     "pm": 10.195053710937463,
-     "point": 949.3113403320312,
+     "lo80": 942.7680273437501,
+     "pm": 9.462685546874969,
+     "point": 952.230712890625,
      "target": "2027-01",
-     "yoy": 0.3818695497548097
+     "yoy": 0.6905691964285587
     },
     {
-     "hi80": 967.03740234375,
+     "hi80": 962.932724609375,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 941.2471435546875,
-     "pm": 12.895129394531251,
-     "point": 954.1422729492188,
+     "lo80": 942.5426171875,
+     "pm": 10.195053710937463,
+     "point": 952.7376708984375,
      "target": "2027-02",
-     "yoy": 0.13036760932088054
+     "yoy": -0.01703527144112371
     },
     {
-     "hi80": 980.1857348632813,
+     "hi80": 974.8912231445313,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 946.4183911132812,
-     "pm": 16.88367187500001,
-     "point": 963.3020629882812,
+     "lo80": 949.1009643554687,
+     "pm": 12.895129394531251,
+     "point": 961.99609375,
      "target": "2027-03",
-     "yoy": 0.7006128986285942
+     "yoy": 0.564090920970095
     },
     {
-     "hi80": 979.3619091796875,
+     "hi80": 978.3347827148438,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 943.5248095703125,
-     "pm": 17.91854980468752,
-     "point": 961.443359375,
+     "lo80": 944.5674389648437,
+     "pm": 16.88367187500001,
+     "point": 961.4511108398438,
      "target": "2027-04",
-     "yoy": 0.10863800239484522
+     "yoy": 0.1094451103544225
     }
    ],
    "range_unit": "level",
@@ -671,15 +661,10 @@
   },
   {
    "block": "Jobs",
-   "corrected": "2026-12-13T00:05:27Z",
-   "data_through": "2026-10",
+   "corrected": null,
+   "data_through": "2026-11",
    "digits": 2,
    "history": [
-    {
-     "month": "2023-11",
-     "value": 16.29,
-     "yoy": 7.382992748846395
-    },
     {
      "month": "2023-12",
      "value": 16.27,
@@ -852,73 +837,68 @@
     },
     {
      "month": "2026-10",
-     "value": 19.03,
-     "yoy": 7.0906021384355755
+     "value": 18.95,
+     "yoy": 6.640405177265052
+    },
+    {
+     "month": "2026-11",
+     "value": 19.04,
+     "yoy": 6.30932439977665
     }
    ],
-   "issued": "2026-12-11",
+   "issued": "2026-12-21",
    "key": "ahe",
    "model": "drift",
    "months": [
     {
-     "hi80": 19.369221189416955,
-     "kind": "estimate",
+     "hi80": 19.368377655700836,
+     "kind": "projection",
      "label": "Simple rule: no model was shown to beat all the simple rules",
-     "lo80": 18.906375742439376,
+     "lo80": 18.905552365741247,
      "pm": 1.2092442289054308,
-     "point": 19.135,
-     "target": "2026-11",
-     "yoy": 6.839754327191527
-    },
-    {
-     "hi80": 19.520783610472613,
-     "kind": "projection",
-     "label": "Simple rule: no model was shown to beat all the simple rules",
-     "lo80": 18.96717933862433,
-     "pm": 1.438382885008651,
-     "point": 19.240000000000002,
+     "point": 19.134166666666665,
      "target": "2026-12",
-     "yoy": 7.186629526462407
+     "yoy": 6.59702878365831
     },
     {
-     "hi80": 19.64149799081841,
+     "hi80": 19.508946683473884,
      "kind": "projection",
      "label": "Simple rule: no model was shown to beat all the simple rules",
-     "lo80": 19.057320453988215,
-     "pm": 1.5095487673954835,
-     "point": 19.345000000000002,
+     "lo80": 18.955678103751634,
+     "pm": 1.438382885008651,
+     "point": 19.22833333333333,
      "target": "2027-01",
-     "yoy": 7.1745152354570685
+     "yoy": 6.528162511542002
     },
     {
-     "hi80": 19.887147785870447,
+     "hi80": 19.618653136603186,
      "kind": "projection",
      "label": "Simple rule: no model was shown to beat all the simple rules",
-     "lo80": 19.031657115486844,
-     "pm": 2.198142190007921,
-     "point": 19.450000000000003,
+     "lo80": 19.03515505154754,
+     "pm": 1.5095487673954835,
+     "point": 19.322499999999998,
      "target": "2027-02",
-     "yoy": 6.985698569857002
+     "yoy": 6.284378437843774
     },
     {
-     "hi80": 20.03315709071729,
+     "hi80": 19.853065270384803,
      "kind": "projection",
      "label": "Simple rule: no model was shown to beat all the simple rules",
-     "lo80": 19.09913638120566,
-     "pm": 2.386828439232112,
-     "point": 19.555000000000003,
+     "lo80": 18.99904073653999,
+     "pm": 2.198142190007921,
+     "point": 19.416666666666664,
      "target": "2027-03",
-     "yoy": 6.8579234972677705
+     "yoy": 6.10200364298723
     },
     {
-     "hi80": 20.25332750801783,
+     "hi80": 19.987910464713362,
      "kind": "projection",
      "label": "Simple rule: no model was shown to beat all the simple rules",
-     "lo80": 19.1004464985554,
-     "pm": 2.9295310006858966,
-     "point": 19.660000000000004,
+     "lo80": 19.055999322132788,
+     "pm": 2.386828439232112,
+     "point": 19.51083333333333,
      "target": "2027-04",
-     "yoy": 7.373020207536896
+     "yoy": 6.558346987074448
     }
    ],
    "range_unit": "pct",
