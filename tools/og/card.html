@@ -167,6 +167,18 @@ var PAGES = {
                 + ['TEST', 'OLD SYSTEM', 'RULE', 'PERSON'].map(function (s, i) { var y = 52 + i * 58; return '<rect x="194" y="' + y + '" width="156" height="44" rx="4" stroke="#9aa0a6" stroke-width="2"/>' + t(210, y + 27, s, '#ededed'); }).join('')
                 + t(194, 310, 'DECIDES', '#2bd46f');
         }
+    },
+    'consulting-forecasts-2027': {
+        eyebrow: 'Applied AI Notes', title: 'What Consulting Firms Expect from AI in 2027', titleSize: 60,
+        url: 'sensadvisor.com/notes/consulting-forecasts-2027', sub: 'What 15 firms\u2019 own forecasts share, and where their emphasis differs.',
+        art: function () {
+            // The note's chart: firms out of 15 behind each of the seven shared predictions.
+            return [13, 8, 7, 7, 6, 6, 6].map(function (n, r) {
+                var s = '';
+                for (var i = 0; i < 15; i++) s += '<rect x="' + (i * 24.8) + '" y="' + (10 + r * 46) + '" width="21" height="30" fill="' + (i < n ? G[4] : '#2a2c30') + '"/>';
+                return s;
+            }).join('');
+        }
     }
 };
 var p = PAGES[new URLSearchParams(location.search).get('page')] || PAGES.outages;
