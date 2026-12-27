@@ -790,7 +790,7 @@
       });
     }
 
-    // No row is highlighted any more. Highlighting one used to mark "the band we are in
+    // No row is highlighted any more. Highlighting one used to mark "the band the grid is in
     // right now", which compared an instantaneous reserve reading against bands defined by
     // a whole day's MINIMUM — a reading can only ever land in a band at least as safe as
     // the one its day will finish in, so the highlight was systematically optimistic.
@@ -890,8 +890,8 @@
     //
     // Why not the operating reserve alone: on this grid operatingReserveMw tracks
     // availableCapacity − generation almost exactly and sits near a third of load, which no
-    // real system carries as responsive reserve. It answers "could we cover N−1 at all",
-    // while spinningReserveMw answers "could we cover it this instant". The ladder needs
+    // real system carries as responsive reserve. It answers "could the grid cover N−1 at all",
+    // while spinningReserveMw answers "could the grid cover it this instant". The ladder needs
     // both, and severity nests automatically because spinning ≤ operating.
     var STATES={
       critical:     {label:'CRITICAL',      color:'var(--gr-crit)'},
@@ -1146,7 +1146,7 @@
         <tr><td>Adequate</td><td>none of the above</td></tr>
       </tbody>
     </table>
-    <p>Spinning reserve is part of operating reserve, so the states nest. On this grid the reported operating reserve tracks available capacity minus generation almost exactly, near a third of load: it answers <i>could we cover N&minus;1 at all</i>, while spinning reserve answers <i>could we cover it this instant</i>. The state is computed from the current snapshot alone, with no smoothing or memory, and is deliberately <b>not</b> tuned against outage outcomes: it describes a reserve position and predicts nothing. The ramp check uses the operator's published next-hour load forecast; when that is missing, only the instantaneous checks run.</p>
+    <p>Spinning reserve is part of operating reserve, so the states nest. On this grid the reported operating reserve tracks available capacity minus generation almost exactly, near a third of load: it answers <i>could the grid cover N&minus;1 at all</i>, while spinning reserve answers <i>could the grid cover it this instant</i>. The state is computed from the current snapshot alone, with no smoothing or memory, and is deliberately <b>not</b> tuned against outage outcomes: it describes a reserve position and predicts nothing. The ramp check uses the operator's published next-hour load forecast; when that is missing, only the instantaneous checks run.</p>
 
     <p><b>Reserve&ndash;outage co-occurrence</b> — Both feeds are averaged into AST clock hours first, so an hour polled more often does not weigh more; an hour counts only when both feeds reported. Each day is then placed in one of three bands by its <b>lowest hourly-average operating-reserve share of available capacity</b>, and marked a 50,000+ day if its <b>highest hourly-average unplanned clients without service</b> reached 50,000. A day is classified only if at least <span id="gr-minhours">20</span> of its hours have both feeds, because a few hours cannot show a day's minimum; shorter days are excluded and counted on the panel.</p>
 

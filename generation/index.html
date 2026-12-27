@@ -863,7 +863,7 @@
     <p><b>Source</b> — PREPA's operational generation feed (operated by Genera PR), the data behind <a href="https://genera-pr.com/data-generacion">genera-pr.com/data-generacion</a>. A snapshot is captured about every 10 minutes and stored, and this page reloads its figures on the same cadence. "Now" figures read the most recent snapshot; history and hourly baselines read the stored snapshots.</p>
     <p><b>Grid adequacy indicator</b> — A supply-adequacy indicator computed from the feed, <i>not</i> an official PREPA/Genera declaration. It combines two tests: (1) <b>Forecast balance</b> — the feed's next-hour demand forecast vs. available capacity; a projected shortfall means load-shedding (<b>relevos de carga</b>) may be needed. (2) <b>N-1 reserve</b> — whether operating reserve covers the single largest online unit (the N-1 reserve benchmark). This is a reserve comparison, not a full contingency simulation. <b>Critical</b> = projected shortfall or near-zero operating reserve (under 50 MW); <b>Tight</b> = operating reserve, <i>or</i> next-hour forecast headroom (available capacity minus the next-hour forecast), below the largest online unit; <b>Adequate</b> = both cover it. If the latest reading is more than an hour old or the core figures are missing, no level is shown.</p>
     <p><b>7-day outlook</b> — Sensadvisor's own projection of grid-supplied demand, since the feed itself forecasts only the next hour. A statistical model learns the typical daily <b>load shape</b> — a Fourier fit over hour-of-day plus a weekday/weekend term — from roughly the last few weeks of stored snapshots, and projects that shape forward to give a demand curve, a daily peak (the highest projected hour, which falls in the evening after rooftop solar fades), and projected daily energy. <b>Weather is shown as context, not yet as a model input.</b> The measured series is <i>net</i> of behind-the-meter rooftop solar, so over this short window apparent temperature correlates with solar output rather than clean demand and fits with the "wrong" (negative) sign. This is a model estimate, not an official forecast. Its multi-day accuracy has not been measured, and the days of history it is fit on say nothing about that: a long fit window is not evidence the forecast was right.</p>
-    <p><b>Forecast accuracy</b> — About every 10 minutes Genera publishes one forward-looking number, its next-hour demand forecast. In a rolling-origin backtest we reconstruct what our model would have called for that same hour: the reading at the moment of the forecast, plus the change the typical daily load shape expects over the next hour, with that shape fit only on days before the one being forecast. Both are scored against what actually happened. This is a causal backtest, not a prospective record: it rules out look-ahead but is not the same as having archived each call when it was issued. It rests on <span id="sb-method-pairs">matched forecasts</span> (one per snapshot, about every 10 minutes), but those overlap heavily, so days, not the raw pair count, are the unit of evidence. The comparison is 1-hour-ahead only: Genera publishes no longer-range forecast, so the 7-day outlook has no utility number to compare against.</p>
+    <p><b>Forecast accuracy</b> — About every 10 minutes Genera publishes one forward-looking number, its next-hour demand forecast. In a rolling-origin backtest I reconstruct what my model would have called for that same hour: the reading at the moment of the forecast, plus the change the typical daily load shape expects over the next hour, with that shape fit only on days before the one being forecast. Both are scored against what actually happened. This is a causal backtest, not a prospective record: it rules out look-ahead but is not the same as having archived each call when it was issued. It rests on <span id="sb-method-pairs">matched forecasts</span> (one per snapshot, about every 10 minutes), but those overlap heavily, so days, not the raw pair count, are the unit of evidence. The comparison is 1-hour-ahead only: Genera publishes no longer-range forecast, so the 7-day outlook has no utility number to compare against.</p>
     <p><b>Hourly profile</b> — The typical band (10th–90th percentile) and median for each hour of the day come from a rolling window of the most recent 45 days of stored snapshots (the panel's subtitle states how many days it actually holds); today is excluded from the "typical" band.</p>
     <p><b>Reserves</b> — <b>Spinning reserve</b> is synchronized capacity ready immediately; <b>operating reserve</b> is total reserve available. Both are the cushion between what is generating and what could be called on.</p>
     <p><b>◆ Critical units</b> — Units that carry meaningful dispatchable load, so one being offline is a real loss of output. Solar, wind, other renewable and hydroelectric units are excluded (a zero at night is expected); the feed marks these by plant type (<i>Renovable</i>, <i>Hidroelectricas</i>). When a Critical unit is offline, its row is highlighted and the summary tallies the typical MW absent. <span id="crit-method-live">A unit is flagged Critical when, in <b>any 30-day block of the last 90 days</b> (days 0–30, 30–60 or 60–90 back), it averaged at least 20&nbsp;MW while running and was running in at least half of the stored snapshots. The list is worked out again every time the data is published (about every 10 minutes), so it follows the fleet: a newly commissioned unit joins once it meets the rule in the latest block, and a unit on a long outage stays on the list — and in the "critical units offline" tally — for up to 90 days before it drops off.</span><span id="crit-method-fallback" hidden><b>The 30-day figures this list is normally worked out from could not be loaded, so the page is showing a fixed list as of July&nbsp;19,&nbsp;2026</b>: units that were non-renewable, averaged at least 20&nbsp;MW when running, and ran at least half the time over the 13 days of stored snapshots ending on that date. A unit whose role has changed since then (retired, newly commissioned, or now running much more or less often) can be flagged or left out wrongly.</span></p>
@@ -1192,7 +1192,7 @@
 
   // ================= 7-Day Demand Outlook =================
   // Sensadvisor's own forecast. Genera publishes nothing past the next hour, so
-  // this is the page's only multi-day view of PR demand. We fit the daily load
+  // this is the page's only multi-day view of PR demand. It fits the daily load
   // shape (Fourier over hour-of-day + weekend) on the last ~35 days of snapshots
   // and project that shape forward. Apparent temperature from Open-Meteo is drawn
   // as context only, not fitted (see the OUTLOOK note). Peaks land in the
@@ -1467,17 +1467,17 @@
 
     // Persistence gets a full card, not a footnote. It is the benchmark that carries the
     // actual finding: Genera's published next-hour number is barely distinguishable from
-    // assuming nothing changes at all. Burying it flatters us by omission.
+    // assuming nothing changes at all. Burying it flatters my model by omission.
     document.getElementById("sb-grid").innerHTML =
-      card("Sensadvisor", "Our model", s, "var(--signal)", true) +
+      card("Sensadvisor", "My model", s, "var(--signal)", true) +
       card("Genera", "Utility forecast", g, "var(--chart-muted)", false) +
       (p ? card("Persistence", "Naïve baseline", p, "var(--chart-muted)", false) : "");
 
     // A ratio needs a positive Genera score; otherwise state both scores as they are.
     const better = g.mape_pct > 0 ? Math.round((1 - s.mape_pct / g.mape_pct) * 100) : null;
     document.getElementById("sb-lead").innerHTML = better === null
-      ? `In next-hour forecasts scored so far, average error was <b>${fmt(s.mape_pct, 2)}%</b> for our model and <b>${fmt(g.mape_pct, 2)}%</b> for Genera's own forecast.`
-      : `In next-hour forecasts scored so far, our model's average error was <b>${Math.abs(better)}% ${better >= 0 ? "lower" : "higher"}</b> than Genera's own forecast.`;
+      ? `In next-hour forecasts scored so far, average error was <b>${fmt(s.mape_pct, 2)}%</b> for my model and <b>${fmt(g.mape_pct, 2)}%</b> for Genera's own forecast.`
+      : `In next-hour forecasts scored so far, my model's average error was <b>${Math.abs(better)}% ${better >= 0 ? "lower" : "higher"}</b> than Genera's own forecast.`;
 
     // Days, not pairs. Pairs arrive about every 10 minutes and overlap almost entirely, so a
     // percentage-of-pairs headline implies far more independent evidence than exists.
@@ -1486,9 +1486,9 @@
     const won = days.sensadvisor_lower_days;
     document.getElementById("sb-win").innerHTML = (nd && won != null)
       ? `<span class="sb-win-num">${won} of ${nd}</span>`
-        + `<span class="sb-win-txt">scored days, our next-hour call had the lower daily error.</span>`
+        + `<span class="sb-win-txt">scored days, my next-hour call had the lower daily error.</span>`
       : `<span class="sb-win-num">${fmt(s.beats_genera_pct, 1)}%</span>`
-        + `<span class="sb-win-txt">of matched forecasts, our next-hour call lands closer than Genera's own.</span>`;
+        + `<span class="sb-win-txt">of matched forecasts, my next-hour call lands closer than Genera's own.</span>`;
 
     // score_start, not window_start: the head of the raw window is spent accumulating
     // training history before any forecast can be scored, so the raw start date would
@@ -1506,7 +1506,7 @@
       : "";
     document.getElementById("sb-foot").innerHTML =
       stale
-      + `Backtest${nd && won == null ? ` over ${nd} scored days` : ""}${span ? `, ${span}` : ""}: our forecasts were reconstructed afterwards from earlier data only, not published in advance. `
+      + `Backtest${nd && won == null ? ` over ${nd} scored days` : ""}${span ? `, ${span}` : ""}: my forecasts were reconstructed afterwards from earlier data only, not published in advance. `
       + `Next hour only; it says nothing about the 7-day outlook. `
       + vintage
       + `Independent analysis, not affiliated with or endorsed by Genera PR.`;

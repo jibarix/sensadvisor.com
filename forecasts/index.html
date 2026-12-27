@@ -764,19 +764,19 @@
   <header class="header">
     <span class="header-kicker">Analytics / Forecasts</span>
     <h1>Puerto Rico Indicator Forecasts</h1>
-    <p class="page-sub">Forecasts for eight Puerto Rico monthly indicators, with 80% ranges where tested. These are our estimates, not official figures.</p>
+    <p class="page-sub">Forecasts for eight Puerto Rico monthly indicators, with 80% ranges where tested. These are my estimates, not official figures.</p>
     <div class="monitor-meta">
       <span><strong>Last updated</strong> <time id="meta-updated">&mdash;</time><br><strong>Latest forecasts</strong> <time id="meta-issued">&mdash;</time></span>
-      <span><strong>Refresh</strong><br>Checked weekly; forecasts update after we collect a new complete month</span>
+      <span><strong>Refresh</strong><br>Checked weekly; forecasts update after a new complete month is collected</span>
       <span><strong>Sources</strong><br>Official data, including series also shown in the <a href="/economy/">Economy Monitor</a></span>
     </div>
   </header>
 
   <span class="nav-anchor" id="glance"></span>
   <div class="panel">
-    <h2>At a glance <span class="panel-note">Latest month used and our forecasts &middot; change from the same month a year earlier</span></h2>
+    <h2>At a glance <span class="panel-note">Latest month used and my forecasts &middot; change from the same month a year earlier</span></h2>
     <div class="explain">
-      <p><b>Estimate</b>: the month had ended when this page was last updated, but its figure was not in the data we used. <b>Forecast</b>: the month had not yet ended when this page was last updated. <b>&plusmn;</b>: in 8 of 10 past tests, the miss was within it. <b>Basis</b>: <i>Tested edge</i> beat each simple rule in past tests for that month; <i>Projection</i> was picked from those tests but not shown to beat every simple rule; <i>Simple rule</i>: no model was shown to beat every simple rule, so the best rule is shown.</p>
+      <p><b>Estimate</b>: the month had ended when this page was last updated, but its figure was not in the data I used. <b>Forecast</b>: the month had not yet ended when this page was last updated. <b>&plusmn;</b>: in 8 of 10 past tests, the miss was within it. <b>Basis</b>: <i>Tested edge</i> beat each simple rule in past tests for that month; <i>Projection</i> was picked from those tests but not shown to beat every simple rule; <i>Simple rule</i>: no model was shown to beat every simple rule, so the best rule is shown.</p>
     </div>
     <div class="table-wrap">
       <table id="glance-table" class="fc-table">
@@ -801,12 +801,12 @@
     <details class="table-details" id="method-details">
       <summary>How the forecasts are made</summary>
     <div class="explain">
-      <p><b>How we chose the models for the at-a-glance table.</b> For each indicator we tested several models and simple rules on past data (tests 2017&ndash;2026, Covid months excluded). For payroll jobs and hourly earnings, we used the figures available on each historical release date. For unemployment claims, we used revised figures and the dates the weekly figures first appeared in ALFRED. For the other five indicators, we used the latest histories available for the study and assumed a publication delay of two months for vehicle sales and one month for the others. The one used here was picked for its small misses one month ahead, and it stays fixed until the next review; it is not re-picked each month.</p>
-      <p><b>Labels in the at-a-glance table.</b> <i>Tested edge</i>: for this month, beat each simple rule in those tests (a single test, not corrected for the many others we ran); the model may have seen this data while it was being built, and its live record is still pending. <i>Projection</i>: the model chosen for this indicator from those tests, not shown to beat all the simple rules. <i>Simple rule</i>: no model was shown to beat all the simple rules, so we show the rule.</p>
+      <p><b>How I chose the models for the at-a-glance table.</b> For each indicator I tested several models and simple rules on past data (tests 2017&ndash;2026, Covid months excluded). For payroll jobs and hourly earnings, I used the figures available on each historical release date. For unemployment claims, I used revised figures and the dates the weekly figures first appeared in ALFRED. For the other five indicators, I used the latest histories available for the study and assumed a publication delay of two months for vehicle sales and one month for the others. The one used here was picked for its small misses one month ahead, and it stays fixed until the next review; it is not re-picked each month.</p>
+      <p><b>Labels in the at-a-glance table.</b> <i>Tested edge</i>: for this month, beat each simple rule in those tests (a single test, not corrected for the many others I ran); the model may have seen this data while it was being built, and its live record is still pending. <i>Projection</i>: the model chosen for this indicator from those tests, not shown to beat all the simple rules. <i>Simple rule</i>: no model was shown to beat all the simple rules, so the rule is shown.</p>
       <p><b>The 80% range.</b> Built from the misses in those tests, separately for each step ahead. It describes past accuracy; it is not a guarantee about the next month. Where it is a percentage, the miss is measured against the actual figure, so the range reaches further above the forecast than below it.</p>
-      <p><b>Pretrained models.</b> Chronos and TimesFM are pretrained forecasting models; we run them unchanged, without retraining them on these series.</p>
-      <p><b>Forecasts are never rewritten.</b> Each forecast is kept as issued, with its model version. We score it against the earliest figure we collected for that month; if we collected it late, that figure may already include revisions. Corrections are recorded separately, and a later revision never changes a forecast already issued.</p>
-      <p id="seasonal-note"><b>Seasonal adjustment.</b> DDEC publishes a seasonally adjusted Economic Activity Index; the other seven indicators are not adjusted. So we compare every indicator, the index included, with the same month a year earlier, which sets aside the usual seasonal pattern. Inflation is already reported as a change from a year earlier.</p>
+      <p><b>Pretrained models.</b> Chronos and TimesFM are pretrained forecasting models; I run them unchanged, without retraining them on these series.</p>
+      <p><b>Forecasts are never rewritten.</b> Each forecast is kept as issued, with its model version. It is scored against the earliest figure I collected for that month; if I collected it late, that figure may already include revisions. Corrections are recorded separately, and a later revision never changes a forecast already issued.</p>
+      <p id="seasonal-note"><b>Seasonal adjustment.</b> DDEC publishes a seasonally adjusted Economic Activity Index; the other seven indicators are not adjusted. So I compare every indicator, the index included, with the same month a year earlier, which sets aside the usual seasonal pattern. Inflation is already reported as a change from a year earlier.</p>
     </div>
     </details>
   </div>
@@ -925,7 +925,7 @@
         (s.key === "payroll" ? " Tested against BLS's first releases; another model did better on revised figures." : "") +
         `${esc(rangeText(s))}</p>` +
         (s.components && !s.components.months.some(hasRange) ? "<p>The components line has no 80% range.</p>" : "") + `</div>` +
-        `<div class="chart-container"><canvas id="c-${esc(s.key)}" role="img" aria-label="Line chart: ${esc(s.title)}, published values for the last ${s.history.slice(-24).length} months and our forecast through ${esc(monthLabel(fl.target))}${rangeCoverage(s)}"></canvas></div>` +
+        `<div class="chart-container"><canvas id="c-${esc(s.key)}" role="img" aria-label="Line chart: ${esc(s.title)}, published values for the last ${s.history.slice(-24).length} months and my forecast through ${esc(monthLabel(fl.target))}${rangeCoverage(s)}"></canvas></div>` +
         `<details class="pulse-table"><summary>Show as table</summary><div class="table-wrap"><table class="fc-table">` +
         `<thead><tr><th scope="col">Month</th><th scope="col">Kind</th><th scope="col" class="num">${s.key === "cpi" ? "Inflation" : "Value"}</th>` +
         `<th scope="col" class="num">80% range</th>${s.key === "cpi" ? "" : `<th scope="col" class="num">vs a year earlier</th>`}</tr></thead>` +
@@ -996,7 +996,7 @@
         </div>
       </details>
       <div class="explain">
-        <p>Both lines use TimesFM 3: one projects the index, the other its four components, combined with weights we estimated from DDEC's figures (DDEC does not publish them). Neither has yet proven more accurate.</p>
+        <p>Both lines use TimesFM 3: one projects the index, the other its four components, combined with weights I estimated from DDEC's figures (DDEC does not publish them). Neither has yet proven more accurate.</p>
       </div>`);
   }
 
