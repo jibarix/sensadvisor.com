@@ -1,173 +1,168 @@
 {
- "exported": "2026-12-21",
+ "exported": "2026-12-28",
  "log_version": {
-  "rows": 177,
-  "sha256": "154e9fe67b6833333afb30d4cc6f45772fad1f1539ae2be1d5e6191606abdb2f"
+  "rows": 202,
+  "sha256": "74c6674be2b22a8675f6536d51ea9be8ee1628274ee98d21d410f2e2b6fd9ded"
  },
  "series": [
   {
    "block": "Activity",
    "components": {
     "corrected": null,
-    "data_through": "2026-10",
-    "issued": "2026-12-13",
+    "data_through": "2026-11",
+    "issued": "2026-12-28",
     "months": [
      {
       "contributions": {
-       "cement": -0.08114983849032409,
-       "electricity": -0.21316790660070947,
-       "gasoline": 0.01144021543742817,
-       "payroll": -0.2683602237249027
-      },
-      "kind": "estimate",
-      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 128.1564847356645,
-      "target": "2026-11"
-     },
-     {
-      "contributions": {
-       "cement": -0.07297983228992329,
-       "electricity": -0.0023789712225806142,
-       "gasoline": -0.17895924498164995,
-       "payroll": -0.039132733645700156
+       "cement": -0.09149285932136055,
+       "electricity": 0.23455633170674356,
+       "gasoline": -0.24191937062723232,
+       "payroll": 0.04540576087125335
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.86303395352463,
+      "point": 128.51112609272542,
       "target": "2026-12"
      },
      {
       "contributions": {
-       "cement": 0.13575814103215048,
-       "electricity": -0.001927246685886756,
-       "gasoline": -0.07002638907938612,
-       "payroll": -0.024461829817117267
+       "cement": 0.11734411091164132,
+       "electricity": 0.19523653966647622,
+       "gasoline": -0.13178067904689894,
+       "payroll": 0.028789184428148755
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.9023766289744,
+      "point": 128.72071524868477,
       "target": "2027-01"
      },
      {
       "contributions": {
-       "cement": 0.00564215042509816,
-       "electricity": 0.0035325035578046594,
-       "gasoline": 0.026235894671681505,
-       "payroll": -0.005854256982478882
+       "cement": 0.04783416796442484,
+       "electricity": -0.16210114916593443,
+       "gasoline": -0.0018400152851816582,
+       "payroll": -0.0009729448470534571
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.93193292064652,
+      "point": 128.60363530735103,
       "target": "2027-02"
      },
      {
       "contributions": {
-       "cement": -0.0008830513023450918,
-       "electricity": 0.022871826454661744,
-       "gasoline": 0.062281858767838365,
-       "payroll": -0.016524294512869696
+       "cement": -0.00759737267811237,
+       "electricity": -0.057966724349404225,
+       "gasoline": 0.1030661463612842,
+       "payroll": -0.002135720395814145
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.9996792600538,
+      "point": 128.63900163628898,
       "target": "2027-03"
      },
      {
       "contributions": {
-       "cement": 0.0033833377288664548,
-       "electricity": 0.039380340713835525,
-       "gasoline": 0.027500232295508256,
-       "payroll": -0.02014980247473051
+       "cement": 0.006129754903231874,
+       "electricity": -0.019735370808757913,
+       "gasoline": 0.08195239677759393,
+       "payroll": -0.016628188646800345
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 128.04979336831727,
+      "point": 128.69072022851424,
       "target": "2027-04"
      },
      {
       "contributions": {
-       "cement": 0.0052447847044398985,
-       "electricity": 0.03359359274868436,
-       "gasoline": 0.0014269278461480238,
-       "payroll": -0.03719914132324838
+       "cement": 0.01817018169939005,
+       "electricity": -0.009426230954964946,
+       "gasoline": 0.027924840154469242,
+       "payroll": -0.0160528366918123
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 128.0528595322933,
+      "point": 128.7113361827213,
       "target": "2027-05"
      },
      {
       "contributions": {
-       "cement": 0.003267118329613108,
-       "electricity": 0.015559901146702828,
-       "gasoline": -0.013611646046836352,
-       "payroll": -0.03901164139622634
+       "cement": 0.005038210600566737,
+       "electricity": -0.002570347697924516,
+       "gasoline": 0.005013798304952302,
+       "payroll": -0.027870531076698072
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 128.01906326432655,
+      "point": 128.69094731285222,
       "target": "2027-06"
      },
      {
       "contributions": {
-       "cement": -0.002841227954209142,
-       "electricity": 0.013327649293574757,
-       "gasoline": 0.002972445300761785,
-       "payroll": -0.041025313424906985
+       "cement": 0.00295223545473341,
+       "electricity": 0.005431341546760679,
+       "gasoline": -0.0023786066792874814,
+       "payroll": -0.027976170757504713
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.99149681754176,
+      "point": 128.6689761124169,
       "target": "2027-07"
      },
      {
       "contributions": {
-       "cement": -0.007591759151820946,
-       "electricity": 0.02012204010561084,
-       "gasoline": 0.00042337775884146624,
-       "payroll": -0.025249460836979605
+       "cement": -0.009410658556829711,
+       "electricity": 0.010929094455190207,
+       "gasoline": 0.006888531971943306,
+       "payroll": -0.029773669440667717
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.97920101541743,
+      "point": 128.64760941084654,
       "target": "2027-08"
      },
      {
       "contributions": {
-       "cement": -0.017485887118880165,
-       "electricity": 0.03134174357862787,
-       "gasoline": 0.0017359622441665828,
-       "payroll": -0.023607391847031544
+       "cement": -0.008869539131368344,
+       "electricity": 0.007469092938375002,
+       "gasoline": 0.009288326293275305,
+       "payroll": -0.01752082973482776
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.97118544227429,
+      "point": 128.63797646121196,
       "target": "2027-09"
      },
      {
       "contributions": {
-       "cement": -0.024657586105806116,
-       "electricity": 0.032116585743901735,
-       "gasoline": -0.011804912865484386,
-       "payroll": -0.022178161683277246
+       "cement": -0.03158646777018769,
+       "electricity": 0.013179050847613994,
+       "gasoline": 0.007560193355794667,
+       "payroll": -0.021169170179071255
       },
       "kind": "projection",
       "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
-      "point": 127.94466136736362,
+      "point": 128.6059600674661,
       "target": "2027-10"
+     },
+     {
+      "contributions": {
+       "cement": -0.023001568929467222,
+       "electricity": 0.024190397547598563,
+       "gasoline": -0.0060565718835897875,
+       "payroll": -0.016978980083021164
+      },
+      "kind": "projection",
+      "label": "Projection: TimesFM 3 forecasts of the four index components combined with estimated weights",
+      "point": 128.5841133441176,
+      "target": "2027-11"
      }
     ],
-    "start_index": 128.707722489043
+    "start_index": 128.564576230096
    },
-   "corrected": "2026-12-13T00:05:27Z",
-   "data_through": "2026-10",
+   "corrected": null,
+   "data_through": "2026-11",
    "digits": 1,
    "history": [
-    {
-     "month": "2023-11",
-     "value": 129.536950891735,
-     "yoy": 5.498223669128954
-    },
     {
      "month": "2023-12",
      "value": 128.605466154801,
@@ -340,73 +335,138 @@
     },
     {
      "month": "2026-10",
-     "value": 128.707722489043,
-     "yoy": 0.32086193156066756
+     "value": 128.743936246252,
+     "yoy": 0.34908863984770555
+    },
+    {
+     "month": "2026-11",
+     "value": 128.564576230096,
+     "yoy": 0.45584308225268266
     }
    ],
-   "issued": "2026-12-11",
+   "issued": "2026-12-28",
    "key": "eai",
    "model": "timesfm3",
    "months": [
     {
-     "hi80": 129.2381173890003,
-     "kind": "estimate",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 127.52228080906637,
+     "hi80": 129.32460231882862,
+     "kind": "projection",
+     "label": "Tested edge: beat each simple rule in backtests for this month (a single test, not corrected for the others run); model may have seen this data; live record pending",
+     "lo80": 127.60761751723058,
      "pm": 0.6682637166695551,
-     "point": 128.3744659423828,
-     "target": "2026-11",
-     "yoy": 0.3072975824669477
-    },
-    {
-     "hi80": 129.992610735341,
-     "kind": "projection",
-     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 126.36748906057778,
-     "pm": 1.4140740613102736,
-     "point": 128.1544189453125,
+     "point": 128.4603729248047,
      "target": "2026-12",
-     "yoy": 0.6201243737179452
+     "yoy": 0.8603433823365592
     },
     {
-     "hi80": 130.68522296324,
+     "hi80": 130.3096550113674,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 125.61200555056837,
-     "pm": 1.9794273399247109,
-     "point": 128.09840393066406,
+     "lo80": 126.67569187961382,
+     "pm": 1.4140740613102736,
+     "point": 128.46697998046875,
      "target": "2027-01",
-     "yoy": 0.6836050939850402
+     "yoy": 0.9733008615117278
     },
     {
-     "hi80": 131.20379332049245,
+     "hi80": 131.0923603205421,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 125.12607321624826,
-     "pm": 2.3710542147740954,
-     "point": 128.09288024902344,
+     "lo80": 126.00333778251981,
+     "pm": 1.9794273399247109,
+     "point": 128.4974822998047,
      "target": "2027-02",
-     "yoy": 1.031950718674568
+     "yoy": 1.3510764528741337
     },
     {
-     "hi80": 131.75525059683773,
+     "hi80": 131.60467102895922,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 124.58115138032512,
-     "pm": 2.7987048117932742,
-     "point": 128.06781005859375,
+     "lo80": 125.50838116810637,
+     "pm": 2.3710542147740954,
+     "point": 128.4842529296875,
      "target": "2027-03",
-     "yoy": 0.6953787593271477
+     "yoy": 1.022813675386236
     },
     {
-     "hi80": 131.9850284014261,
+     "hi80": 132.16856675322092,
      "kind": "projection",
      "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
-     "lo80": 124.41348862975389,
-     "pm": 2.9530357114941763,
-     "point": 128.08746337890625,
+     "lo80": 124.97196239099117,
+     "pm": 2.7987048117932742,
+     "point": 128.4695587158203,
      "target": "2027-04",
-     "yoy": 0.8461108717158439
+     "yoy": 1.1469430350948162
+    },
+    {
+     "hi80": 132.42340408990907,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 124.8267161707501,
+     "pm": 2.9530357114941763,
+     "point": 128.5128936767578,
+     "target": "2027-05",
+     "yoy": 1.220817911586325
+    },
+    {
+     "hi80": 132.740230210071,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 124.72083127700621,
+     "pm": 3.1148006951984453,
+     "point": 128.6056365966797,
+     "target": "2027-06",
+     "yoy": 1.4060831136482044
+    },
+    {
+     "hi80": 132.8235241648324,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 124.79846959522283,
+     "pm": 3.1150502534670887,
+     "point": 128.68600463867188,
+     "target": "2027-07",
+     "yoy": 0.8178760236188687
+    },
+    {
+     "hi80": 132.76744808324054,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 125.01296962786151,
+     "pm": 3.0081720420166174,
+     "point": 128.77357482910156,
+     "target": "2027-08",
+     "yoy": 0.14042051784100007
+    },
+    {
+     "hi80": 133.00507997401735,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 124.92624609804683,
+     "pm": 3.13216467305461,
+     "point": 128.83914184570312,
+     "target": "2027-09",
+     "yoy": -0.36282468098501885
+    },
+    {
+     "hi80": 132.61380865459608,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 125.36230328344153,
+     "pm": 2.8109212580489897,
+     "point": 128.88613891601562,
+     "target": "2027-10",
+     "yoy": 0.11045387760371117
+    },
+    {
+     "hi80": 132.8832771108371,
+     "kind": "projection",
+     "label": "Projection: model chosen for this series from backtests, not shown to beat all the simple rules",
+     "lo80": 125.05976268781849,
+     "pm": 3.033039553664813,
+     "point": 128.85287475585938,
+     "target": "2027-11",
+     "yoy": 0.22424413801775955
     }
    ],
    "range_unit": "pct",
