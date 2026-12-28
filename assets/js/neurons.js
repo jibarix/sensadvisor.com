@@ -144,21 +144,36 @@ export function startNeurons() {
     const exprCS = getComputedStyle(expr.querySelector('.expr-g'));
     const HOME_FONT = `normal 400 ${ATLAS}px ${exprCS.fontFamily}`;
 
-    // One small canvas per glyph, font and colour; drawn scaled.
+    // One sheet holds every glyph, font and colour; drawn scaled. A canvas
+    // per glyph made the browser switch source thousands of times a frame.
+    const CELL = ATLAS * 2, COLS = 16, ROWS = 8;
     const atlas = new Map();
+    let sheet = null, used = 0;
     function glyph(font, ch, color) {
         const k = font + '\n' + ch + '\n' + color;
         let c = atlas.get(k);
         if (!c) {
-            c = document.createElement('canvas');
-            c.width = c.height = ATLAS * 2;
-            const g = c.getContext('2d');
-            g.font = font; g.fillStyle = color;
-            g.textAlign = 'center'; g.textBaseline = 'middle';
-            g.fillText(ch, ATLAS, ATLAS);
+            if (!sheet || used === COLS * ROWS) {   // full: start another
+                const cv = document.createElement('canvas');
+                cv.width = COLS * CELL; cv.height = ROWS * CELL;
+                sheet = cv.getContext('2d');
+                sheet.textAlign = 'center'; sheet.textBaseline = 'middle';
+                used = 0;
+            }
+            c = { sheet: sheet.canvas, x: used % COLS * CELL, y: Math.floor(used / COLS) * CELL };
+            used++;
+            sheet.save();
+            sheet.beginPath(); sheet.rect(c.x, c.y, CELL, CELL); sheet.clip();
+            sheet.font = font; sheet.fillStyle = color;
+            sheet.fillText(ch, c.x + ATLAS, c.y + ATLAS);
+            sheet.restore();
             atlas.set(k, c);
         }
         return c;
+    }
+    function stampGlyph(p, ch, color) {
+        const c = glyph(p.font, ch, color);
+        ctx.drawImage(c.sheet, c.x, c.y, CELL, CELL, p.x - p.s, p.y - p.s, p.s * 2, p.s * 2);
     }
 
     let W = 0, H = 0, dpr = 1, parts = [];
@@ -309,9 +324,8 @@ export function startNeurons() {
             ch = p.dch || p.ch;
             const a = p.tg && mode === 'expr' ? p.a * veil : p.a;
             if (a < .01) continue;
-            const size = p.s * 2;
             ctx.globalAlpha = a;
-            ctx.drawImage(glyph(p.font, ch, FG), p.x - p.s, p.y - p.s, size, size);
+            stampGlyph(p, ch, FG);
             // A signal swells in each soma and travels out along the
             // dendrites: a soft front, a slow fade behind it, dimmer
             // towards the ends. Each soma fires on its own beat.
@@ -323,7 +337,7 @@ export function startNeurons() {
                     const g = up * Math.exp(-Math.max(0, s - G.w) / G.L) * (.4 + .6 * Math.exp(-p.d / G.reach));
                     if (g > .02) {
                         ctx.globalAlpha = g * (.3 + p.dv * .6);
-                        ctx.drawImage(glyph(p.font, ch, ACCENT), p.x - p.s, p.y - p.s, size, size);
+                        stampGlyph(p, ch, ACCENT);
                     }
                 }
             }
