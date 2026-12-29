@@ -1,15 +1,15 @@
 # SENS ADVISOR
 
-> Business systems consulting practice run by Jorge A. Arroyo, Business Systems & Analytics Architect: financial planning, data engineering, BI, and custom applications for better planning, operations, and decisions, backed by published applied-economics research.
+> Business systems consulting practice run by Jorge A. Arroyo, Business Systems & Analytics Architect: financial planning, data engineering, BI, custom applications, and applied AI for better planning, operations, and decisions, backed by published applied-economics research.
 
 To contact Jorge about consulting work, use LinkedIn (https://www.linkedin.com/in/jorgeantonioarroyo) or email consult@sensadvisor.com.
 
 ## Services
 
-- Financial Planning & Analysis: financial modeling, business valuation, budgeting, forecasting, and integrated financial and operational planning (xP&A). Integrated 3-statement models, driver-based budgeting and forecasting, DCF and business valuation, scenario planning, Puerto Rico private company valuation, startup financial planning for funding.
+- Financial Planning & Analysis: financial models, business valuation, due diligence, budgets, forecasts, cash-flow planning, audit-ready reporting, and integrated financial and operational planning (xP&A). Integrated 3-statement models, driver-based budgeting and forecasting, DCF and business valuation, scenario planning, Puerto Rico private company valuation, startup financial planning for funding.
 - Data Engineering & Business Intelligence: data architecture, database development, system integration, and business intelligence. Azure data architecture and warehousing, ETL/ELT and automated pipelines (scraping, ETL, cloud database), Power BI dashboards, real-time economic and market dashboards, public-facing interactive dashboards, data modeling and governance, predictive modeling.
 - Business Applications & Automation: custom business applications and workflow automation, from requirements through system design and implementation. Full-stack business applications, enterprise-grade security, role-based access control, real-time data synchronization.
-- Applied AI: practical AI assessments, evaluation, and implementation guidance grounded in independent research. LLM workflow automation, agentic tool enablement (Claude Code, Codex), model evaluation and validation, document and data extraction, realistic AI opportunity assessments.
+- Applied AI: practical AI assessments, evaluation and implementation, and helping teams adopt AI, grounded in independent research. LLM workflow automation, agentic tool enablement (Claude Code, Codex), model evaluation and validation, document and data extraction, realistic AI opportunity assessments. The process, shown in 12 steps on the [home page](https://sensadvisor.com/), starts with the work rather than the AI: understand the process and measure it today, choose the least that meets the goal (which may be no AI), test on real cases against a bar set before building, then roll out in stages and keep monitoring.
 
 ## Live Puerto Rico dashboards
 
@@ -20,6 +20,10 @@ To contact Jorge about consulting work, use LinkedIn (https://www.linkedin.com/i
 - [Puerto Rico Labor Market](https://sensadvisor.com/pr-lmci/): the unemployment rate, the three-month change in private payrolls and the breadth of improvement across 24 series, with data at https://sensadvisor.com/pr-lmci/pr_labor_readings.csv.
 - [PR Economy Monitor](https://sensadvisor.com/economy/): island-wide indicators (economic activity, inflation official and electricity-corrected, retail and auto sales, tourism, construction, government revenue, electricity, trade), each against the same month a year earlier, with data at https://sensadvisor.com/economy/data.json.
 - [PR Indicator Forecasts](https://sensadvisor.com/forecasts/): forecasts for eight Puerto Rico monthly indicators, each against the same month a year earlier, with 80% ranges where tested; estimates, not official figures; data at https://sensadvisor.com/forecasts/data.json.
+
+## Live market data
+
+- [S&P 500 Equity Risk Premium](https://sensadvisor.com/sp500-erp/): the implied equity risk premium of the S&P 500 each month, with trailing earnings, dividends and buybacks built from the index members' SEC filings, with data at https://sensadvisor.com/sp500-erp/erp_monthly.csv.
 
 ## Applied AI Notes
 
